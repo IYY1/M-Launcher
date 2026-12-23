@@ -113,6 +113,8 @@ pub fn money(cents: u64, currency: &str) -> String {
         "INR" => format!("₹{n}"),
         "BRL" => format!("R$ {n}"),
         "SAR" => format!("{n} SR"),
+        "CNY" => format!("¥{n}"),
+        "RUB" => format!("{n} ₽"),
         other => format!("{n} {other}"),
     }
 }

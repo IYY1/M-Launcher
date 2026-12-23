@@ -436,10 +436,14 @@ export interface WishSettings {
   local: string[];
   accounts: number[];
   stores: string[];
-  /** دول Steam للمقارنة (فاضي = السعودية وأوكرانيا). */
+  /** دول Steam للمقارنة (فاضي = دولة العملة اللي اخترتها). */
   regions: string[];
   /** السعر اللي تبيه لكل لعبة بالريال. */
   targets?: Record<string, number>;
+  /** نفس السعر مثل ما كتبته (لو بعملة غير الريال)، عشان ما يتحرك مع سعر الصرف. */
+  targetInputs?: Record<string, { amount: number; currency: string }>;
+  /** العملة اللي تنعرض فيها الأسعار (USD، EUR، GBP، CNY، RUB، SAR). */
+  currency?: string;
   /** الحساب اللي تنفتح عليه صفحات Steam (null = اسألني). */
   storeAccount?: number | null;
   /** ألعاب حذفها المستخدم وكانت جاية من قائمة رغبات Steam عامة عشان ما ترجع مع المزامنة. */

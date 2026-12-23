@@ -1,5 +1,4 @@
-// صفحة قائمة الرغبات: كل لعبة مع سعرها في Steam (بالريال)، وسعرها في Steam بدول ثانية (أوكرانيا وغيرها)
-// محوّل للريال، وأرخص سعرين من المتاجر اللي تختارها. التخفيضات عليها علامة.
+// صفحة قائمة الرغبات: كل لعبة مع سعرها في Steam بالدول اللي تتابعها محوّل لعملتك (الحساب من جوا بالريال)، وأرخص سعرين من المتاجر اللي تختارها. التخفيضات عليها علامة.
 // الألعاب من قائمتك في البرنامج، ومن قوائم رغبات كل حسابات Steam (الحسابات الداخلة تنفحص كل دقيقة (ووقت اللعب كل 10 دقايق)، والباقي كل 10 دقايق).
 
 import { Fragment, useEffect, useState } from "react";
@@ -11,6 +10,7 @@ import Loves from "./Loves";
 import PriceChart, { LowSeen } from "./PriceChart";
 import Radar from "./Radar";
 import { lang, tr } from "./i18n";
+import { amountText, CURRENCIES, currencyCode, fromSar, HOME_REGIONS, money, setMoney, targetAmount, targetSar, toSar } from "./money";
 import type { AccountBadge, BundleDeal, GameDetails, WishItem, WishSettings, WishState } from "./types";
 import "./Stats.css";
 import "./Wishlist.css";
@@ -30,10 +30,12 @@ const REGIONS: [string, string, string][] = [
   ["BR", "البرازيل", "Brazil"],
   ["DE", "أوروبا (ألمانيا)", "Europe (Germany)"],
   ["GB", "بريطانيا", "United Kingdom"],
+  ["CN", "الصين", "China"],
+  ["RU", "روسيا", "Russia"],
 ];
 
 export function selectedRegions(s: WishSettings | undefined): string[] {
-  return s && s.regions?.length ? s.regions : ["SA", "UA"];
+  return s?.regions?.length ? s.regions : (HOME_REGIONS[s?.currency ?? "SAR"] ?? HOME_REGIONS.SAR);
 }
 
 const regionName = (code: string) => {
@@ -53,8 +55,9 @@ export function bestDeals(item: WishItem, stores: string[]) {
 /** اللعبة عليها تخفيض (في Steam، أو 10% وأكثر في متجر من اللي اخترتها). */
 /** أرخص سعر Steam بالريال (من كل الدول اللي تتابعها). */
 function steamCheapest(item: WishItem): number | null {
-  const prices = [...(item.regions ?? []).map((r) => r.sar), item.steam?.cents ? item.steam.cents / 100 : null].filter((x): x is number => x != null);
-  return prices.length ? Math.min(...prices) : null;
+  const prices = (item.regions ?? []).map((r) => r.sar).filter((x): x is number => x != null);
+  if (prices.length) return Math.min(...prices);
+  return item.steam?.cents ? item.steam.cents / 100 : null;
 }
 
 /** تخفيض متجر يستاهل: سعره بالريال أرخص من أرخص سعر Steam. غير كذا ما يهمك. */
@@ -65,7 +68,8 @@ function realDeal(sar: number | null, steam: number | null): boolean {
 /** اللعبة عليها تخفيض حقيقي: Steam نفسه مخفّضها، أو متجر يبيعها أرخص من Steam. */
 export function onSale(item: WishItem, stores: string[], rates?: Record<string, number>): boolean {
   if (item.epic?.now) return true;
-  if ((item.steam?.discount ?? 0) > 0 || (item.regions ?? []).some((r) => r.discount > 0)) return true;
+  const regions = item.regions ?? [];
+  if (regions.length ? regions.some((r) => r.discount > 0) : (item.steam?.discount ?? 0) > 0) return true;
   const steam = steamCheapest(item);
   return bestDeals(item, stores).some((d) => d.savings >= 10 && realDeal(usdToSar(d.price, rates), steam));
 }
@@ -130,14 +134,14 @@ const MOCK: WishState = {
   ],
   stores: { "1": "Steam", "3": "GreenManGaming", "7": "GOG", "11": "Humble Store", "15": "Fanatical", "23": "GameBillet", "25": "Epic Games Store" },
   fetchedAt: Date.now() / 1000 - 3600,
-  rates: { SAR: 1, USD: 0.2667, UAH: 12.07 },
+  rates: { SAR: 1, USD: 0.2667, EUR: 0.2492, GBP: 0.2085, CNY: 1.79, RUB: 22.04, UAH: 12.07 },
 };
 
 /** سطر سعر واحد في بطاقة اللعبة: من وين، وكم بالريال. */
 interface PriceRow {
   key: string;
   source: string;
-  /** السعر بعملته (لو مو ريال). */
+  /** السعر بعملته (لو مو العملة المعروضة). */
   local: string | null;
   sar: number | null;
   /** النص لو ما عندنا رقم بالريال (مثل «مجانية»). */
@@ -272,7 +276,7 @@ function BundleLine({ item, cheapest }: { item: WishItem; cheapest: number | nul
           {b.price}
         </small>
       )}
-      <b dir="ltr">{b.sar != null ? `≈ ${b.sar.toFixed(0)} SR` : b.price}</b>
+      <b dir="ltr">{b.sar != null ? `≈ ${money(b.sar)}` : b.price}</b>
     </button>
   );
 }
@@ -298,7 +302,7 @@ function BundleCard({ item }: { item: WishItem }) {
           <div className="wl-bundle-price">
             <s dir="ltr">{b.alone}</s>
             <b dir="ltr">{b.price}</b>
-            {b.sar != null && <small dir="ltr">≈ {b.sar.toFixed(0)} SR</small>}
+            {b.sar != null && <small dir="ltr">≈ {money(b.sar)}</small>}
             <em>-{b.discount}%</em>
           </div>
           <small className="wl-bundle-why" dir="auto">
@@ -382,7 +386,7 @@ function PriceRows({ list, hideEnds = false }: { list: PriceRow[]; hideEnds?: bo
                   {r.local}
                 </small>
               )}
-              <b dir="ltr">{r.sar != null && r.local ? `≈ ${r.sar.toFixed(0)} SR` : r.text}</b>
+              <b dir="ltr">{r.sar != null && r.local ? `≈ ${money(r.sar)}` : r.text}</b>
             </button>
           </li>
         );
@@ -407,7 +411,8 @@ function LengthLine({ item }: { item: WishItem; list?: PriceRow[] }) {
 function PriceNotes({ item, state, list }: { item: WishItem; state: WishState; list: PriceRow[] }) {
   const now = cheapestOf(list);
   const low = state.lows?.[item.appId];
-  const target = state.settings.targets?.[item.appId];
+  const target = targetSar(state.settings, item.appId, state.rates);
+  const wanted = targetAmount(state.settings, item.appId);
   const soon = item.epic && !item.epic.now ? item.epic : null;
   if (!low && target == null && !soon) return null;
   return (
@@ -424,11 +429,11 @@ function PriceNotes({ item, state, list }: { item: WishItem; state: WishState; l
             : <LowSeen low={low} date={shortDate(low.seen)} />}
         </small>
       )}
-      {target != null && (
+      {target != null && wanted != null && (
         <small className={now != null && now <= target ? "wl-target hit" : "wl-target"}>
           {now != null && now <= target
-            ? <><Icon name="target" />{tr(`وصلت سعرك (${target} SR)`, `Hit your price (${target} SR)`)}</>
-            : <><Icon name="target" />{tr(`تبيها بـ ${target} SR`, `You want it at ${target} SR`)}</>}
+            ? <><Icon name="target" />{tr(`وصلت سعرك (${amountText(wanted)})`, `Hit your price (${amountText(wanted)})`)}</>
+            : <><Icon name="target" />{tr(`تبيها بـ ${amountText(wanted)}`, `You want it at ${amountText(wanted)}`)}</>}
         </small>
       )}
     </div>
@@ -468,16 +473,18 @@ function priceRows(item: WishItem, state: WishState, stores: string[]): PriceRow
   }
   const sa = item.regions?.find((r) => r.country === "SA")?.sar ?? (steam?.cents ? steam.cents / 100 : null);
   const openSteam = () => openInSteam(item);
-  if (steam) {
+  // السعودية تنجاب دايماً (للاسم)، بس ما تنعرض إلا لو تتابعها أو ما فيه سعر غيرها.
+  const inRiyal = currencyCode() === "SAR";
+  if (steam && (selectedRegions(state.settings).includes("SA") || !item.regions?.length)) {
     rows.push({
       key: "steam",
       // كل سطر Steam مكتوب جنبه دولته: Steam · السعودية، Steam · أوكرانيا...
       source: `Steam · ${regionName("SA")}`,
-      local: null,
+      local: inRiyal || steam.free ? null : steam.price,
       sar: steam.free ? 0 : sa,
       text: steam.free ? tr("مجانية", "Free") : steam.price,
       discount: steam.discount,
-      original: steam.discount > 0 ? steam.original : null,
+      original: inRiyal && steam.discount > 0 ? steam.original : null,
       ends: steam.discount > 0 ? steam.ends : null,
       open: openSteam,
     });
@@ -487,7 +494,7 @@ function priceRows(item: WishItem, state: WishState, stores: string[]): PriceRow
     rows.push({
       key: `r-${r.country}`,
       source: `Steam · ${regionName(r.country)}`,
-      local: r.price,
+      local: r.currency === currencyCode() ? null : r.price,
       sar: r.sar,
       text: r.price,
       discount: r.discount,
@@ -502,7 +509,7 @@ function priceRows(item: WishItem, state: WishState, stores: string[]): PriceRow
     rows.push({
       key: `d-${d.storeId}`,
       source: state.stores[d.storeId] ?? d.storeId,
-      local: `$${d.price.toFixed(2)}`,
+      local: currencyCode() === "USD" ? null : `$${d.price.toFixed(2)}`,
       sar,
       text: `$${d.price.toFixed(2)}`,
       // نسبة التخفيض تطلع بس لو المتجر أرخص من Steam فعلاً.
@@ -650,6 +657,8 @@ export default function Wishlist({ state, onState, onBack, onNotice, openRequest
     setHits(await api.wishlistSearch(term).catch(() => []));
   }
 
+  // كل الأسعار تحت (وفي الصفحات اللي داخلها) تنعرض بهالعملة.
+  setMoney(s?.settings.currency ?? "SAR", s?.rates);
   if (!s) return <div className="st"><p className="st-note">{tr("أجيب قائمتك…", "Loading your list…")}</p></div>;
   const stores = selectedStores(s.settings);
   const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -783,11 +792,16 @@ export default function Wishlist({ state, onState, onBack, onNotice, openRequest
         list={priceRows(opened, s, stores)}
         onBack={() => setOpenId(null)}
         onRemove={() => removeItem(opened)}
-        onTarget={(sar) => {
+        onTarget={(amount) => {
           const targets = { ...(s.settings.targets ?? {}) };
-          if (sar == null) delete targets[opened.appId];
-          else targets[opened.appId] = sar;
-          save({ ...s.settings, targets }, false);
+          const targetInputs = { ...(s.settings.targetInputs ?? {}) };
+          delete targets[opened.appId];
+          delete targetInputs[opened.appId];
+          if (amount != null) {
+            targets[opened.appId] = Math.round(toSar(amount) * 100) / 100;
+            if (currencyCode() !== "SAR") targetInputs[opened.appId] = { amount, currency: currencyCode() };
+          }
+          save({ ...s.settings, targets, targetInputs }, false);
         }}
       />
       </>
@@ -929,9 +943,28 @@ export default function Wishlist({ state, onState, onBack, onNotice, openRequest
               );
             })}
           </div>
+          <h3>{tr("العملة", "Currency")}<small>{tr("كل الأسعار والرسم والتنبيهات تطلع فيها", "Prices, the chart and alerts are shown in it")}</small></h3>
+          <div className="wl-checks" role="radiogroup" aria-label={tr("العملة", "Currency")}>
+            {CURRENCIES.map(([code, ar, en]) => {
+              const on = (s.settings.currency ?? "SAR") === code;
+              return (
+                <label key={code} className={on ? "wl-check on" : "wl-check"}>
+                  <input
+                    type="radio"
+                    name="wl-currency"
+                    checked={on}
+                    // لو ما اخترت دول بنفسك، دولة المقارنة تتبع العملة، فنجيب أسعارها.
+                    onChange={() => save({ ...s.settings, currency: code }, s.settings.regions.length === 0)}
+                  />
+                  <b className="wl-cc">{code}</b>
+                  <span>{tr(ar, en)}</span>
+                </label>
+              );
+            })}
+          </div>
           <h3>
             {tr("سعر Steam في دول ثانية", "Steam price in other regions")}
-            <small>{tr("محوّل للريال بسعر صرف اليوم", "Converted to riyals at today's rate")}</small>
+            <small>{tr("محوّل لعملتك بسعر صرف اليوم", "Converted to your currency at today's rate")}</small>
           </h3>
           <div className="wl-checks">
             {REGIONS.map(([code]) => {
@@ -1068,7 +1101,7 @@ export default function Wishlist({ state, onState, onBack, onNotice, openRequest
             const lowsHit = s.items.filter((item) => {
               const b = best(item);
               const low = s.lows?.[item.appId];
-              const target = s.settings.targets?.[item.appId];
+              const target = targetSar(s.settings, item.appId, s.rates);
               return (b != null && low != null && b <= low.sar + 0.5) || (b != null && target != null && b <= target);
             }).length;
             return (
@@ -1214,7 +1247,7 @@ export default function Wishlist({ state, onState, onBack, onNotice, openRequest
         </>
       )}
       <p className="wl-credit">
-        {tr("الأسعار بالريال تقريبية. ", "Riyal prices are approximate. ")}
+        {tr("الأسعار المحوّلة تقريبية. ", "Converted prices are approximate. ")}
         <a href="https://www.exchangerate-api.com" onClick={(e) => (e.preventDefault(), api.openLink("https://www.exchangerate-api.com"))}>
           Rates By Exchange Rate API
         </a>
@@ -1229,9 +1262,9 @@ export default function Wishlist({ state, onState, onBack, onNotice, openRequest
 }
 
 /** صفحة لعبة من قائمة الرغبات: صورها وتريلرها ووصفها، وأسعارها، والسعر اللي تبيه. */
-function WishGame({ item, state, list, onBack, onRemove, onTarget }: { item: WishItem; state: WishState; list: PriceRow[]; onBack: () => void; onRemove: () => void; onTarget: (sar: number | null) => void }) {
+function WishGame({ item, state, list, onBack, onRemove, onTarget }: { item: WishItem; state: WishState; list: PriceRow[]; onBack: () => void; onRemove: () => void; onTarget: (amount: number | null) => void }) {
   const [details, setDetails] = useState<GameDetails | null | undefined>(undefined);
-  const target = state.settings.targets?.[item.appId];
+  const target = targetAmount(state.settings, item.appId);
   const [draft, setDraft] = useState(target != null ? String(target) : "");
   useEffect(() => {
     if (!api.inApp) {
@@ -1358,8 +1391,8 @@ function WishGame({ item, state, list, onBack, onRemove, onTarget }: { item: Wis
                 if (draft.trim() && n > 0) onTarget(Math.round(n * 100) / 100);
               }}
             >
-              <input className="text-input" type="number" min="1" step="1" inputMode="decimal" dir="ltr" placeholder={cheapest != null ? String(Math.floor(cheapest * 0.7)) : "50"} value={draft} onChange={(e) => setDraft(e.target.value)} />
-              <span>SR</span>
+              <input className="text-input" type="number" min="0.01" step="any" inputMode="decimal" dir="ltr" placeholder={cheapest != null ? String(Math.max(1, Math.floor(fromSar(cheapest) * 0.7))) : "50"} value={draft} onChange={(e) => setDraft(e.target.value)} />
+              <span>{currencyCode() === "SAR" ? "SR" : currencyCode()}</span>
               <button type="submit" className="btn primary small">
                 {tr("احفظ", "Save")}
               </button>

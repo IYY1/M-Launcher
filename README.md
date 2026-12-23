@@ -11,7 +11,7 @@ Steam · Epic · Xbox · GOG · EA · Ubisoft · anything else on your PC
 [![Download](https://img.shields.io/badge/Download-for%20Windows-a855f7?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/IYY1/M-Launcher/releases/latest/download/M-Launcher-Setup.exe)
 [![Release](https://img.shields.io/github/v/release/IYY1/M-Launcher?style=for-the-badge&color=ec4899&label=Version)](https://github.com/IYY1/M-Launcher/releases/latest)
 
-Free · No ads · No tracking · English and Arabic
+Free and open source · No ads · No tracking · English and Arabic
 
 [Features](#features) · [Everything built in](#everything-built-in) · [Is it safe?](#is-it-safe) · [Install](#install) · [FAQ](#faq) · [العربية](#العربية)
 
@@ -51,7 +51,7 @@ Achievements become bronze, silver and gold by how rare they are, with a platinu
 
 ### 💸 Wishlist and price tracking
 
-One wishlist for all your accounts, with prices from several stores and regions in your currency. Set a target price and get a notification. It also remembers the lowest price it has seen, and suggests discounts that match your taste.
+One wishlist for all your accounts, with prices from several stores and regions, converted to the currency you choose: **US dollar, euro, British pound, Chinese yuan, Russian ruble or Saudi riyal**. Set a target price and get a notification. It also remembers the lowest price it has seen, and suggests discounts that match your taste.
 
 <img src="docs/images/wishlist.jpg" alt="Wishlist with prices from several stores" width="100%">
 
@@ -86,7 +86,7 @@ Pick a full look, not just a color.
 | **Library** | Steam, Epic, Xbox / Game Pass, GOG, EA, Ubisoft and games outside any store · hide games · your own lists · notes per game |
 | **Accounts** | Steam account switcher · automatic switch when a game belongs to another account |
 | **Free games** | Epic weekly free games and upcoming ones · Steam free-to-keep offers · notifications |
-| **Prices** | Wishlist from all accounts · several stores and regions · target price · price history · sale countdowns · picks for your taste |
+| **Prices** | Wishlist from all accounts · several stores and regions · six currencies · target price · price history · sale countdowns · picks for your taste |
 | **Game length** | Story, extras and everything, on every cover · picks that fit your time |
 | **Trophies** | Bronze to platinum by rarity · pop-up with sound · level and platinum cabinet · Steam, Epic and local achievement files |
 | **Performance** | Frame rate, 1% lows and stutters · session comparison · stutter check · suggested settings with backup and restore |
@@ -105,7 +105,7 @@ A small companion that records each account's competitive rank and shows it next
 
 ## Is it safe?
 
-You shouldn't have to take my word for it. **The full source code is in this repository**, so anyone can read exactly what the program does or build it themselves.
+You shouldn't have to take my word for it. **M Launcher is open source and all its code is in this repository**, so anyone can read exactly what the program does or build it themselves. The one exception is the optional MESH Ranks companion: it is a separate program and its code isn't published here yet, so leave it unticked if that matters to you.
 
 **🔒 Your accounts**
 - There is no M Launcher account. Nothing to sign up for.
@@ -156,7 +156,10 @@ Yes. M Launcher starts your games through their own stores; it doesn't replace t
 It doesn't touch the game's memory or files while you play. No launcher can promise what a game's publisher will decide, so frame measuring and MESH Ranks are both optional.
 
 **Is everything in English?**
-The interface is, and you can switch to Arabic. The written notes inside suggested game settings are still in Arabic for now, and many of those settings were written with an RTX 5080 and a Ryzen 7 7800X3D in mind.
+Yes, and you can switch to Arabic whenever you like.
+
+**Will the suggested settings fit my PC?**
+Take them as a starting point. Many were written with an RTX 5080 and a Ryzen 7 7800X3D in mind, so a different PC may need lower ones.
 
 **A game is missing or its length is wrong?**
 You can add a game by hand and type its length yourself from its page.
@@ -205,7 +208,9 @@ Built with Tauri, React and Rust, and with PresentMon by Intel. Every open-sourc
 
 M Launcher is an independent fan-made project. It isn't affiliated with or endorsed by Valve, Epic Games, Microsoft, HowLongToBeat, Marvel, NetEase or any other company. Game names, logos and artwork belong to their owners. The screenshots use sample data.
 
-**License:** not chosen yet, so all rights are reserved for now. You're welcome to read the code and build it for yourself.
+## License
+
+[MIT](LICENSE). Use the code, change it and share it, as long as you keep the copyright notice. Game names, logos and artwork in the screenshots aren't covered, and the open-source parts keep their own licenses.
 
 ---
 
@@ -219,12 +224,12 @@ M Launcher is an independent fan-made project. It isn't affiliated with or endor
 - 🎁 **ألعاب مجانية:** ألعاب Epic المجانية كل أسبوع واللي بعدها، وألعاب Steam اللي تصير مجانية لفترة، مع تنبيه.
 - 🔁 **تبديل حسابات Steam** بضغطة وحدة، بدون ما يطلب كلمة السر.
 - 🏆 **كؤوس** برونز وفضة وذهب وبلاتينيوم لإنجازاتك، تطلع فوق اللعبة.
-- 💸 **قائمة رغبات** تقارن الأسعار بين المتاجر والدول، وتنبهك إذا وصلت السعر اللي تبيه.
+- 💸 **قائمة رغبات** تقارن الأسعار بين المتاجر والدول بالعملة اللي تختارها (دولار، يورو، إسترليني، يوان، روبل، ريال)، وتنبهك إذا وصلت السعر اللي تبيه.
 - ⚡ **قياس الأداء** وانت تلعب، ويقول لك ليش اللعبة تقطّع.
 - ⏱️ **كم تاخذ اللعبة** عشان تخلصها، واقتراحات على قد وقتك.
 - 🏅 **MESH Ranks (اختياري):** مخصص لـ **Marvel Rivals** ومجرّب عليها بس.
 
-**هل هو آمن؟** الكود كامل قدامك هنا. ما فيه حساب ولا إعلانات ولا تتبع، ومكتبتك وإعداداتك تبقى على جهازك. كلمات السر تكتبها في صفحة المتجر نفسه بس، والتحديثات تنزل من هالصفحة وتنفحص قبل ما تتثبت.
+**هل هو آمن؟** كود M Launcher كامل قدامك هنا (إلا برنامج MESH Ranks الاختياري، كوده ما انتشر للحين). ما فيه حساب ولا إعلانات ولا تتبع، ومكتبتك وإعداداتك تبقى على جهازك. كلمات السر تكتبها في صفحة المتجر نفسه بس، والتحديثات تنزل من هالصفحة وتنفحص قبل ما تتثبت.
 
 لو طلع لك تنبيه من ويندوز وقت التثبيت، فهو لأن الملف غير موقّع بشهادة مدفوعة: اضغط **More info** ثم **Run anyway**.
 

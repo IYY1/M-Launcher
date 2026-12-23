@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Icon from "./Icon";
 import * as api from "./api";
 import { tr } from "./i18n";
+import { currencyCode, money } from "./money";
 import type { Radar as RadarState } from "./types";
 
 const MOCK: RadarState = {
@@ -105,7 +106,7 @@ export default function Radar({ usdToSar, onAdd, inList }: Props) {
                   <div className="rd-price">
                     <s dir="ltr">${p.normal.toFixed(2)}</s>
                     <b dir="ltr">${p.price.toFixed(2)}</b>
-                    {sar != null && <small dir="ltr">≈ {sar.toFixed(0)} SR</small>}
+                    {sar != null && currencyCode() !== "USD" && <small dir="ltr">≈ {money(sar)}</small>}
                   </div>
                   <div className="rd-actions">
                     <button type="button" className="btn small" onClick={() => (api.inApp ? api.openSteamStore(p.appId) : api.openLink(`https://store.steampowered.com/app/${p.appId}`))}>

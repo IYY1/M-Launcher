@@ -2160,7 +2160,7 @@ function UpdateSection({ setNotice }: { setNotice: (text: string) => void }) {
       <h3>{tr("تحديثات البرنامج (GitHub Releases)", "App updates (GitHub Releases)")}</h3>
       <div className="setting-row">
         <span>
-          <strong>{tr("الإصدار الحالي: v0.1.0", "Current version: v0.1.0")}</strong>
+          <strong>{tr("الإصدار الحالي: v0.1.1", "Current version: v0.1.1")}</strong>
           <small>{tr("يشيّك تلقائياً على GitHub Releases ويحمّل M-Launcher-Setup.exe الجديد بضغطة وحدة.", "Checks GitHub Releases automatically and installs new M-Launcher-Setup.exe builds in one click.")}</small>
         </span>
         <button type="button" className="btn small primary" disabled={!api.inApp || checking} onClick={checkNow}>

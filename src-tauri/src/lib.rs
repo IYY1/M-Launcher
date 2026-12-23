@@ -773,7 +773,7 @@ fn test_notification(app: tauri::AppHandle) -> Result<(), String> {
 pub(crate) fn notify_wishlist(app: &tauri::AppHandle, state: &mesh_launcher_core::wishlist::State) {
     let tr = mesh_launcher_core::util::tr;
     let price = |a: &mesh_launcher_core::wishlist::Alert| match a.best_sar {
-        Some(sar) => format!("{} ≈ {:.0} SR ({})", tr("أرخص سعر", "Cheapest"), sar, a.best_where),
+        Some(sar) => format!("{} ≈ {} ({})", tr("أرخص سعر", "Cheapest"), mesh_launcher_core::wishlist::show_money(sar, &state.settings.currency, &state.rates), a.best_where),
         None => String::new(),
     };
     let show_for = |title: String, body: String, app_id: Option<String>| {

@@ -2,7 +2,8 @@
 //!
 //! - الألعاب: قائمتك في البرنامج (تضيفها بنفسك) + قوائم رغبات حسابات Steam اللي تختارها
 //!   (`IWishlistService/GetWishlist`، تشتغل لو القائمة عامة).
-//! - سعر Steam في منطقتك (ريال) والتخفيض ونهايته: `IStoreBrowseService/GetItems`.
+//! - سعر Steam في الدول اللي تتابعها والتخفيض ونهايته: `IStoreBrowseService/GetItems`.
+//! - الحساب والمقارنة من جوا بالريال، والعرض بالعملة اللي تختارها (`currency`).
 //! - أسعار المتاجر الثانية (بالدولار): CheapShark (`/deals?steamAppID=`)، مجاني بدون مفتاح، طلب كل ثانية.
 //!
 //! كلها بدون مفاتيح. الأسعار تنحفظ ساعة في `wishlist-prices.json`.
@@ -28,15 +29,26 @@ pub struct Settings {
     pub accounts: Vec<u32>,
     /// متاجر CheapShark اللي تبي تشوف أسعارها (فاضي = كلها).
     pub stores: Vec<String>,
-    /// دول Steam اللي تقارن أسعارها (فاضي = السعودية وأوكرانيا).
+    /// دول Steam اللي تقارن أسعارها (فاضي = دولة العملة، شف `home_regions`).
     pub regions: Vec<String>,
     /// السعر اللي تبيه لكل لعبة (بالريال): لما يوصله أرخص سعر يجيك تنبيه.
     pub targets: BTreeMap<String, f64>,
+    /// نفس السعر مثل ما كتبته لو بعملة غير الريال (عشان ما يتحرك مع سعر الصرف).
+    pub target_inputs: BTreeMap<String, TargetInput>,
+    /// العملة اللي تنعرض فيها الأسعار (وحدة من `CURRENCIES`).
+    pub currency: String,
     /// الحساب اللي تنفتح عليه صفحات Steam من القائمة (None = اسألني).
     pub store_account: Option<u32>,
     /// ألعاب حذفها المستخدم من قائمة الرغبات وكانت جاية من حساب Steam عام (غير مسجّل دخول ويب) عشان ما ترجع مع التحديث.
     #[serde(default)]
     pub hidden: Vec<String>,
+}
+
+/// السعر اللي تبيه بالعملة اللي كتبته فيها.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+pub struct TargetInput {
+    pub amount: f64,
+    pub currency: String,
 }
 
 /// أقل سعر شفناه للعبة من بدينا نتابعها.
@@ -68,7 +80,7 @@ pub fn update_lows(mut lows: BTreeMap<String, Low>, now: &[(String, String, f64)
 }
 
 /// دول Steam اللي نقدر نقارن أسعارها، وعملة كل وحدة (للتحويل للريال).
-pub const REGIONS: [(&str, &str); 10] = [
+pub const REGIONS: [(&str, &str); 12] = [
     ("SA", "SAR"),
     ("UA", "UAH"),
     ("US", "USD"),
@@ -79,10 +91,77 @@ pub const REGIONS: [(&str, &str); 10] = [
     ("BR", "BRL"),
     ("DE", "EUR"),
     ("GB", "GBP"),
+    ("CN", "CNY"),
+    ("RU", "RUB"),
 ];
 
+/// العملات اللي تقدر تعرض الأسعار فيها. لازم تطابق `CURRENCIES` في money.ts.
+pub const CURRENCIES: [&str; 6] = ["USD", "EUR", "GBP", "CNY", "RUB", "SAR"];
+
+/// دول Steam الافتراضية لكل عملة. لازم تطابق `HOME_REGIONS` في money.ts.
+fn home_regions(currency: &str) -> &'static [&'static str] {
+    match currency {
+        "USD" => &["US"],
+        "EUR" => &["DE"],
+        "GBP" => &["GB"],
+        "CNY" => &["CN"],
+        "RUB" => &["RU"],
+        _ => &["SA", "UA"],
+    }
+}
+
+/// عملة الدولة المختارة في ويندوز (لأول تشغيل)، والدولار لأي دولة ما عندنا عملتها. دالة صافية.
+fn currency_of_country(country: &str) -> &'static str {
+    match country {
+        "SA" => "SAR",
+        "GB" => "GBP",
+        "CN" => "CNY",
+        "RU" => "RUB",
+        "AT" | "BE" | "BG" | "CY" | "DE" | "EE" | "ES" | "FI" | "FR" | "GR" | "HR" | "IE" | "IT" | "LT" | "LU" | "LV" | "MT" | "NL" | "PT" | "SI" | "SK" => "EUR",
+        _ => "USD",
+    }
+}
+
+fn windows_country() -> String {
+    winreg::RegKey::predef(winreg::enums::HKEY_CURRENT_USER)
+        .open_subkey("Control Panel\\International\\Geo")
+        .and_then(|k| k.get_value("Name"))
+        .unwrap_or_default()
+}
+
+/// العملة المحفوظة. جهاز جديد (ما فيه ملف): من دولة ويندوز. ملف قديم قبل ما تنضاف العملات: ريال مثل ما كان. دالة صافية.
+fn pick_currency(saved: &str, has_file: bool, country: &str) -> String {
+    match CURRENCIES.iter().find(|c| **c == saved) {
+        Some(c) => c.to_string(),
+        None if has_file => "SAR".into(),
+        None => currency_of_country(country).into(),
+    }
+}
+
+/// سعر بالريال مكتوب بالعملة المختارة (مثل «$9.99»)، وبالريال لو ما عندنا سعر صرف. دالة صافية.
+pub fn show_money(sar: f64, currency: &str, rates: &BTreeMap<String, f64>) -> String {
+    let (amount, code) = match rates.get(currency).filter(|r| **r > 0.0) {
+        Some(rate) if currency != "SAR" => (sar * rate, currency),
+        _ => (sar, "SAR"),
+    };
+    // العملات اللي وحدتها صغيرة نكتبها بدون كسور
+    let cents = if matches!(code, "USD" | "EUR" | "GBP") || amount < 10.0 { (amount * 100.0).round() } else { amount.round() * 100.0 };
+    crate::bundles::money(cents.max(0.0) as u64, code)
+}
+
+/// الأسعار اللي تبيها بالريال بسعر صرف اليوم. دالة صافية.
+fn target_sar(s: &Settings, rates: &BTreeMap<String, f64>) -> BTreeMap<String, f64> {
+    let mut out = s.targets.clone();
+    for (id, typed) in &s.target_inputs {
+        if let Some(rate) = rates.get(&typed.currency).filter(|r| **r > 0.0) {
+            out.insert(id.clone(), typed.amount / rate);
+        }
+    }
+    out
+}
+
 fn regions_of(s: &Settings) -> Vec<String> {
-    if s.regions.is_empty() { vec!["SA".into(), "UA".into()] } else { s.regions.clone() }
+    if s.regions.is_empty() { home_regions(&s.currency).iter().map(|c| c.to_string()).collect() } else { s.regions.clone() }
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -356,11 +435,8 @@ pub(crate) fn usd_to_sar(usd: f64, rates: &BTreeMap<String, f64>) -> Option<f64>
 
 /// أرخص سعر Steam بالريال (من كل الدول اللي تتابعها).
 fn steam_min(item: &WishItem) -> Option<f64> {
-    let mut prices: Vec<f64> = item.regions.iter().filter_map(|r| r.sar).collect();
-    if let Some(s) = item.steam.as_ref().filter(|s| s.cents > 0) {
-        prices.push(s.cents as f64 / 100.0);
-    }
-    prices.into_iter().reduce(f64::min)
+    let cheapest = item.regions.iter().filter_map(|r| r.sar).reduce(f64::min);
+    cheapest.or_else(|| item.steam.as_ref().filter(|s| s.cents > 0).map(|s| s.cents as f64 / 100.0))
 }
 
 /// أرخص متجر (غير Steam) من اللي اخترتها.
@@ -370,7 +446,8 @@ pub(crate) fn best_deal<'a>(item: &'a WishItem, stores: &[String]) -> Option<&'a
 
 /// تخفيض حقيقي: Steam نفسه مخفّضها، أو متجر يبيعها أرخص من Steam. يرجع النسبة. دالة صافية.
 pub fn real_sale(item: &WishItem, stores: &[String], rates: &BTreeMap<String, f64>) -> Option<u32> {
-    let steam_off = item.regions.iter().map(|r| r.discount).chain(item.steam.as_ref().map(|s| s.discount)).max().unwrap_or(0);
+    let regions = item.regions.iter().map(|r| r.discount).max();
+    let steam_off = regions.or_else(|| item.steam.as_ref().map(|s| s.discount)).unwrap_or(0);
     if steam_off > 0 {
         return Some(steam_off);
     }
@@ -492,7 +569,13 @@ struct Prices {
 }
 
 pub fn settings() -> Settings {
-    util::read_json(SETTINGS).unwrap_or_default()
+    let saved: Result<Settings, String> = util::read_json(SETTINGS);
+    let has_file = util::data_dir().is_ok_and(|d| d.join(SETTINGS).exists());
+    let mut s = saved.unwrap_or_default();
+    if !CURRENCIES.contains(&s.currency.as_str()) {
+        s.currency = pick_currency(&s.currency, has_file, &windows_country());
+    }
+    s
 }
 
 pub fn set_settings(s: &Settings) -> Result<(), String> {
@@ -946,7 +1029,7 @@ pub fn refresh_with(http: &dyn Http, force: bool, web: &BTreeMap<u32, Vec<String
     let latest_s = settings();
     let names = stores(http);
     let chosen: Vec<String> = if latest_s.stores.is_empty() { DEFAULT_STORES.iter().map(|x| x.to_string()).collect() } else { latest_s.stores.clone() };
-    let alerts = alerts(&old.items, &items, &chosen, &names, &rates, &latest_s.targets);
+    let alerts = alerts(&old.items, &items, &chosen, &names, &rates, &target_sar(&latest_s, &rates));
     let seen: Vec<(String, String, f64)> = items
         .iter()
         .filter(|i| i.coming.is_none())
@@ -1215,7 +1298,9 @@ pub fn to_sar(cents: u64, currency: &str, rates: &BTreeMap<String, f64>) -> Opti
 
 /// بحث عن لعبة في متجر Steam (عشان تضيفها). (رقمها، اسمها، سعرها).
 pub fn search(http: &dyn Http, term: &str) -> Vec<(String, String, String)> {
-    let url = format!("https://store.steampowered.com/api/storesearch/?term={}&l=english&cc=SA", encode(term.trim()));
+    let currency = settings().currency;
+    let country = home_regions(&currency)[0];
+    let url = format!("https://store.steampowered.com/api/storesearch/?term={}&l=english&cc={country}", encode(term.trim()));
     let Ok(body) = http.get(&url, &[AGENT]) else { return Vec::new() };
     let value: serde_json::Value = serde_json::from_str(&body).unwrap_or_default();
     value
@@ -1229,7 +1314,7 @@ pub fn search(http: &dyn Http, term: &str) -> Vec<(String, String, String)> {
                     let price = i
                         .pointer("/price/final")
                         .and_then(|p| p.as_u64())
-                        .map(|c| format!("{:.2} SR", c as f64 / 100.0))
+                        .map(|c| crate::bundles::money(c, &currency))
                         .unwrap_or_default();
                     Some((id, name, price))
                 })
@@ -1242,6 +1327,48 @@ pub fn search(http: &dyn Http, term: &str) -> Vec<(String, String, String)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn currency_choice_and_defaults() {
+        // المحفوظة تبقى، والملف القديم ريال، والجهاز الجديد من دولته
+        assert_eq!(pick_currency("EUR", true, "SA"), "EUR");
+        assert_eq!(pick_currency("", true, "US"), "SAR");
+        assert_eq!(pick_currency("", false, "SA"), "SAR");
+        assert_eq!(pick_currency("", false, "FR"), "EUR");
+        assert_eq!(pick_currency("XXX", false, "EG"), "USD");
+        // كل عملة لها دولة نعرف عملتها
+        for c in CURRENCIES {
+            let home = home_regions(c)[0];
+            assert_eq!(REGIONS.iter().find(|(r, _)| *r == home).map(|(_, cur)| *cur), Some(c));
+        }
+        let s = Settings { currency: "USD".into(), ..Default::default() };
+        assert_eq!(regions_of(&s), vec!["US"]);
+        assert_eq!(regions_of(&Settings { regions: vec!["TR".into()], ..s }), vec!["TR"]);
+    }
+
+    #[test]
+    fn shows_money_in_the_chosen_currency() {
+        let rates = parse_rates(r#"{"rates":{"SAR":1,"USD":0.25,"EUR":0.2,"RUB":20,"CNY":2}}"#);
+        assert_eq!(show_money(79.8, "USD", &rates), "$19.95");
+        assert_eq!(show_money(100.0, "EUR", &rates), "20€");
+        assert_eq!(show_money(79.8, "RUB", &rates), "1596 ₽");
+        assert_eq!(show_money(43.2, "CNY", &rates), "¥86");
+        assert_eq!(show_money(43.2, "SAR", &rates), "43 SR");
+        // ما عندنا سعر صرف: بالريال، ما نخمّن
+        assert_eq!(show_money(43.2, "GBP", &rates), "43 SR");
+    }
+
+    #[test]
+    fn typed_targets_follow_todays_rate() {
+        let rates = parse_rates(r#"{"rates":{"USD":0.25}}"#);
+        let mut s = Settings::default();
+        s.targets.insert("1".into(), 50.0);
+        s.targets.insert("2".into(), 77.0);
+        s.target_inputs.insert("2".into(), TargetInput { amount: 20.0, currency: "USD".into() });
+        let t = target_sar(&s, &rates);
+        assert_eq!((t["1"], t["2"]), (50.0, 80.0));
+        assert_eq!(target_sar(&s, &BTreeMap::new())["2"], 77.0);
+    }
 
     #[test]
     fn reads_wishlists_prices_and_deals() {

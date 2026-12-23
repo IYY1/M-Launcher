@@ -20,7 +20,7 @@ export function Sources() {
     ["PCGamingWiki", "https://www.pcgamingwiki.com", tr("معلومات الإعدادات والمحركات، ووصف وأغلفة الألعاب اللي مو في Steam. المحتوى برخصة CC BY-NC-SA 3.0.", "Settings and engine info, plus details and covers for games not on Steam. Content under CC BY-NC-SA 3.0.")],
     ["Microsoft Store", "https://apps.microsoft.com", tr("أغلفة ألعاب Xbox ووصفها.", "Covers and details for Xbox games.")],
     ["SteamSpy", "https://steamspy.com", tr("تصنيفات الألعاب (لذوقك).", "Game tags (for your taste).")],
-    ["Exchange Rate API", "https://www.exchangerate-api.com", tr("أسعار الصرف للتحويل للريال (Rates By Exchange Rate API).", "Exchange rates for converting to riyals (Rates By Exchange Rate API).")],
+    ["Exchange Rate API", "https://www.exchangerate-api.com", tr("أسعار الصرف لتحويل الأسعار لعملتك (Rates By Exchange Rate API).", "Exchange rates for converting prices to your currency (Rates By Exchange Rate API).")],
     ["Epic Games Store", "https://store.epicgames.com", tr("الألعاب المجانية هالأسبوع، وتحميل ألعابك المملوكة رسمياً عبر Legendary.", "This week's free games, and downloading games you legitimately own via Legendary.")],
   ];
   return (

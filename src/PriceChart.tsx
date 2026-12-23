@@ -1,10 +1,11 @@
-// رسم أسعار اللعبة مع الوقت (بالريال): خط لكل دولة Steam تتابعها، وخط لأرخص متجر.
+// رسم أسعار اللعبة مع الوقت (بالعملة اللي اخترتها): خط لكل دولة Steam تتابعها، وخط لأرخص متجر.
 // السجل يبدأ من أول ما البرنامج تابع اللعبة (ما فيه مصدر مجاني للأسعار القديمة).
 
 import { useEffect, useMemo, useState } from "react";
 import Icon from "./Icon";
 import * as api from "./api";
 import { lang, tr } from "./i18n";
+import { amountText, currencyCode, fromSar, money } from "./money";
 import type { PriceLow, PricePoint } from "./types";
 
 /** ألوان ثابتة لكل خط (اللون يتبع الخط، ما يتغير لو أخفيت خط ثاني). */
@@ -36,7 +37,14 @@ interface Props {
 }
 
 export default function PriceChart({ appId, regionName, low }: Props) {
-  const [points, setPoints] = useState<PricePoint[] | null>(api.inApp ? null : mockHistory());
+  // السجل محفوظ بالريال، ونحوّله مرة وحدة هنا
+  const [saved, setPoints] = useState<PricePoint[] | null>(api.inApp ? null : mockHistory());
+  const unit = fromSar(1);
+  const points = useMemo(
+    () => saved?.map((p) => ({ ...p, steam: Object.fromEntries(Object.entries(p.steam).map(([c, v]) => [c, v * unit])), store: p.store == null ? null : p.store * unit })) ?? null,
+    [saved, unit],
+  );
+  const lowest = low ? fromSar(low.sar) : null;
   const [hidden, setHidden] = useState<string[]>([]);
   const [hover, setHover] = useState<number | null>(null);
 
@@ -84,7 +92,7 @@ export default function PriceChart({ appId, regionName, low }: Props) {
 
   const shown = series.filter((s) => !hidden.includes(s.key));
   const values = shown.flatMap((s) => points.map(s.value)).filter((v): v is number => v != null);
-  if (low && !hidden.includes("low")) values.push(low.sar);
+  if (lowest != null && !hidden.includes("low")) values.push(lowest);
   const max = Math.max(1, ...values);
   const min = Math.min(...values, max);
   // الأرقام على المحور: من تحت أقل سعر بشوي لفوق أعلى سعر بشوي
@@ -127,7 +135,7 @@ export default function PriceChart({ appId, regionName, low }: Props) {
     <section className="st-card pc">
       <h3>
         <Icon name="trend" />{tr("السعر مع الوقت", "Price over time")}
-        <small>{tr(`بالريال، من ${date(first)}`, `In SR, since ${date(first)}`)}</small>
+        <small>{tr(`بالـ ${currencyCode()}، من ${date(first)}`, `In ${currencyCode()}, since ${date(first)}`)}</small>
       </h3>
       <div className="pc-legend">
         {series.map((s) => (
@@ -149,7 +157,7 @@ export default function PriceChart({ appId, regionName, low }: Props) {
             <g key={t}>
               <line className="pc-grid" x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} />
               <text className="pc-axis" x={PAD.left - 8} y={y(t) + 4} textAnchor="end">
-                {Math.round(t)}
+                {Number(t.toFixed(step < 1 ? 1 : 0))}
               </text>
             </g>
           ))}
@@ -160,7 +168,7 @@ export default function PriceChart({ appId, regionName, low }: Props) {
           <text className="pc-axis" x={W - PAD.right} y={H - 6} direction={rtl ? "rtl" : "ltr"} textAnchor={rtl ? "start" : "end"}>
             {date(last)}
           </text>
-          {low && !hidden.includes("low") && <line className="pc-low" x1={PAD.left} x2={W - PAD.right} y1={y(low.sar)} y2={y(low.sar)} />}
+          {lowest != null && !hidden.includes("low") && <line className="pc-low" x1={PAD.left} x2={W - PAD.right} y1={y(lowest)} y2={y(lowest)} />}
           {shown.map((s) => (
             <path key={s.key} d={path(s.value)} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
           ))}
@@ -183,7 +191,7 @@ export default function PriceChart({ appId, regionName, low }: Props) {
                 <span key={s.key}>
                   <i style={{ background: s.color }} />
                   {s.label}
-                  <em dir="ltr">{v.toFixed(0)} SR</em>
+                  <em dir="ltr">{amountText(v)}</em>
                 </span>
               );
             })}
@@ -210,7 +218,7 @@ function niceStep(raw: number): number {
 export function LowSeen({ low, date }: { low: PriceLow; date: string }) {
   return (
     <>
-      {tr("أقل سعر شفناه", "Lowest seen")} <bdi dir="ltr">≈ {low.sar.toFixed(0)} SR</bdi> · <bdi dir="ltr">{low.atWhere}</bdi> · <bdi>{date}</bdi>
+      {tr("أقل سعر شفناه", "Lowest seen")} <bdi dir="ltr">≈ {money(low.sar)}</bdi> · <bdi dir="ltr">{low.atWhere}</bdi> · <bdi>{date}</bdi>
     </>
   );
 }
