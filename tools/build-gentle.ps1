@@ -7,7 +7,8 @@ param([switch]$Basic)
 
 $root = Split-Path -Parent $PSScriptRoot
 $cores = [Environment]::ProcessorCount
-$env:CARGO_BUILD_JOBS = [string][math]::Max(2, [math]::Floor($cores / 2))
+# On GitHub nobody is using the PC, so the build takes every core
+$env:CARGO_BUILD_JOBS = if ($env:GITHUB_ACTIONS) { "$cores" } else { [string][math]::Max(2, [math]::Floor($cores / 2)) }
 $script = if ($Basic) { "npx tauri build" } else { "npm run build:app" }
 # No local folder names inside the built program
 $env:RUSTFLAGS = "--remap-path-prefix=$root=. --remap-path-prefix=$env:USERPROFILE=/home"
@@ -19,7 +20,7 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 
 # Child processes (cargo, rustc, node, makensis) inherit the Idle priority from cmd.
 $p = Start-Process cmd.exe -ArgumentList "/c $script > `"$log`" 2>&1" -WorkingDirectory $root -WindowStyle Hidden -PassThru
-$p.PriorityClass = 'Idle'
+if (-not $env:GITHUB_ACTIONS) { $p.PriorityClass = 'Idle' }
 $p.WaitForExit()
 Get-Content $log -Tail 4
 exit $p.ExitCode

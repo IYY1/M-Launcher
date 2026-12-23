@@ -15,7 +15,7 @@ if (-not $SkipApp) {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
-$nsis = Join-Path $root "src-tauri\target\release\bundle\nsis\M Launcher_0.1.1_x64-setup.exe"
+$nsis = Join-Path $root "src-tauri\target\release\bundle\nsis\M Launcher_0.1.2_x64-setup.exe"
 if (-not (Test-Path $nsis)) {
     Write-Error "NSIS payload not found at $nsis"
     exit 1
@@ -23,7 +23,7 @@ if (-not (Test-Path $nsis)) {
 
 Copy-Item (Join-Path $root "src-tauri\icons\icon.png") (Join-Path $root "installer\ui\icon.png") -Force
 
-$cores = [Math]::Max(2, [int]([Environment]::ProcessorCount / 2))
+$cores = if ($env:GITHUB_ACTIONS) { [Environment]::ProcessorCount } else { [Math]::Max(2, [int]([Environment]::ProcessorCount / 2)) }
 $env:CARGO_BUILD_JOBS = "$cores"
 $env:RUSTFLAGS = "--remap-path-prefix=$root=. --remap-path-prefix=$env:USERPROFILE=/home"
 $env:CARGO_TARGET_DIR = Join-Path $root "src-tauri\target"
@@ -34,7 +34,7 @@ $proc = Start-Process -FilePath "cargo" `
     -WorkingDirectory $root `
     -NoNewWindow -PassThru
 $null = $proc.Handle
-$proc.PriorityClass = [System.Diagnostics.ProcessPriorityClass]::Idle
+if (-not $env:GITHUB_ACTIONS) { $proc.PriorityClass = [System.Diagnostics.ProcessPriorityClass]::Idle }
 $proc.WaitForExit()
 if ($proc.ExitCode -ne 0) { exit $proc.ExitCode }
 

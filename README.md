@@ -117,10 +117,11 @@ You shouldn't have to take my word for it. **M Launcher is open source and all i
 - Your library, play time and settings stay on your PC.
 - It does go online for prices, covers, news and game lengths. To look those up it sends game names or store IDs to the services under [Credits](#credits).
 - The only server of ours is a small one that looks up game lengths on IGDB. It receives game names and Steam game IDs, and its code is in [`server/lengths`](server/lengths).
+- The full list of services and what each one is asked: [PRIVACY.md](PRIVACY.md).
 
 **🛡️ Your PC**
 - The launcher installs without administrator rights. Windows asks for permission only for things that need it: turning on frame measuring (once), games that require it, and MESH Ranks if you choose it.
-- Updates come only from this repository's releases, and a download is refused if its SHA-256 doesn't match the one GitHub publishes.
+- Updates come only from this repository's releases (the address is fixed in the code), and a download is refused if its SHA-256 doesn't match the one GitHub publishes.
 - Extra tools are pinned: Legendary's download is checked against a known hash before it runs.
 - Frame measuring uses Windows' own event tracing through PresentMon. The launcher doesn't inject anything into your games or change their memory.
 - Before it edits a game's settings file it keeps your original, and one button puts it back.
@@ -207,6 +208,14 @@ Data: Steam, Epic Games Store, Microsoft Store, CheapShark, HowLongToBeat, IGDB,
 Built with Tauri, React and Rust, and with PresentMon by Intel. Every open-source part and its license is in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 M Launcher is an independent fan-made project. It isn't affiliated with or endorsed by Valve, Epic Games, Microsoft, HowLongToBeat, Marvel, NetEase or any other company. Game names, logos and artwork belong to their owners. The screenshots use sample data.
+
+## Code signing policy
+
+Releases are **not signed yet**. We plan to apply for free open-source signing, and this section will say so when it is in place.
+
+- **Who changes the code, reviews it and approves releases:** [IYY1](https://github.com/IYY1).
+- **Where installers come from:** [GitHub builds them](.github/workflows/build.yml) from the code in this repository, installs the result on a clean Windows machine and checks that it opens. Releases up to 0.1.1 were built on the author's PC instead.
+- **Privacy:** [PRIVACY.md](PRIVACY.md).
 
 ## License
 

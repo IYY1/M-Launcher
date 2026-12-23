@@ -9,59 +9,8 @@ use crate::util;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
-const CONFIG_FILE: &str = "updater.json";
-pub const DEFAULT_REPO: &str = "IYY1/M-Launcher";
-
-#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
-#[serde(rename_all = "camelCase", default)]
-struct Config {
-    pub repo: String,
-}
-
-impl Default for Config {
-    fn default() -> Self {
-        Self { repo: DEFAULT_REPO.to_string() }
-    }
-}
-
-/// يقرأ اسم مستودع GitHub (`owner/repo`).
-pub fn repo() -> String {
-    let cfg: Config = util::read_json(CONFIG_FILE).unwrap_or_default();
-    let trimmed = cfg.repo.trim();
-    if is_valid_repo(trimmed) {
-        trimmed.to_string()
-    } else {
-        DEFAULT_REPO.to_string()
-    }
-}
-
-/// يحفظ مستودع GitHub بعد التحقق من صيغته (`owner/repo`).
-pub fn set_repo(next: &str) -> Result<String, String> {
-    let clean = next
-        .trim()
-        .trim_start_matches("https://github.com/")
-        .trim_start_matches("http://github.com/")
-        .trim_end_matches('/')
-        .trim_end_matches(".git");
-    if !is_valid_repo(clean) {
-        return Err(util::tr(
-            "صيغة المستودع لازم تكون owner/repo (مثل IYY1/M-Launcher)",
-            "Repository must be in owner/repo format (e.g. IYY1/M-Launcher)",
-        )
-        .into());
-    }
-    util::write_json(CONFIG_FILE, &Config { repo: clean.to_string() })?;
-    Ok(clean.to_string())
-}
-
-pub fn is_valid_repo(s: &str) -> bool {
-    let mut parts = s.split('/');
-    let (Some(a), Some(b), None) = (parts.next(), parts.next(), parts.next()) else {
-        return false;
-    };
-    let ok = |p: &str| !p.is_empty() && p.len() <= 80 && p.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'));
-    ok(a) && ok(b)
-}
+/// المصدر الوحيد للتحديثات. ثابت، عشان ما يقدر أحد يحوّل البرنامج لمستودع ثاني.
+const REPO: &str = "IYY1/M-Launcher";
 
 #[derive(Serialize, Clone, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -201,7 +150,7 @@ pub fn parse_release(body: &str, current_version: &str, repo_slug: &str) -> Opti
 
 /// يفحص آخر إصدار على GitHub Releases.
 pub fn check(http: &dyn Http, current_version: &str) -> Result<UpdateInfo, String> {
-    let r = repo();
+    let r = REPO.to_string();
     let url = format!("https://api.github.com/repos/{r}/releases/latest");
     let ua = format!("M-Launcher/{current_version}");
     let body = match http.get(
@@ -327,10 +276,7 @@ mod tests {
     }
 
     #[test]
-    fn validates_repo_and_trusted_urls() {
-        assert!(is_valid_repo("IYY1/M-Launcher"));
-        assert!(!is_valid_repo("invalid"));
-        assert!(!is_valid_repo("a/b/c"));
+    fn validates_trusted_urls() {
         assert!(is_trusted_download_url("https://github.com/IYY1/M-Launcher/releases/download/v0.2.0/M-Launcher-Setup.exe"));
         assert!(!is_trusted_download_url("https://evil.example.com/M-Launcher-Setup.exe"));
     }

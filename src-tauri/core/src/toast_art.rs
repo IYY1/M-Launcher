@@ -35,7 +35,10 @@ pub fn local(src: &str) -> Option<PathBuf> {
     if src.is_empty() {
         return None;
     }
-    if !src.starts_with("http://") && !src.starts_with("https://") {
+    if src.starts_with("http://") {
+        return None; // بدون تشفير: ما نحمّلها
+    }
+    if !src.starts_with("https://") {
         let path = PathBuf::from(src);
         return path.is_file().then_some(path);
     }

@@ -495,8 +495,6 @@ export interface UpdateInfo {
 
 export const checkAppUpdate = () => invoke<UpdateInfo>("check_app_update");
 export const installAppUpdate = () => invoke<void>("install_app_update");
-export const updaterRepo = () => (inApp ? invoke<string>("updater_repo") : Promise.resolve("IYY1/M-Launcher"));
-export const setUpdaterRepo = (repo: string) => invoke<string>("set_updater_repo", { repo });
 
 /** قبل اللعب وبعده، ونسخ الحفظ. */
 export const getSessionSettings = () => invoke<SessionSettings>("get_session_settings");

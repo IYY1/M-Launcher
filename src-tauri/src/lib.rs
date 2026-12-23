@@ -1384,16 +1384,6 @@ fn install_app_update(app: tauri::AppHandle) -> Result<(), String> {
     Ok(())
 }
 
-#[tauri::command]
-fn updater_repo() -> String {
-    mesh_launcher_core::updater::repo()
-}
-
-#[tauri::command]
-fn set_updater_repo(repo: String) -> Result<String, String> {
-    mesh_launcher_core::updater::set_repo(&repo)
-}
-
 /// قبل اللعب وبعده، ونسخ الحفظ.
 #[tauri::command]
 fn get_session_settings() -> mesh_launcher_core::session::Settings {
@@ -2394,8 +2384,6 @@ pub fn run() {
             test_session_summary,
             check_app_update,
             install_app_update,
-            updater_repo,
-            set_updater_repo,
             get_session_settings,
             set_session_settings,
             app_choices,

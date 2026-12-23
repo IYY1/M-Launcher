@@ -2098,40 +2098,15 @@ function TrophiesTab({ setNotice }: { setNotice: (text: string) => void }) {
 }
 
 function UpdateSection({ setNotice }: { setNotice: (text: string) => void }) {
-  const [repo, setRepo] = useState("IYY1/M-Launcher");
-  const [savedRepo, setSavedRepo] = useState("IYY1/M-Launcher");
   const [checking, setChecking] = useState(false);
   const [installing, setInstalling] = useState(false);
   const [info, setInfo] = useState<api.UpdateInfo | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
-  useEffect(() => {
-    api.updaterRepo().then((r) => {
-      setRepo(r);
-      setSavedRepo(r);
-    }, () => {});
-  }, []);
-
-  const saveRepo = async () => {
-    try {
-      const clean = await api.setUpdaterRepo(repo);
-      setRepo(clean);
-      setSavedRepo(clean);
-      setNotice(tr("انحفظ رابط مستودع التحديثات ✓", "Update repository saved ✓"));
-    } catch (e) {
-      setNotice(String(e));
-    }
-  };
-
   const checkNow = async () => {
     setChecking(true);
     setErr(null);
     try {
-      if (repo.trim() !== savedRepo) {
-        const clean = await api.setUpdaterRepo(repo);
-        setRepo(clean);
-        setSavedRepo(clean);
-      }
       const res = await api.checkAppUpdate();
       setInfo(res);
     } catch (e) {
@@ -2160,7 +2135,7 @@ function UpdateSection({ setNotice }: { setNotice: (text: string) => void }) {
       <h3>{tr("تحديثات البرنامج (GitHub Releases)", "App updates (GitHub Releases)")}</h3>
       <div className="setting-row">
         <span>
-          <strong>{tr("الإصدار الحالي: v0.1.1", "Current version: v0.1.1")}</strong>
+          <strong>{tr("الإصدار الحالي: v0.1.2", "Current version: v0.1.2")}</strong>
           <small>{tr("يشيّك تلقائياً على GitHub Releases ويحمّل M-Launcher-Setup.exe الجديد بضغطة وحدة.", "Checks GitHub Releases automatically and installs new M-Launcher-Setup.exe builds in one click.")}</small>
         </span>
         <button type="button" className="btn small primary" disabled={!api.inApp || checking} onClick={checkNow}>
@@ -2189,25 +2164,6 @@ function UpdateSection({ setNotice }: { setNotice: (text: string) => void }) {
         </div>
       )}
       {err && <p className="settings-hint">{err}</p>}
-      <div className="setting-row column">
-        <span>
-          <strong>{tr("مستودع GitHub للتحديثات", "GitHub repository")}</strong>
-          <small>{tr("ارفع ملف M-Launcher-Setup.exe داخل Release جديد في هذا المستودع وسيصل التحديث لكل من يستخدم البرنامج.", "Upload M-Launcher-Setup.exe to a new Release in this repo and every user gets notified automatically.")}</small>
-        </span>
-        <div className="key-row">
-          <input
-            type="text"
-            className="text-input"
-            dir="ltr"
-            value={repo}
-            onChange={(e) => setRepo(e.target.value)}
-            placeholder="IYY1/M-Launcher"
-          />
-          <button type="button" className="btn small" disabled={!api.inApp || repo.trim() === savedRepo} onClick={saveRepo}>
-            {tr("حفظ", "Save")}
-          </button>
-        </div>
-      </div>
     </section>
   );
 }

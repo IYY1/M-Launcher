@@ -17,6 +17,22 @@ env:
   MESH_RANKS_COMMIT: 18d6e17b116d77939f1bb8058233ed371c3ea718
 
 jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Get M Launcher
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Test
+        shell: pwsh
+        run: |
+          rustup toolchain install $env:RUST_TOOLCHAIN --profile minimal --no-self-update
+          rustup default $env:RUST_TOOLCHAIN
+          cargo test --locked --manifest-path src-tauri\Cargo.toml -p mesh-launcher-core --lib
+
   build:
     runs-on: windows-2025
     timeout-minutes: 60
@@ -68,9 +84,6 @@ jobs:
       - name: Install packages
         run: npm ci
 
-      - name: Test
-        run: cargo test --locked --manifest-path src-tauri\Cargo.toml -p mesh-launcher-core --lib
-
       - name: Build the installer
         run: |
           & .\tools\build-installer.ps1
@@ -120,7 +133,7 @@ jobs:
 
   draft-release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build, try-it]
+    needs: [test, build, try-it]
     runs-on: ubuntu-latest
     permissions:
       contents: write
