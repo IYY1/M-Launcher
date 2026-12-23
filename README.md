@@ -98,14 +98,14 @@ Pick a full look, not just a color.
 
 ### MESH Ranks (optional)
 
-A small companion that records each account's competitive rank and shows it next to your accounts.
+A small companion that records each account's competitive rank and shows it next to your accounts. It is open source too: [IYY1/MESH-Ranks](https://github.com/IYY1/MESH-Ranks).
 
 > [!IMPORTANT]
 > MESH Ranks is made for and tested on **Marvel Rivals only**. Other games in its list are experimental and untested. It is off by default: tick it in the installer if you want it.
 
 ## Is it safe?
 
-You shouldn't have to take my word for it. **M Launcher is open source and all its code is in this repository**, so anyone can read exactly what the program does or build it themselves. The one exception is the optional MESH Ranks companion: it is a separate program and its code isn't published here yet, so leave it unticked if that matters to you.
+You shouldn't have to take my word for it. **M Launcher is open source and all its code is in this repository**, so anyone can read exactly what the program does or build it themselves. The optional MESH Ranks companion is a separate program with [its own open repository](https://github.com/IYY1/MESH-Ranks).
 
 **🔒 Your accounts**
 - There is no M Launcher account. Nothing to sign up for.
@@ -229,7 +229,7 @@ M Launcher is an independent fan-made project. It isn't affiliated with or endor
 - ⏱️ **كم تاخذ اللعبة** عشان تخلصها، واقتراحات على قد وقتك.
 - 🏅 **MESH Ranks (اختياري):** مخصص لـ **Marvel Rivals** ومجرّب عليها بس.
 
-**هل هو آمن؟** كود M Launcher كامل قدامك هنا (إلا برنامج MESH Ranks الاختياري، كوده ما انتشر للحين). ما فيه حساب ولا إعلانات ولا تتبع، ومكتبتك وإعداداتك تبقى على جهازك. كلمات السر تكتبها في صفحة المتجر نفسه بس، والتحديثات تنزل من هالصفحة وتنفحص قبل ما تتثبت.
+**هل هو آمن؟** كود M Launcher كامل قدامك هنا، وكود MESH Ranks الاختياري في [صفحته](https://github.com/IYY1/MESH-Ranks). ما فيه حساب ولا إعلانات ولا تتبع، ومكتبتك وإعداداتك تبقى على جهازك. كلمات السر تكتبها في صفحة المتجر نفسه بس، والتحديثات تنزل من هالصفحة وتنفحص قبل ما تتثبت.
 
 لو طلع لك تنبيه من ويندوز وقت التثبيت، فهو لأن الملف غير موقّع بشهادة مدفوعة: اضغط **More info** ثم **Run anyway**.
 
