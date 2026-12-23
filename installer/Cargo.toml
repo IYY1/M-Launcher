@@ -1,6 +1,6 @@
 [package]
 name = "m-launcher-installer"
-version = "0.1.2"
+version = "0.1.3"
 description = "M Launcher Modern Installer"
 authors = ["IYY1"]
 edition = "2024"

@@ -14,10 +14,6 @@ $script = if ($Basic) { "npx tauri build" } else { "npm run build:app" }
 $env:RUSTFLAGS = "--remap-path-prefix=$root=. --remap-path-prefix=$env:USERPROFILE=/home"
 $log = Join-Path $PSScriptRoot "build-gentle.log"
 
-# MESH Ranks goes inside the installer, next to the app
-& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "sync-mesh-ranks.ps1")
-if ($LASTEXITCODE -ne 0) { exit 1 }
-
 # Child processes (cargo, rustc, node, makensis) inherit the Idle priority from cmd.
 $p = Start-Process cmd.exe -ArgumentList "/c $script > `"$log`" 2>&1" -WorkingDirectory $root -WindowStyle Hidden -PassThru
 if (-not $env:GITHUB_ACTIONS) { $p.PriorityClass = 'Idle' }

@@ -139,7 +139,7 @@ export default function SettingsDialog(props: SettingsDialogProps) {
   orderRef.current = toolbar.order;
   const [dragState, setDragState] = useState<{ id: ToolId; offsetY: number } | null>(null);
 
-  // MESH Ranks is optional in the installer: without it, its button is hidden
+  // MESH Ranks is a separate program. If it's on this PC it is found by itself; otherwise its button is hidden
   const [hasRanks, setHasRanks] = useState(false);
   useEffect(() => {
     api.hasMeshRanks().then(setHasRanks).catch(() => {});
@@ -2135,7 +2135,7 @@ function UpdateSection({ setNotice }: { setNotice: (text: string) => void }) {
       <h3>{tr("تحديثات البرنامج (GitHub Releases)", "App updates (GitHub Releases)")}</h3>
       <div className="setting-row">
         <span>
-          <strong>{tr("الإصدار الحالي: v0.1.2", "Current version: v0.1.2")}</strong>
+          <strong>{tr("الإصدار الحالي: v0.1.3", "Current version: v0.1.3")}</strong>
           <small>{tr("يشيّك تلقائياً على GitHub Releases ويحمّل M-Launcher-Setup.exe الجديد بضغطة وحدة.", "Checks GitHub Releases automatically and installs new M-Launcher-Setup.exe builds in one click.")}</small>
         </span>
         <button type="button" className="btn small primary" disabled={!api.inApp || checking} onClick={checkNow}>

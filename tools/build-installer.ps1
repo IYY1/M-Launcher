@@ -15,7 +15,7 @@ if (-not $SkipApp) {
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
-$nsis = Join-Path $root "src-tauri\target\release\bundle\nsis\M Launcher_0.1.2_x64-setup.exe"
+$nsis = Join-Path $root "src-tauri\target\release\bundle\nsis\M Launcher_0.1.3_x64-setup.exe"
 if (-not (Test-Path $nsis)) {
     Write-Error "NSIS payload not found at $nsis"
     exit 1

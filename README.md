@@ -96,16 +96,9 @@ Pick a full look, not just a color.
 | **Epic downloads** | Download games you own directly, with [Legendary](https://github.com/legendary-gl/legendary) (optional, fetched only when you ask) |
 | **Comfort** | Controller and keyboard navigation · `Ctrl+Alt+M` opens it from anywhere · English and Arabic |
 
-### MESH Ranks (optional)
-
-A small companion that records each account's competitive rank and shows it next to your accounts. It is open source too: [IYY1/MESH-Ranks](https://github.com/IYY1/MESH-Ranks).
-
-> [!IMPORTANT]
-> MESH Ranks is made for and tested on **Marvel Rivals only**. Other games in its list are experimental and untested. It is off by default: tick it in the installer if you want it.
-
 ## Is it safe?
 
-You shouldn't have to take my word for it. **M Launcher is open source and all its code is in this repository**, so anyone can read exactly what the program does or build it themselves. The optional MESH Ranks companion is a separate program with [its own open repository](https://github.com/IYY1/MESH-Ranks).
+You shouldn't have to take my word for it. **M Launcher is open source and all its code is in this repository**, so anyone can read exactly what the program does or build it themselves.
 
 **🔒 Your accounts**
 - There is no M Launcher account. Nothing to sign up for.
@@ -120,7 +113,7 @@ You shouldn't have to take my word for it. **M Launcher is open source and all i
 - The full list of services and what each one is asked: [PRIVACY.md](PRIVACY.md).
 
 **🛡️ Your PC**
-- The launcher installs without administrator rights. Windows asks for permission only for things that need it: turning on frame measuring (once), games that require it, and MESH Ranks if you choose it.
+- The launcher installs without administrator rights. Windows asks for permission only for things that need it: turning on frame measuring (once) and games that require it.
 - Updates come only from this repository's releases (the address is fixed in the code), and a download is refused if its SHA-256 doesn't match the one GitHub publishes.
 - Extra tools are pinned: Legendary's download is checked against a known hash before it runs.
 - Frame measuring uses Windows' own event tracing through PresentMon. The launcher doesn't inject anything into your games or change their memory.
@@ -140,7 +133,7 @@ No independent company has audited the program. If you find a security problem, 
 ## Install
 
 1. Download [`M-Launcher-Setup.exe`](https://github.com/IYY1/M-Launcher/releases/latest/download/M-Launcher-Setup.exe).
-2. Run it. If you want MESH Ranks, open the options and tick it.
+2. Run it and press **Install M Launcher**.
 3. Open M Launcher. It finds your games by itself.
 
 **Needs:** Windows 10 or 11, 64-bit. To remove it, use *Installed apps* in Windows settings.
@@ -154,7 +147,7 @@ Yes, all of it.
 Yes. M Launcher starts your games through their own stores; it doesn't replace them.
 
 **Can I get banned for using it?**
-It doesn't touch the game's memory or files while you play. No launcher can promise what a game's publisher will decide, so frame measuring and MESH Ranks are both optional.
+It doesn't touch the game's memory or files while you play. No launcher can promise what a game's publisher will decide, so frame measuring is optional.
 
 **Is everything in English?**
 Yes, and you can switch to Arabic whenever you like.
@@ -177,7 +170,6 @@ You need Node.js, Rust (GNU toolchain) and the Tauri 2 prerequisites for Windows
 
 ```
 npm install
-powershell -ExecutionPolicy Bypass -File tools\sync-mesh-ranks.ps1   # once: prepares the optional MESH Ranks folder
 npm run tauri dev          # run while developing
 npm run build:app          # installer in src-tauri/target/release/bundle/nsis
 ```
@@ -236,9 +228,8 @@ Releases are **not signed yet**. We plan to apply for free open-source signing, 
 - 💸 **قائمة رغبات** تقارن الأسعار بين المتاجر والدول بالعملة اللي تختارها (دولار، يورو، إسترليني، يوان، روبل، ريال)، وتنبهك إذا وصلت السعر اللي تبيه.
 - ⚡ **قياس الأداء** وانت تلعب، ويقول لك ليش اللعبة تقطّع.
 - ⏱️ **كم تاخذ اللعبة** عشان تخلصها، واقتراحات على قد وقتك.
-- 🏅 **MESH Ranks (اختياري):** مخصص لـ **Marvel Rivals** ومجرّب عليها بس.
 
-**هل هو آمن؟** كود M Launcher كامل قدامك هنا، وكود MESH Ranks الاختياري في [صفحته](https://github.com/IYY1/MESH-Ranks). ما فيه حساب ولا إعلانات ولا تتبع، ومكتبتك وإعداداتك تبقى على جهازك. كلمات السر تكتبها في صفحة المتجر نفسه بس، والتحديثات تنزل من هالصفحة وتنفحص قبل ما تتثبت.
+**هل هو آمن؟** كود M Launcher كامل قدامك هنا. ما فيه حساب ولا إعلانات ولا تتبع، ومكتبتك وإعداداتك تبقى على جهازك. كلمات السر تكتبها في صفحة المتجر نفسه بس، والتحديثات تنزل من هالصفحة وتنفحص قبل ما تتثبت.
 
 لو طلع لك تنبيه من ويندوز وقت التثبيت، فهو لأن الملف غير موقّع بشهادة مدفوعة: اضغط **More info** ثم **Run anyway**.
 

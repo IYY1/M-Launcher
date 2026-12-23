@@ -23,10 +23,6 @@ The program goes online to show prices, covers, news, trophies and game lengths.
 
 This is the only server that belongs to the project. It receives Steam game IDs and game names, looks them up on IGDB and sends back the lengths. It isn't sent your name, your Steam ID or anything else about you. Answers are cached for a week. The code is in [`server/lengths`](server/lengths).
 
-## MESH Ranks
-
-The optional companion is off by default in the installer. What it does online is described on [its own page](https://github.com/IYY1/MESH-Ranks#is-it-safe).
-
 ## Deleting your data
 
 Uninstall M Launcher from *Installed apps* and tick the option to delete its data. That also removes the keys saved in Windows Credential Manager.

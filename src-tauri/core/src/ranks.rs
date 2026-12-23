@@ -67,6 +67,9 @@ struct Data {
     /// مجلد صور الرانكات اللي يكتبه MESH Ranks (جنب MeshRanks.exe، في أي مكان على الجهاز).
     #[serde(default)]
     ranks_dir: Option<String>,
+    /// MeshRanks.exe اللي شغّله الشخص (لما يشتغل مع ويندوز من نسخته المحمية).
+    #[serde(default)]
+    startup_task_exe: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -446,9 +449,31 @@ pub fn parse(text: &str) -> Vec<(u32, RankInfo)> {
     parse_for_game(text, "marvel_rivals")
 }
 
+/// الأماكن الممكنة لـ MeshRanks.exe، بالترتيب: اللي كتبها MESH Ranks بنفسه في `data.json` (يعني أي مجلد
+/// حطه فيه الشخص)، بعدين نسخته المحمية في Program Files. مسارات الشبكة ما ناخذها. دالة صافية.
+fn exe_candidates(text: &str, program_files: Option<&Path>) -> Vec<PathBuf> {
+    let data = serde_json::from_str::<Data>(text.trim_start_matches('\u{feff}')).ok();
+    let (task, dir) = data.map(|d| (d.startup_task_exe, d.ranks_dir)).unwrap_or_default();
+    task.map(PathBuf::from)
+        .into_iter()
+        .chain(dir.and_then(|d| Path::new(&d).parent().map(|p| p.join("MeshRanks.exe"))))
+        .chain(program_files.map(|p| p.join("MESH Ranks").join("MeshRanks.exe")))
+        .filter(|p| p.is_absolute() && !p.to_string_lossy().starts_with(r"\\"))
+        .filter(|p| p.file_name().is_some_and(|n| n.eq_ignore_ascii_case("MeshRanks.exe")))
+        .collect()
+}
+
+/// برنامج MESH Ranks على الجهاز، لو موجود. ينربط لحاله: يكفي إن الشخص فتحه مرة وحدة، بأي مجلد.
+pub fn app_exe() -> Option<PathBuf> {
+    let appdata = PathBuf::from(std::env::var_os("APPDATA")?);
+    let text = std::fs::read_to_string(appdata.join("MeshRanks").join("data.json")).unwrap_or_default();
+    let program_files = std::env::var_os("ProgramFiles").map(PathBuf::from);
+    exe_candidates(&text, program_files.as_deref()).into_iter().find(|p| p.is_file())
+}
+
 /// مجلد صور الرانكات: جنب MeshRanks.exe في مجلد البرامج.
-/// بالترتيب: المجلد اللي كتبه MESH Ranks في `data.json` (`RanksDir`)، بعدين نسخة MESH Ranks اللي
-/// تنزل مع M Launcher (`mesh-ranks\ranks` جنب البرنامج)، بعدين المكان القديم في `Desktop\programs`.
+/// بالترتيب: المجلد اللي كتبه MESH Ranks في `data.json` (`RanksDir`)، بعدين النسخة اللي
+/// كانت تنزل مع M Launcher 0.1.1 و 0.1.2 (`mesh-ranks\ranks` جنب البرنامج)، بعدين المكان القديم في `Desktop\programs`.
 fn icons_dir(text: &str) -> Option<PathBuf> {
     let from_data = serde_json::from_str::<Data>(text.trim_start_matches('\u{feff}'))
         .ok()
@@ -530,6 +555,20 @@ pub fn all() -> Vec<(u32, RankInfo)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn finds_mesh_ranks_wherever_it_was_put() {
+        let pf = Path::new(r"C:\Program Files");
+        let protected = PathBuf::from(r"C:\Program Files\MESH Ranks\MeshRanks.exe");
+        let text = "\u{feff}{\"RanksDir\":\"D:\\\\Tools\\\\My Ranks\\\\ranks\",\"Accounts\":[]}";
+        assert_eq!(exe_candidates(text, Some(pf)), [PathBuf::from(r"D:\Tools\My Ranks\MeshRanks.exe"), protected.clone()]);
+        // نسخة ويندوز المحمية شغالة: نفتح اللي حطها الشخص أول
+        let task = r#"{"RanksDir":"C:\\Program Files\\MESH Ranks\\ranks","StartupTaskExe":"E:\\x\\MeshRanks.exe"}"#;
+        assert_eq!(exe_candidates(task, None), [PathBuf::from(r"E:\x\MeshRanks.exe"), protected.clone()]);
+        // ملف ثاني أو مجلد شبكة: لا
+        assert!(exe_candidates(r#"{"RanksDir":"\\\\evil\\s\\ranks","StartupTaskExe":"C:\\Windows\\cmd.exe"}"#, None).is_empty());
+        assert_eq!(exe_candidates("", Some(pf)), [protected]);
+    }
 
     #[test]
     fn reads_mesh_ranks_data() {

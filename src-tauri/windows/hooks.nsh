@@ -34,19 +34,17 @@
       Sleep 10000
       Goto mesh_wait_loop
   mesh_done:
-  ; MESH Ranks (mesh-ranks\MeshRanks.exe) runs as administrator, so a running copy can't be closed or
-  ; overwritten from here. Windows still lets a running exe be renamed: move it aside, so the new one
-  ; can be copied in. The old file is removed the next time this runs.
-  Delete "$INSTDIR\mesh-ranks\MeshRanks.old.exe"
-  IfFileExists "$INSTDIR\mesh-ranks\MeshRanks.exe" 0 +3
-    Delete "$INSTDIR\mesh-ranks\MeshRanks.exe"
-    Rename "$INSTDIR\mesh-ranks\MeshRanks.exe" "$INSTDIR\mesh-ranks\MeshRanks.old.exe"
 !macroend
 
 ; الحذف: لو اخترت «احذف بيانات البرنامج» في الحذف، نمسح بعد مجلد بياناتنا (M-Launcher) والمفاتيح
 ; المحفوظة في خزنة ويندوز (بما فيها Epic). بدون الاختيار تظل (لو رجعت ثبّته تلقى كل شي مثل ما كان).
 ; (Tauri يمسح بروحه مجلدات com.m.launcher ومدخل التشغيل مع ويندوز.)
 !macro NSIS_HOOK_POSTUNINSTALL
+  ; 0.1.1 and 0.1.2 could put MESH Ranks here. It is a separate program now; an old copy goes with the uninstall.
+  ${If} $UpdateMode <> 1
+    RmDir /r "$INSTDIR\mesh-ranks"
+    RmDir "$INSTDIR"
+  ${EndIf}
   ${If} $DeleteAppDataCheckboxState = 1
   ${AndIf} $UpdateMode <> 1
     SetShellVarContext current

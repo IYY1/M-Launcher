@@ -114,14 +114,8 @@ fn default_install_dir() -> String {
     local_app_data().join(APP_NAME).to_string_lossy().to_string()
 }
 
-/// MESH Ranks مثبّت من قبل؟ (عشان التحديث يخلي نفس اختيارك)
-#[tauri::command]
-fn has_mesh_ranks() -> bool {
-    local_app_data().join(APP_NAME).join("mesh-ranks").join("MeshRanks.exe").is_file()
-}
-
 #[tauri::command(async)]
-fn run_install(app: AppHandle, dir: String, desktop_shortcut: bool, autostart: bool, mesh_ranks: bool) -> Result<String, String> {
+fn run_install(app: AppHandle, dir: String, desktop_shortcut: bool, autostart: bool) -> Result<String, String> {
     let clean_dir = dir.trim().trim_matches('"').trim_end_matches('\\').to_string();
     if clean_dir.is_empty() {
         return Err("Please choose a valid install folder. / اختر مجلد تثبيت صحيح.".into());
@@ -162,11 +156,6 @@ fn run_install(app: AppHandle, dir: String, desktop_shortcut: bool, autostart: b
     let exe_path = install_path.join(EXE_NAME);
     if !exe_path.is_file() {
         return Err("Setup finished, but m-launcher.exe is missing from the folder. / خلص التثبيت بس ما لقينا m-launcher.exe.".into());
-    }
-
-    // MESH Ranks اختياري: الحزمة تنزّله، ولو ما اخترته نشيل مجلده.
-    if !mesh_ranks {
-        let _ = std::fs::remove_dir_all(install_path.join("mesh-ranks"));
     }
 
     if !desktop_shortcut {
@@ -214,7 +203,6 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             default_install_dir,
-            has_mesh_ranks,
             run_install,
             launch_installed,
         ])

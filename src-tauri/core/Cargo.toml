@@ -1,6 +1,6 @@
 [package]
 name = "mesh-launcher-core"
-version = "0.1.2"
+version = "0.1.3"
 description = "منطق MESH Launcher بدون Tauri: اكتشاف الألعاب وتشغيلها. مفصول عشان ينختبر لحاله."
 edition = "2024"
 

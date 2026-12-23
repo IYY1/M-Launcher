@@ -1844,30 +1844,25 @@ fn open_notices(app: tauri::AppHandle) -> Result<(), String> {
     app.opener().open_path(file.to_string_lossy(), None::<&str>).map_err(|e| e.to_string())
 }
 
-/// يفتح MESH Ranks اللي ينزل مع M Launcher (`mesh-ranks\MeshRanks.exe`). ويندوز يسأل «نعم/لا»
+/// يفتح MESH Ranks لو موجود على الجهاز (برنامج منفصل، ونلقاه لحالنا). ويندوز يسأل «نعم/لا»
 /// لأن MESH Ranks يشتغل كمسؤول (عشان يقدر يقرا شاشة اللعبة وزر F9 وهي شغالة كمسؤول).
 /// لو فيه MESH Ranks شغال أصلاً (أي نسخة) ما يفتح ثاني: MESH Ranks يقفل النسخة القديمة لما تفتح نسخة جديدة،
-/// فكان بيبدّل نسخة الشخص بالنسخة اللي مع M Launcher. يرجع `false` لما يكون شغال.
+/// فما نبدّل نسخة شغالة. يرجع `false` لما يكون شغال.
 #[tauri::command(async)]
 fn open_mesh_ranks(app: tauri::AppHandle) -> Result<bool, String> {
-    use tauri::Manager;
     use tauri_plugin_opener::OpenerExt;
     if mesh_launcher_core::account_switch::any_process_running(&["MeshRanks.exe"]) {
         return Ok(false);
     }
-    let exe = app.path().resource_dir().map_err(|e| e.to_string())?.join("mesh-ranks").join("MeshRanks.exe");
-    if !exe.is_file() {
-        return Err("MESH Ranks not found".into());
-    }
+    let exe = mesh_launcher_core::ranks::app_exe().ok_or("MESH Ranks not found")?;
     app.opener().open_path(exe.to_string_lossy(), None::<&str>).map_err(|e| e.to_string())?;
     Ok(true)
 }
 
-/// MESH Ranks انثبت مع البرنامج؟ (اختياري في المثبّت)
+/// MESH Ranks موجود على الجهاز؟ (برنامج منفصل)
 #[tauri::command]
-fn has_mesh_ranks(app: tauri::AppHandle) -> bool {
-    use tauri::Manager;
-    app.path().resource_dir().is_ok_and(|d| d.join("mesh-ranks").join("MeshRanks.exe").is_file())
+fn has_mesh_ranks() -> bool {
+    mesh_launcher_core::ranks::app_exe().is_some()
 }
 
 /// النسخة فيها HowLongToBeat؟ (عشان صفحة المصادر تذكره)

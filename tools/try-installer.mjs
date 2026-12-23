@@ -1,5 +1,5 @@
 // Tries the finished installer the way a person would: opens it, presses Install, opens the app, installs again
-// with MESH Ranks ticked, then uninstalls. Made for a clean, throwaway Windows machine (GitHub Actions).
+// over it, then uninstalls. Made for a clean, throwaway Windows machine (GitHub Actions).
 // It installs to the normal place and closes a running M Launcher, so it refuses to run anywhere else.
 //   node tools/try-installer.mjs M-Launcher-Setup.exe shots
 import { spawn, execFileSync } from "node:child_process";
@@ -13,7 +13,6 @@ const shots = resolve(process.argv[3] ?? "shots");
 mkdirSync(shots, { recursive: true });
 const home = join(process.env.LOCALAPPDATA, "M Launcher");
 const exe = join(home, "m-launcher.exe");
-const ranks = join(home, "mesh-ranks", "MeshRanks.exe");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function check(ok, what) {
@@ -84,12 +83,10 @@ const registry = (key, value) => {
 };
 const UNINSTALL = String.raw`HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\M Launcher`;
 
-async function install(port, name, tickRanks) {
+async function install(port, name) {
   const ui = await open(setup, port);
   await sleep(1500);
   check((await ui.run("document.getElementById('btnInstall').innerText")) === "Install M Launcher", "the installer opens in English");
-  if (tickRanks) await ui.run("document.getElementById('chkRanks').checked = true");
-  else check((await ui.run("document.getElementById('chkRanks').checked")) === false, "MESH Ranks is not ticked by itself");
   await ui.shot(`${name}-start`);
   await ui.run("document.getElementById('btnInstall').click()");
   await until("the installation to finish", 150, async () => {
@@ -108,10 +105,10 @@ async function install(port, name, tickRanks) {
   stop("m-launcher-installer.exe");
 }
 
-// 1. A normal install, without MESH Ranks
+// 1. A normal install
 check(!existsSync(home), "the machine is clean");
-await install(9333, "1-install", false);
-check(!existsSync(join(home, "mesh-ranks")), "MESH Ranks is left out when it isn't ticked");
+await install(9333, "1-install");
+check(!existsSync(join(home, "mesh-ranks")), "MESH Ranks isn't in the installer");
 check(existsSync(join(home, "PresentMon.exe")), "PresentMon is there");
 check(registry(UNINSTALL, "DisplayVersion").includes("REG_SZ"), "it is listed in Installed apps");
 
@@ -125,15 +122,35 @@ console.log((await app.run("document.body.innerText")).replace(/\s+/g, " ").slic
 check(app.errors.length === 0, `no errors in the app ${app.errors.join(" | ")}`);
 const wishlist = await app.run("window.__TAURI_INTERNALS__.invoke('wishlist_state')");
 check(["USD", "EUR", "GBP", "CNY", "RUB", "SAR"].includes(wishlist.settings.currency), `a currency is chosen on a new PC (${wishlist.settings.currency})`);
+const call = (command) => app.run(`window.__TAURI_INTERNALS__.invoke('${command}')`);
+check((await call("has_mesh_ranks")) === false, "nothing about MESH Ranks shows without it");
+
+// 3. MESH Ranks is a separate program. Someone puts it in any folder and opens it once, which writes its data file:
+//    the launcher finds it by itself, with the ranks of the Steam accounts on this PC (all made up here).
+const anywhere = "C:\\My tools\\Ranks folder";
+const steam = "C:\\Pretend Steam";
+mkdirSync(join(anywhere, "ranks"), { recursive: true });
+mkdirSync(join(steam, "config"), { recursive: true });
+mkdirSync(join(process.env.APPDATA, "MeshRanks"), { recursive: true });
+writeFileSync(join(anywhere, "MeshRanks.exe"), "pretend");
+writeFileSync(join(anywhere, "ranks", "Celestial.png"), "pretend");
+writeFileSync(join(steam, "config", "loginusers.vdf"), `"users"\n{\n"76561198000000001"\n{\n"AccountName" "player_main"\n"PersonaName" "Player One"\n"RememberPassword" "1"\n"MostRecent" "1"\n"Timestamp" "1790000000"\n}\n}\n`);
+execFileSync("reg", ["add", String.raw`HKCU\Software\Valve\Steam`, "/v", "SteamPath", "/t", "REG_SZ", "/d", steam, "/f"], { stdio: "ignore" });
+writeFileSync(
+  join(process.env.APPDATA, "MeshRanks", "data.json"),
+  JSON.stringify({ RanksDir: join(anywhere, "ranks"), SelectedGame: "marvel_rivals", EnabledGames: ["marvel_rivals"], Accounts: [{ Game: "marvel_rivals", Sid: "76561198000000001", Rank: "Celestial II", Level: 70 }] }),
+);
+check((await call("has_mesh_ranks")) === true, "MESH Ranks is found by itself, wherever it is");
+const badge = (await call("steam_badges"))[0];
+check(badge?.rank?.rank === "Celestial II" && existsSync(badge.rank.icon), "its rank and picture show next to the account");
 app.close();
 stop("m-launcher.exe");
 await sleep(1500);
 
-// 3. Installing over it, this time with MESH Ranks
-await install(9555, "3-update", true);
-check(existsSync(ranks), "MESH Ranks is installed when it is ticked");
+// 4. Installing over it
+await install(9555, "3-update");
 
-// 4. Uninstall
+// 5. Uninstall
 stop("m-launcher.exe");
 execFileSync(join(home, "uninstall.exe"), ["/S"]);
 await until("the uninstaller to finish", 60, () => !existsSync(exe));

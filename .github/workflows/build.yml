@@ -13,8 +13,6 @@ permissions:
 
 env:
   RUST_TOOLCHAIN: 1.99.1-x86_64-pc-windows-gnu
-  # The exact MESH Ranks source that goes in the installer
-  MESH_RANKS_COMMIT: 18d6e17b116d77939f1bb8058233ed371c3ea718
 
 jobs:
   test:
@@ -47,14 +45,6 @@ jobs:
           path: M-Launcher
           persist-credentials: false
 
-      - name: Get MESH Ranks
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: IYY1/MESH-Ranks
-          ref: ${{ env.MESH_RANKS_COMMIT }}
-          path: MESH-Ranks-Public
-          persist-credentials: false
-
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -74,12 +64,6 @@ jobs:
           Invoke-WebRequest $meta[0].Trim() -OutFile $file
           $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
           if ("sha256:$hash" -ne $meta[1].Trim()) { throw "PresentMon doesn't match its known hash: $hash" }
-
-      - name: Build MESH Ranks
-        working-directory: MESH-Ranks-Public
-        run: |
-          cmd /c build.bat
-          if (-not (Test-Path MeshRanks.exe)) { throw "MeshRanks.exe wasn't built" }
 
       - name: Install packages
         run: npm ci
@@ -121,7 +105,7 @@ jobs:
         with:
           name: M-Launcher-Setup
 
-      - name: Install, open, reinstall with MESH Ranks, uninstall
+      - name: Install, open, update, uninstall
         run: node tools/try-installer.mjs M-Launcher-Setup.exe shots
 
       - name: Keep the pictures
