@@ -38,7 +38,12 @@ async function until(what, seconds, test) {
 
 /** Starts a program with its web view open for inspection, and connects to its page. */
 async function open(program, port) {
-  spawn(program, [], { detached: true, stdio: "ignore", env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}` } }).unref();
+  // GitHub runs everything as administrator, and there a web view takes this setting only from the machine's policy.
+  const policy = String.raw`HKLM\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments`;
+  for (const name of ["m-launcher-installer.exe", "m-launcher.exe"]) {
+    execFileSync("reg", ["add", policy, "/v", name, "/t", "REG_SZ", "/d", `--remote-debugging-port=${port}`, "/f"], { stdio: "ignore" });
+  }
+  spawn(program, [], { detached: true, stdio: "ignore" }).unref();
   const page = await until(`${program} to open`, 60, async () => (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page" && t.url.includes("tauri.localhost")));
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   await new Promise((ok, no) => ((ws.onopen = ok), (ws.onerror = () => no(new Error("no connection to the page")))));
