@@ -1,0 +1,137 @@
+# Builds the installer from this repository on a clean GitHub machine, then installs it on a second clean
+# machine and checks that it works. A version tag (v0.1.2) also puts the file in a draft release: nothing is
+# published until a person presses Publish.
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  RUST_TOOLCHAIN: 1.99.1-x86_64-pc-windows-gnu
+  # The exact MESH Ranks source that goes in the installer
+  MESH_RANKS_COMMIT: 18d6e17b116d77939f1bb8058233ed371c3ea718
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: M-Launcher
+    steps:
+      - name: Get M Launcher
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: M-Launcher
+          persist-credentials: false
+
+      - name: Get MESH Ranks
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: IYY1/MESH-Ranks
+          ref: ${{ env.MESH_RANKS_COMMIT }}
+          path: MESH-Ranks-Public
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - name: Set up Rust
+        run: |
+          rustup toolchain install $env:RUST_TOOLCHAIN --profile minimal --no-self-update
+          rustup default $env:RUST_TOOLCHAIN
+          rustc -vV
+          gcc --version
+
+      - name: Get PresentMon and check its hash
+        run: |
+          $meta = Get-Content tools\presentmon\meta.txt
+          $file = "tools\presentmon\PresentMon-2.6.0-x64.exe"
+          Invoke-WebRequest $meta[0].Trim() -OutFile $file
+          $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+          if ("sha256:$hash" -ne $meta[1].Trim()) { throw "PresentMon doesn't match its known hash: $hash" }
+
+      - name: Build MESH Ranks
+        working-directory: MESH-Ranks-Public
+        run: |
+          cmd /c build.bat
+          if (-not (Test-Path MeshRanks.exe)) { throw "MeshRanks.exe wasn't built" }
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Test
+        run: cargo test --locked --manifest-path src-tauri\Cargo.toml -p mesh-launcher-core --lib
+
+      - name: Build the installer
+        run: |
+          & .\tools\build-installer.ps1
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content tools\build-gentle.log -Tail 80 -ErrorAction SilentlyContinue
+            exit 1
+          }
+          $hash = (Get-FileHash M-Launcher-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "SHA-256 of M-Launcher-Setup.exe: ``$hash``" | Out-File $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Keep the installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: M-Launcher-Setup
+          path: M-Launcher/M-Launcher-Setup.exe
+          if-no-files-found: error
+
+  try-it:
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: Get the test script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: tools
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - name: Get the installer
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: M-Launcher-Setup
+
+      - name: Install, open, reinstall with MESH Ranks, uninstall
+        run: node tools/try-installer.mjs M-Launcher-Setup.exe shots
+
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures
+          path: shots
+
+  draft-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, try-it]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Get the installer
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: M-Launcher-Setup
+
+      - name: Put it in a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" M-Launcher-Setup.exe --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "M Launcher ${TAG#v}" --generate-notes
