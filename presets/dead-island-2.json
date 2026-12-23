@@ -1,0 +1,73 @@
+{
+  "name": "Dead Island 2",
+  "ids": {
+    "steam": "934700"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "cpu",
+    "engine": "Unreal Engine 4",
+    "summary": "تحسينها زين، وعلى كرت قوي المعالج هو اللي يوقف الفريمات على 1440p، مو الكرت.",
+    "points": [
+      "ما فيها DLSS (ما لقينا ملفه في مجلد اللعبة). فيها FSR بس، وما تحتاجه على جهازك.",
+      "لأن المعالج هو الحد، تنزيل الرسوميات ما يرفع الفريمات كثير."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "200–240",
+      "confidence": "medium",
+      "basis": "القياس على RTX 4080 هو 227 فريم على Ultra، والحد هناك المعالج. معالجك (7800X3D) أقوى من 12900K في الألعاب، فالرقم عندك قريب منه أو أعلى شوي، والحد الأعلى شاشتك.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "الكرت مو هو الحد، فخل الشكل أعلى شي."
+        },
+        {
+          "name": "FidelityFX Super Resolution 2",
+          "value": "Off",
+          "why": "الدقة الأصلية أوضح، والفريمات أصلاً عالية."
+        },
+        {
+          "name": "حد الفريمات (Frame limit)",
+          "value": "240 أو بدون حد",
+          "why": "شاشتك 240Hz. فوقها ما تشوف فرق."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "220–240",
+      "confidence": "medium",
+      "basis": "نفس القياس. الفرق بسيط عن وضع الجودة لأن المعالج هو الحد. أكثر شي يفيد هنا إن الفريمات تثبت.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "تنزيله ما يرفع الفريمات لأن الكرت مو هو الحد."
+        },
+        {
+          "name": "Frame Rate Cap",
+          "value": "237",
+          "why": "تحت حد الشاشة بشوي: الفريمات تثبت والإحساس أنعم."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "الصورة أوضح وأنت تتحرك بسرعة."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "RTX 4080 مع i9-12900K على 1440p بإعدادات Ultra جاب 227 فريم، وأقل 1% كان 136 فريم (Notebookcheck): «NVIDIA GeForce RTX 4080, i9-12900K Desktop-PC 227 (88.9 min , 97.8 P0.1 , 136 P1 ) fps»",
+      "url": "https://www.notebookcheck.net/Dead-Island-2-Laptop-and-desktop-benchmarks.715964.0.html"
+    },
+    {
+      "text": "على 1440p بإعدادات Ultra حتى RTX 4090 و RTX 4080 مقيدين جزئياً بالمعالج مع i9-13900K (Tom's Hardware): «1440p ultra continues to be at least partially CPU limited on the RTX 4090 and RTX 4080, though they now take the top two slots.»",
+      "url": "https://www.tomshardware.com/news/dead-island-2-performance-amd-intel-and-nvidia-compared"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "Stardew Valley",
+  "ids": {
+    "steam": "413150"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "balanced",
+    "engine": "MonoGame",
+    "summary": "لعبة مزرعة 2D، واللعبة نفسها تشتغل على 60 فريم، فشاشتك 240 ما تفرق فيها.",
+    "points": [
+      "الحد 60 من اللعبة، مو من جهازك. لا تدور على إعداد يرفعه."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "60 (حد اللعبة)",
+      "confidence": "high",
+      "basis": "اللعبة مقفولة برمجياً على 60 فريم حسب PCGamingWiki، فجهازك يثبت على 60 فريم طول الوقت.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "الدقة الأصلية لشاشتك."
+        },
+        {
+          "name": "Zoom Level",
+          "value": "حسب راحتك (100%–125%)",
+          "why": "على 1440p التكبير البسيط يوضح تفاصيل المزرعة."
+        },
+        {
+          "name": "Lighting Quality",
+          "value": "Ultra",
+          "why": "أعلى إضاءة، والكرت فاضي تماماً."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "60 ثابتة (حد اللعبة)",
+      "confidence": "high",
+      "basis": "نفس حد اللعبة (60 فريم).",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "الدقة الأصلية لشاشتك."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "يخلي حركة الماوس أسرع مع G-Sync."
+        },
+        {
+          "name": "Flash Effects",
+          "value": "Off",
+          "why": "أريح للعين في البرق والمؤثرات."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "اللعبة مقفولة من محركها على 60 فريم (PCGamingWiki): «60 FPS Capped at 60 FPS.»",
+      "url": "https://www.pcgamingwiki.com/wiki/Stardew_Valley"
+    }
+  ]
+}

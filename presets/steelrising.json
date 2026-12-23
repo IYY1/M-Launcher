@@ -1,0 +1,74 @@
+{
+  "name": "Steelrising",
+  "ids": {
+    "steam": "1283400"
+  },
+  "optimization": {
+    "rating": "bad",
+    "bottleneck": "gpu",
+    "engine": "Silk",
+    "summary": "تحسينها ضعيف: ثقيلة على الكرت أكثر من اللي يبرره شكلها، وكروت قوية وقت صدورها ما قدرت تثبت على 60 بـ 1440p.",
+    "points": [
+      "Ray Tracing فيها للانعكاسات بس، وتأثيره على الشكل والفريمات بسيط.",
+      "فيها DLSS، وهو أهم إعداد فيها."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "90–120",
+      "confidence": "low",
+      "basis": "استنتاج: 3080 ينزل تحت 45 في أثقل مشهد، وكرتك أسرع منه قريب ضعفين، و DLSS Quality يزيد 30–40%. القياس من وقت الصدور، والتحديثات بعده ممكن حسّنت الأداء.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "كرتك يتحملها مع DLSS."
+        },
+        {
+          "name": "Ray Traced Reflections",
+          "value": "On",
+          "why": "تأثيره على الفريمات بسيط، فما تخسر شي."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "بدونه حتى كرتك ممكن ينزل تحت 100 في المشاهد الثقيلة."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "130–170",
+      "confidence": "low",
+      "basis": "استنتاج من نفس القياس مع إعدادات أخف و DLSS أقوى.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "High",
+          "why": "الفرق في الشكل بسيط، والفريمات تفرق."
+        },
+        {
+          "name": "Reflections",
+          "value": "Medium",
+          "why": "لاعبين لقوا إن الانعكاسات أثقل إعداد فيها."
+        },
+        {
+          "name": "DLSS",
+          "value": "Balanced",
+          "why": "رفعة فريمات أكبر، والصورة على 1440p مقبولة."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "الصورة أوضح وأنت تتحرك بسرعة."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "اللعبة تستهلك ذاكرة كرت الشاشة بشراهة وفيها هبوط فريمات يتعوض بـ DLSS، وتعدي 144 فريم (PCGamingWiki): «the game just consumes too much VRAM; put \"Texture\" on Normal to fix it. Use DLSS or FSR to compensate the ridiculous drops. Also, \"Model details\" add some extra performance drops.»",
+      "url": "https://www.pcgamingwiki.com/wiki/Steelrising"
+    }
+  ]
+}

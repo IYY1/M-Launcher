@@ -1,0 +1,83 @@
+/* سجل الأداء جلسة بجلسة (الخطوط والتلميح من Wishlist.css: pc-*) */
+.fh {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+}
+
+.fh-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fh-change {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.fh-change.up b {
+  color: #4ade80;
+}
+
+.fh-change.down b {
+  color: #f87171;
+}
+
+.fh-legend {
+  display: flex;
+  gap: 12px;
+  margin: 6px 0;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.fh-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fh-legend i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.fh-plot {
+  position: relative;
+  direction: ltr;
+}
+
+.fh-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* علامة «طبّقت الإعدادات» */
+.fh-mark line {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.fh-mark text {
+  fill: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--surface, #131722);
+  stroke-width: 4px;
+}
+
+.fh-mark-note {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}

@@ -1,0 +1,73 @@
+{
+  "name": "Dead Island 2",
+  "ids": {
+    "steam": "934700"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "cpu",
+    "engine": "Unreal Engine 4",
+    "summary": "Well optimized, and on a strong GPU it's the CPU that limits the frame rate at 1440p, not the GPU.",
+    "points": [
+      "It has no DLSS (we didn't find its file in the game folder). It only has FSR, and you don't need it on your PC.",
+      "Because the CPU is the limit, lowering graphics won't raise the frame rate much."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "200–240",
+      "confidence": "medium",
+      "basis": "The measurement on an RTX 4080 is 227 fps on Ultra, limited by the CPU. Your CPU (7800X3D) is stronger than a 12900K in games, so your number is close to that or a bit higher, capped by your screen.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "The GPU isn't the limit, so keep the visuals at the highest."
+        },
+        {
+          "name": "FidelityFX Super Resolution 2",
+          "value": "Off",
+          "why": "Native resolution is sharper, and the frame rate is high anyway."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "220–240",
+      "confidence": "medium",
+      "basis": "Same measurement. The difference from Quality mode is small because the CPU is the limit. What helps most here is a steadier frame rate.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "Lowering it won't raise the frame rate because the GPU isn't the limit."
+        },
+        {
+          "name": "Frame Rate Cap",
+          "value": "237",
+          "why": "Just under your screen's limit: the frame rate stays steady and feels smoother."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "An RTX 4080 with an i9-12900K at 1440p on Ultra got 227 fps, with a 1% low of 136 fps (Notebookcheck): «NVIDIA GeForce RTX 4080, i9-12900K Desktop-PC 227 (88.9 min , 97.8 P0.1 , 136 P1 ) fps»",
+      "url": "https://www.notebookcheck.net/Dead-Island-2-Laptop-and-desktop-benchmarks.715964.0.html"
+    },
+    {
+      "text": "At 1440p on Ultra, even the RTX 4090 and RTX 4080 are partly CPU-limited with an i9-13900K (Tom's Hardware): «1440p ultra continues to be at least partially CPU limited on the RTX 4090 and RTX 4080, though they now take the top two slots.»",
+      "url": "https://www.tomshardware.com/news/dead-island-2-performance-amd-intel-and-nvidia-compared"
+    }
+  ]
+}

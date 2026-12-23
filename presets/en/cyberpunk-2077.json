@@ -1,0 +1,195 @@
+{
+  "name": "Cyberpunk 2077",
+  "ids": {
+    "steam": "1091500",
+    "gog": "1423049311"
+  },
+  "configPath": "%LOCALAPPDATA%\\CD Projekt Red\\Cyberpunk 2077",
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "gpu",
+    "engine": "REDengine 4",
+    "summary": "Well optimized and scales widely: from 150 fps without Ray Tracing to a game that brings the strongest GPU to its knees with Path Tracing.",
+    "points": [
+      "The whole difference is ray tracing. Without Ray Tracing your GPU runs it comfortably; with Path Tracing the real frame rate drops to half or less.",
+      "Without Ray Tracing the CPU limits the frame rate, not the GPU: the 1440p measurement gave almost the same number with and without DLSS (148 and 147).",
+      "Frame Generation raises the number you see, but control still feels like the real frame rate. Use it if the real frame rate is above 60.",
+      "Four settings eat frames without a clear visual difference: fog, clouds, reflections and mirrors."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "120–150 with frame generation (real 65–80)",
+      "confidence": "medium",
+      "basis": "Calculated from an RTX 4090 test at 4K with Path Tracing, DLSS and Frame Generation (81.6 fps). Your GPU is a bit weaker, but 1440p has less than half the pixels of 4K. No direct measurement of your GPU at these settings was found.",
+      "settings": [
+        {
+          "name": "Quick Preset",
+          "value": "Ray Tracing: Overdrive",
+          "why": "Turns on Path Tracing: all lighting is calculated like real light. This is the game at its best."
+        },
+        {
+          "name": "DLSS Super Resolution",
+          "value": "Quality",
+          "why": "Without it Path Tracing isn't playable. At 1440p the image stays clean."
+        },
+        {
+          "name": "DLSS Ray Reconstruction",
+          "value": "On",
+          "why": "Cleans up the lighting noise that comes with Path Tracing."
+        },
+        {
+          "name": "DLSS Frame Generation",
+          "value": "On (2x)",
+          "why": "Doubles displayed frames. The real frame rate stays at 65–80, which is enough for a story game."
+        },
+        {
+          "name": "Texture Quality",
+          "value": "High",
+          "why": "Your GPU has 16 GB, and this is the highest option."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "160–190 real, and 240 with frame generation",
+      "confidence": "medium",
+      "basis": "The measurement on your GPU on Ultra is 148.6 fps, and the CPU is the limit there. Lowering the four settings eases the GPU, so the gain depends on your CPU. The number above 150 is an inference, not a measurement.",
+      "settings": [
+        {
+          "name": "Quick Preset",
+          "value": "Ultra",
+          "why": "The baseline your GPU was measured on."
+        },
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "The heaviest thing in the game, and the first to turn off for frame rate."
+        },
+        {
+          "name": "Volumetric Fog / Volumetric Clouds",
+          "value": "Medium",
+          "why": "One of the four settings that eat frames without a clear difference."
+        },
+        {
+          "name": "Screen Space Reflections / Mirrors",
+          "value": "Medium",
+          "why": "The remaining two of the four."
+        },
+        {
+          "name": "Crowd Density",
+          "value": "Medium",
+          "why": "Eases the CPU in the city center, which is what limits your frame rate there."
+        },
+        {
+          "name": "DLSS Frame Generation",
+          "value": "On if you want 240",
+          "why": "Your CPU doesn't reach 240 real fps in this game. This is the only way to fill your screen."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "Direct measurement of the RTX 5080 at 1440p on Ultra without Ray Tracing: 148.61 fps, and with DLSS Quality: 147.3 fps (BabelTechReviews): «Cyberpunk 2077 Ultra 186.38 148.61 125.8 124.6 118 48.2 63 52.5 67.8 79.2 90.4 66.7 80.5 89.5 Cyberpunk 2077 + DLSS 2 Quality 205.6 147.3»",
+      "url": "https://babeltechreviews.com/rtx-5080-founders-edition-review/4"
+    },
+    {
+      "text": "A second measurement of the RTX 5080 with a Ryzen 7 9800X3D: 152 fps at 1440p Ultra and 196 fps at 1080p Ultra (Notebookcheck): «Cyberpunk 2077 196 152 72»",
+      "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5080-Benchmarks-and-Specs.935679.0.html"
+    },
+    {
+      "text": "Lowering fog, clouds, reflections and mirrors to Medium raised the frame rate 36% on an RX 7900 XT with barely any visual difference (OC3D): «By setting Volumetric Fog to Medium, Volumetric Clouds to Medium, Screen Space Reflections (SSR) to Medium, and Mirrors to Medium, gamers can achieve significant performance gains in all areas of Cyberpunk 2077. Below, with an AMD RX 7900 XT, we achieved 36% performance gains with these settings changes»",
+      "url": "https://overclock3d.net/reviews/software/cyberpunk-2077-phantom-liberty-pc-performance-review-and-optimisation-guide/6/"
+    },
+    {
+      "text": "Path Tracing (RT Overdrive) at 4K rose from 22.6 fps to 81.6 fps with DLSS Quality and Frame Generation (OC3D): «Framerates are boosted from an average of 22.6 FPS in RT overdrive mode at 4K to 81.6. That’s a crazy 3.6x performance gain.»",
+      "url": "https://overclock3d.net/reviews/software/cyberpunk-2077-phantom-liberty-pc-performance-review-and-optimisation-guide/7/"
+    }
+  ],
+  "source": {
+    "name": "OC3D",
+    "title": "Cyberpunk 2077 Phantom Liberty PC Performance Review and Optimisation Guide",
+    "url": "https://overclock3d.net/reviews/software/cyberpunk-2077-phantom-liberty-pc-performance-review-and-optimisation-guide/6/",
+    "date": "2023-09-30",
+    "testedOn": "Their in-house test on an AMD RX 7900 XT, and a Ray Tracing and DLSS test on an RTX 4090"
+  },
+  "settings": [
+    {
+      "name": "Quick Preset",
+      "menu": "Graphics",
+      "value": "Ultra",
+      "what": "Sets all graphics settings at once.",
+      "why": "The source started from Ultra (without Ray Tracing) as the baseline, then lowered the four settings below.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Ray Tracing",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "Lighting and reflections calculated like real light. The heaviest thing in the game.",
+      "why": "The source says: if you need more fps, this is the first setting to turn off, and the game looks good without it.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Volumetric Fog",
+      "menu": "Graphics",
+      "value": "Medium",
+      "what": "Detail of fog, smoke and the light beams passing through them.",
+      "why": "One of four settings the source lowered. Together the four raised the frame rate 36% on an RX 7900 XT with a small visual difference.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Volumetric Clouds",
+      "menu": "Graphics",
+      "value": "Medium",
+      "what": "Detail of the clouds in the sky.",
+      "why": "One of the four settings that together raised the frame rate 36%.",
+      "impact": "medium"
+    },
+    {
+      "name": "Screen Space Reflections (SSR)",
+      "menu": "Graphics",
+      "value": "Medium",
+      "what": "Reflections on wet ground and glass. Very visible in the city at night.",
+      "why": "One of the four settings that together raised the frame rate 36%.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Mirrors",
+      "menu": "Graphics",
+      "value": "Medium",
+      "what": "Resolution of the image shown in mirrors.",
+      "why": "One of the four settings that together raised the frame rate 36%.",
+      "impact": "medium"
+    },
+    {
+      "name": "Path Tracing (RT Overdrive)",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "Calculates all lighting fully like real light. The best possible look.",
+      "why": {
+        "low": "The source says it's too heavy for most people to use.",
+        "mid": "The source says it's too heavy for most people to use.",
+        "high": "The source says it needs an RTX 40 or newer with DLSS and Frame Generation to run well. On an RTX 4090 at 4K it got 22.6 fps without them and 81.6 with them. Your GPU is in that class, so if you want to try it, turn on the setting below with it."
+      },
+      "impact": "heavy"
+    },
+    {
+      "name": "DLSS Super Resolution + Frame Generation",
+      "menu": "Graphics",
+      "value": {
+        "low": "Off",
+        "mid": "Off",
+        "high": "Quality + On (with Ray Tracing only)"
+      },
+      "what": "The first renders at a lower resolution and upscales the image; the second generates extra frames. Both raise the frame rate.",
+      "why": {
+        "low": "Frame Generation needs an RTX 40 or newer. For extra frames the source mentions FSR 2.1 as an alternative that works on any GPU.",
+        "mid": "Frame Generation needs an RTX 40 or newer. For extra frames the source mentions FSR 2.1 as an alternative that works on any GPU.",
+        "high": "The source measured them with Path Tracing on an RTX 4090 at 4K: frame rate rose 3.6 times (from 22.6 to 81.6)."
+      },
+      "impact": "heavy"
+    }
+  ]
+}

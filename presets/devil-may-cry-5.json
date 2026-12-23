@@ -1,0 +1,78 @@
+{
+  "name": "Devil May Cry 5",
+  "ids": {
+    "steam": "601150"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "gpu",
+    "engine": "RE Engine",
+    "summary": "من أخف الألعاب على محرك RE Engine: كرت متوسط من 2016 قريب يوصل 60 على 1440p، فكرتك يطلّع أضعاف حد شاشتك.",
+    "points": [
+      "ما فيها DLSS ولا FSR. الطريقة الوحيدة تستغل قوة كرتك هي رفع الدقة الداخلية فوق 100%.",
+      "لعبة أكشن سريعة: ثبات الفريمات والتأخير أهم من الشكل."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "200–240",
+      "confidence": "medium",
+      "basis": "محسوب من قياس TechPowerUp و OC3D: كرت RTX 2070 يشغل 4K Ultra بـ 60+ فريم، وكرتك (RTX 5080) أقوى من RTX 2070 بأكثر من 3.7 مرات على 1440p، فحتى مع رفع الدقة الداخلية (Resolution Scaling 150%) الفريمات تبقى بين 200 و 240.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Ultra / High",
+          "why": "كرتك يتحمل أعلى إعدادات بسهولة."
+        },
+        {
+          "name": "Resolution Scaling / Image Quality",
+          "value": "150%",
+          "why": "اللعبة ما فيها DLAA، فرفع الدقة الداخلية 150% يستغل قوة كرتك ويعطي صورة حادة جداً."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "الصورة أوضح وأنت تتحرك بسرعة."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "240 ثابتة",
+      "confidence": "medium",
+      "basis": "محسوب من نفس القياس: على الدقة الأصلية 1440p (100% Scaling) كرتك أقوى بـ 6–7 مرات من الكروت اللي تجيب 60 فريم (RX 580 / GTX 1060)، فيثبت على حد شاشتك 240Hz.",
+      "settings": [
+        {
+          "name": "Resolution Scaling / Image Quality",
+          "value": "100%",
+          "why": "الدقة الأصلية، فالفريمات تثبت على 240."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "يقلل التأخير في لعبة أكشن سريعة تعتمد على الكومبوهات."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "الصورة أوضح وأنت تتحرك بسرعة."
+        },
+        {
+          "name": "Depth of Field",
+          "value": "Off",
+          "why": "الشاشة أوضح في القتال."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "على 1440p كروت RX 580 و GTX 1060 تنزل تحت 60 أحياناً وتطلع فوقها بتعديلات بسيطة (OC3D): «Cranking things up to 1440p we found that both our ASUS Strix RX 580 and GTX 1060 GPUs could dip below 60FPS, though both graphics cards go above 60FPS with a few minor settings adjustments.»",
+      "url": "https://overclock3d.net/reviews/software/devil-may-cry-5-pc-performance-review/9/"
+    },
+    {
+      "text": "TechPowerUp يأكد إن 1440p تحتاج RX 580 أو GTX 1660 Ti/1070 بس، و 4K Ultra تشتغل على RTX 2070 أو GTX 1080 Ti: «If you're looking for 1440p gaming, you only need a RX 580 or GTX 1660 Ti/GTX 1070. Our most demanding resolution, 4K Ultra HD, is achievable with the RTX 2070, GTX 1080 Ti, and Radeon VII.»",
+      "url": "https://www.techpowerup.com/review/devil-may-cry-5-benchmark-performance-test/5.html"
+    }
+  ]
+}

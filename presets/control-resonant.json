@@ -1,0 +1,90 @@
+{
+  "name": "CONTROL Resonant",
+  "ids": {
+    "steam": "3669870"
+  },
+  "configPath": "%LOCALAPPDATA%\\Remedy\\CONTROLResonant\\renderer.ini",
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "gpu",
+    "engine": "Northlight",
+    "summary": "من أثقل الألعاب على الكرت: حتى كرتك ما يوصل 60 على 1440p بالدقة الأصلية مع Ray Tracing. DLSS وتوليد الفريمات إجباريين.",
+    "points": [
+      "بدون Ray Tracing شكلها لسا حلو، فإطفاؤه ما يخرب اللعبة.",
+      "فيها DLSS 4.5 وتوليد الفريمات المتعدد (Multi Frame Generation) لكروت RTX 50، وكرتك منها.",
+      "مع توليد الفريمات المتعدد، Tom's Hardware شاف إن التأخير يبقى مقبول على كروت أضعف من كرتك."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "150–200 مع توليد الفريمات (الحقيقية 50–65 مع DLSS Quality)",
+      "confidence": "medium",
+      "basis": "قياس Tom's Hardware على RTX 5080 بدقة 1440p مع Ray Tracing بالدقة الأصلية أظهر إن الكرت تحت 60 فريم بشوي، ومع DLSS Quality ترتفع الحقيقية لمنطقة 50–65، وتوليد الفريمات المتعدد (Multi Frame Generation 4X) يرفع المعروض لـ 150–200.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Path Tracing / High",
+          "why": "أحلى شكل للإضاءة والانعكاسات اللي صممت اللعبة عليها."
+        },
+        {
+          "name": "DLSS Super Resolution",
+          "value": "Quality",
+          "why": "إجباري لأن RTX 5080 ما يوصل 60 فريم بالدقة الأصلية مع Ray Tracing."
+        },
+        {
+          "name": "DLSS Ray Reconstruction",
+          "value": "On",
+          "why": "ينظف تشويش الإضاءة والانعكاسات."
+        },
+        {
+          "name": "DLSS Multi Frame Generation",
+          "value": "4X",
+          "why": "يرفع الفريمات المعروضة لقريب حد شاشتك مع تأخير مقبول."
+        },
+        {
+          "name": "NVIDIA Reflex",
+          "value": "On",
+          "why": "يقلل التأخير اللي يزيده توليد الفريمات."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "110–140 حقيقية، و 180–230 مع توليد الفريمات 2X",
+      "confidence": "medium",
+      "basis": "محسوب من قياس Tom's Hardware بدون Ray Tracing (حيث RTX 5060 Ti يجيب قريب 60 فريم، وكرتك RTX 5080 أسرع منه بقريب الضعف على 1440p في جدول القوة)، مع DLSS Quality.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "أكبر رفعة فريمات، وTom's Hardware يأكد إن شكل اللعبة بدون Ray Tracing يبقى ممتاز."
+        },
+        {
+          "name": "DLSS Super Resolution",
+          "value": "Quality",
+          "why": "يرفع الفريمات الحقيقية فوق 110 بارتياح."
+        },
+        {
+          "name": "DLSS Frame Generation",
+          "value": "2X",
+          "why": "يرفع الفريمات لقريب 240 بأقل تأخير من التوليد المتعدد."
+        },
+        {
+          "name": "NVIDIA Reflex",
+          "value": "On + Boost",
+          "why": "أقل تأخير ممكن."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "على 1440p مع Ray Tracing بالدقة الأصلية، حتى RTX 5080 ما يوصل متوسط 60 فريم، فـ DLSS وتوليد الفريمات إجباريين (Tom's Hardware، مع Ryzen 7 9800X3D): «At 1440p, even the RTX 5080 isn’t quite enough to manage a 60 FPS average, and at 4K, not even the RTX 5090 can conquer Control Resonant with these settings. Oof. These results mean that upscaling and frame generation will be mandatory»",
+      "url": "https://www.tomshardware.com/video-games/pc-gaming/control-resonant-pc-performance-tested-28-gpus-take-us-back-to-the-oldest-house-and-a-warped-manhattan-cityscape"
+    },
+    {
+      "text": "بدون Ray Tracing اللعبة ثقيلة بعد وتحتاج RTX 5060 Ti أو RX 9060 XT لـ 60 فريم، واللعبة تدعم DLSS 4.5 و Multi Frame Generation (Tom's Hardware): «for the full suite of DLSS 4.5 features: Super Resolution (aka upscaling), Ray Reconstruction, and Multi Frame Generation.»",
+      "url": "https://www.tomshardware.com/video-games/pc-gaming/control-resonant-pc-performance-tested-28-gpus-take-us-back-to-the-oldest-house-and-a-warped-manhattan-cityscape"
+    }
+  ]
+}

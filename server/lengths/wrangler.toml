@@ -1,0 +1,6 @@
+name = "mesh-lengths"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# الأسرار (ما تنكتب هنا): TWITCH_CLIENT_ID و TWITCH_CLIENT_SECRET
+# تنحط بـ: npx wrangler secret put TWITCH_CLIENT_ID   (وتلصق القيمة بيدك)

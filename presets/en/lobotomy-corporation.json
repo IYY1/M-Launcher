@@ -1,0 +1,63 @@
+{
+  "name": "Lobotomy Corporation",
+  "ids": {
+    "steam": "568220"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "cpu",
+    "engine": "Unity",
+    "summary": "A 2D management game on Unity. Light at first, and it gets crowded in later days.",
+    "points": [
+      "In later days, when several monsters appear, the screen gets crowded and the CPU struggles."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "240 (your screen's limit)",
+      "confidence": "low",
+      "basis": "Estimate without measurement: a light game on the Unity engine (detected from its files on your PC). Your GPU is far stronger than it needs. Setting names here are generic because we didn't open the game's menus. Look for the closest option with the same meaning.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Graphics Quality",
+          "value": "Highest option",
+          "why": "Your GPU has room to spare in this game, so there's no reason to lower anything."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "240 most of the time; it can drop in the last rounds when the screen gets crowded",
+      "confidence": "low",
+      "basis": "Estimate without measurement: a light game on the Unity engine (detected from its files on your PC). Your GPU is far stronger than it needs. Setting names here are generic because we didn't open the game's menus. Look for the closest option with the same meaning.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        },
+        {
+          "name": "Screen Shake / Camera Shake",
+          "value": "Off or lowest",
+          "why": "Clears up the screen when it's crowded with effects."
+        }
+      ]
+    }
+  },
+  "anchors": []
+}

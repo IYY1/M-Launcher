@@ -1,0 +1,89 @@
+{
+  "name": "Dead as Disco",
+  "ids": {
+    "steam": "3404260"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "gpu",
+    "engine": "Unreal Engine",
+    "summary": "لعبة قتال على الإيقاع: أهم شي فيها التوقيت، فالتأخير أهم من الفريمات.",
+    "points": [
+      "فيها DLSS وتوليد الفريمات و XeSS (لقينا ملفاتهم في مجلد اللعبة).",
+      "لا تشغّل توليد الفريمات: يزيد التأخير، وفي لعبة إيقاع هذا يخرب التوقيت."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "180–240",
+      "confidence": "low",
+      "basis": "تقدير: لعبة Unreal بمساحات صغيرة، وكرتك قوي. ما لقيت قياس. أسماء الإعدادات هنا عامة، لأننا ما فتحنا قوائم اللعبة. ابحث عن أقرب خيار بنفس المعنى.",
+      "settings": [
+        {
+          "name": "الدقة (Resolution)",
+          "value": "2560×1440",
+          "why": "الدقة الأصلية لشاشتك. أي شي أقل يغبّش الصورة بدون فايدة."
+        },
+        {
+          "name": "Graphics Quality",
+          "value": "أعلى خيار",
+          "why": "إضاءة النيون هي جو اللعبة."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "يضمن فريمات عالية بدون ما تخرب الصورة."
+        },
+        {
+          "name": "Frame Generation",
+          "value": "Off",
+          "why": "يزيد التأخير ويخرب التوقيت."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "240 ثابتة",
+      "confidence": "low",
+      "basis": "تقدير من نفس الأساس، مع إعدادات أخف وأقل تأخير ممكن.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "High",
+          "why": "يضمن ثبات الفريمات."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "يترك مساحة للكرت."
+        },
+        {
+          "name": "Frame Generation",
+          "value": "Off",
+          "why": "التوقيت أهم من الرقم."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "يزيد التأخير بين الضغطة والحركة. في الألعاب السريعة الأحسن مطفي."
+        },
+        {
+          "name": "NVIDIA Reflex",
+          "value": "On إذا موجود",
+          "why": "أقل تأخير."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "الصورة أوضح وأنت تتحرك بسرعة."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "اللعبة على Unreal Engine 5 وتدعم DLSS 4 وحد فريمات مفتوح (Unlimited) (PCGamingWiki): «Frame limits of 30, 45, 60, 120, 144, Unlimited and additional Battery, Menu, and Background limits are supported.»",
+      "url": "https://www.pcgamingwiki.com/wiki/Dead_as_Disco"
+    }
+  ]
+}

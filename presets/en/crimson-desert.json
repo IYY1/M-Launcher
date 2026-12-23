@@ -1,0 +1,83 @@
+{
+  "name": "Crimson Desert",
+  "ids": {
+    "steam": "3321460"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "gpu",
+    "engine": "BlackSpace Engine",
+    "summary": "A GPU-heavy open world. It has DLSS and frame generation, and they're what make it comfortable to play.",
+    "points": [
+      "Its Ray Reconstruction pushes lighting to the top level, which lowers the frame rate a lot.",
+      "It has DLSS, frame generation and XeSS (we found their files in the game folder)."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "100–115 real, and 180–210 with frame generation",
+      "confidence": "high",
+      "basis": "Measured directly on an RTX 5080 at 1440p on Ultra in Notebookcheck's review: 109.6 real fps. With DLSS Frame Generation on, displayed frames roughly double.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "The settings your GPU was measured on, getting 109.6 fps."
+        },
+        {
+          "name": "Ray Tracing",
+          "value": "On",
+          "why": "Nicer lighting in the open world, and your GPU handles it with DLSS."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "Offsets the heavy lighting and keeps the image clean at 1440p."
+        },
+        {
+          "name": "DLSS Frame Generation",
+          "value": "On",
+          "why": "Raises displayed frames to about 200, and the real frame rate stays above 100, so it feels great."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "125–145 real, and 210–240 with frame generation",
+      "confidence": "medium",
+      "basis": "The direct measurement on an RTX 5080 on Ultra is 109.6 fps at 1440p, and on High/Ultra with lighter shadows and fog and DLSS Quality, the real frame rate rises to about 125–145.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "The biggest real frame rate gain."
+        },
+        {
+          "name": "Shadows / Volumetric Fog",
+          "value": "Medium",
+          "why": "Eases the GPU load in open areas."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "Raises the frame rate while the image stays clean."
+        },
+        {
+          "name": "DLSS Frame Generation",
+          "value": "On",
+          "why": "Brings displayed frames to your screen's limit (240Hz)."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "Direct measurement of the RTX 5080 with a Ryzen 7 9800X3D in Crimson Desert: 143.8 fps at 1080p Ultra, 109.6 fps at 1440p Ultra and 68.1 fps at 4K Ultra (Notebookcheck): «NVIDIA GeForce RTX 5080 221 166.6 162.1 143.8 109.6 68.1»",
+      "url": "https://www.notebookcheck.net/Open-world-hit-with-compromises-Crimson-Desert-in-review.1259707.0.html"
+    },
+    {
+      "text": "At 1440p on Cinematic with a Ryzen 7 9800X3D: the RX 9070 XT scored 86 fps and the RTX 5070 75 fps (TechSpot): «In Crimson Desert , the 9070 XT consistently leads the RTX 5070 by 13% to 22%. It delivers a comfortable 86 fps at 1440p using the Cinematic preset versus 75 fps for the RTX 5070»",
+      "url": "https://www.techspot.com/review/3168-geforce-rtx-5070-vs-radeon-rx-9070-xt/"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Steelrising",
+  "ids": {
+    "steam": "1283400"
+  },
+  "optimization": {
+    "rating": "bad",
+    "bottleneck": "gpu",
+    "engine": "Silk",
+    "summary": "Poorly optimized: heavier on the GPU than its looks justify, and strong GPUs at launch couldn't hold 60 at 1440p.",
+    "points": [
+      "Its Ray Tracing is for reflections only, and its effect on looks and frame rate is small.",
+      "It has DLSS, and that's its most important setting."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "90–120",
+      "confidence": "low",
+      "basis": "Inference: a 3080 drops below 45 in the heaviest scene, your GPU is about twice as fast, and DLSS Quality adds 30–40%. The measurement is from launch, and later updates may have improved performance.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "Your GPU handles it with DLSS."
+        },
+        {
+          "name": "Ray Traced Reflections",
+          "value": "On",
+          "why": "Its effect on frame rate is small, so you lose nothing."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "Without it even your GPU may drop below 100 in heavy scenes."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "130–170",
+      "confidence": "low",
+      "basis": "Inferred from the same measurement with lighter settings and stronger DLSS.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "High",
+          "why": "The visual difference is small, and the frame rate difference matters."
+        },
+        {
+          "name": "Reflections",
+          "value": "Medium",
+          "why": "Players found reflections are its heaviest setting."
+        },
+        {
+          "name": "DLSS",
+          "value": "Balanced",
+          "why": "A bigger frame rate boost, and the image is acceptable at 1440p."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "The game uses video memory greedily and has frame rate drops that DLSS makes up for, and it goes past 144 fps (PCGamingWiki): «the game just consumes too much VRAM; put \"Texture\" on Normal to fix it. Use DLSS or FSR to compensate the ridiculous drops. Also, \"Model details\" add some extra performance drops.»",
+      "url": "https://www.pcgamingwiki.com/wiki/Steelrising"
+    }
+  ]
+}

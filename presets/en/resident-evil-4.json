@@ -1,0 +1,181 @@
+{
+  "name": "Resident Evil 4",
+  "ids": {
+    "steam": "2050650"
+  },
+  "configPath": "<install>\\local_config.ini",
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "gpu",
+    "engine": "RE Engine",
+    "summary": "Excellently optimized and light on the CPU. Its only issue is video memory, and your GPU isn't affected.",
+    "points": [
+      "The Texture Quality setting reserves more memory than its label says: the 8GB option uses about 15 GB. On GPUs with 12 GB or less the game crashes. Yours has 16, so you're fine.",
+      "Hair Strands is the heaviest setting after Ray Tracing, and the difference only shows in close-up scenes.",
+      "Its FSR 2 blurs the image, and it has no official DLSS. It's best to play at native resolution."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "125–145",
+      "confidence": "high",
+      "basis": "The measurement on your GPU on Ultra with Ray Tracing is 142.6 fps. I lowered the bottom of the range a bit because Hair Strands may not have been on in the measurement.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "High",
+          "why": "Light in this game compared with others: it costs only about 12% of your GPU's frame rate."
+        },
+        {
+          "name": "Texture Quality",
+          "value": "High (8GB)",
+          "why": "The highest option. It needs 16 GB of video memory, which is what you have."
+        },
+        {
+          "name": "Hair Strands",
+          "value": "High",
+          "why": "Characters' hair looks natural in scenes. Heavy, but you have enough frame rate."
+        },
+        {
+          "name": "Mesh Quality / Shadow Quality",
+          "value": "Max",
+          "why": "Your GPU handles them at 1440p."
+        },
+        {
+          "name": "FidelityFX Super Resolution 2",
+          "value": "Off",
+          "why": "Blurs the image, and you don't need it."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "190–220",
+      "confidence": "medium",
+      "basis": "The measurement on your GPU without Ray Tracing is 162.3 fps. I added the gain OC3D measured from turning off the three settings (28.5%), which was measured on a different GPU and resolution, so your percentage may differ.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "The first thing to turn off for frame rate."
+        },
+        {
+          "name": "Hair Strands",
+          "value": "Off",
+          "why": "The biggest frame rate gain after Ray Tracing, and the difference is hard to notice while playing."
+        },
+        {
+          "name": "Screen Space Reflections",
+          "value": "Off",
+          "why": "It causes visual glitches in this engine's games, so turning it off is a win on both fronts."
+        },
+        {
+          "name": "Volumetric Lighting",
+          "value": "Mid",
+          "why": "One of the settings the test lowered."
+        },
+        {
+          "name": "Texture Quality",
+          "value": "High (8GB)",
+          "why": "It doesn't affect frame rate, only memory. Keep it at the highest."
+        },
+        {
+          "name": "Motion Blur / Lens Distortion",
+          "value": "Off",
+          "why": "Aiming is clearer without them."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "Direct measurement of the RTX 5080 at 1440p on Ultra: 162.3 fps, and with Ray Tracing: 142.6 fps (BabelTechReviews): «Resident Evil 4 Ultra 295.4 162.3 150.6 147.3 139.7 76.8 97 74.2 60.44 139.8 164.8 101 105.3 131 Resident Evil 4 Ultra + RT 244 142.6»",
+      "url": "https://babeltechreviews.com/rtx-5080-founders-edition-review/4"
+    },
+    {
+      "text": "A second measurement of the RTX 5080 with a Ryzen 7 9800X3D: 173.3 fps at 1440p Ultra, 213 fps at 1080p and 104.2 fps at 4K (Notebookcheck): «Resident Evil 4 Remake 213 173.3 104.2»",
+      "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5080-Benchmarks-and-Specs.935679.0.html"
+    },
+    {
+      "text": "Turning off Ray Tracing, Hair Strands and Screen Space Reflections, with Volumetric Lighting on Medium, raised the average 28.5% on an RX 6800 XT at 4K (OC3D): «With these settings, our average framerate at 4K with an RX 6800 XT rises from 77.6 (with RT off), to 99.7. That’s a 28.5% increase in performance with a minimal visual impact.»",
+      "url": "https://overclock3d.net/reviews/software/resident_evil_4_remake_pc_performance_review_and_optimisation_guide/8/"
+    }
+  ],
+  "source": {
+    "name": "OC3D",
+    "title": "Resident Evil 4 Remake PC Performance Review and Optimisation Guide",
+    "url": "https://overclock3d.net/reviews/software/resident_evil_4_remake_pc_performance_review_and_optimisation_guide/8/",
+    "date": "2023-03-27",
+    "testedOn": "Their in-house test on an AMD RX 6800 XT at 4K: the average rose from 77.6 to 99.7 fps (28.5%), and the minimum frame rate rose 40%"
+  },
+  "settings": [
+    {
+      "name": "Ray Tracing",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "Reflections calculated like real light.",
+      "why": {
+        "low": "Source: the first setting to turn off. Lighter than in other games but still costly for the GPU and CPU.",
+        "mid": "Source: the first setting to turn off. On 8 GB GPUs turning it on forces you to lower Texture Quality further.",
+        "high": "Source: the first setting to turn off for frame rate. It also says GPUs with 16 GB or more run the game on the highest settings without memory issues, so you can turn it on if you want."
+      },
+      "impact": "heavy"
+    },
+    {
+      "name": "Screen Space Reflections",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "Approximate reflections. Only active when Ray Tracing is off.",
+      "why": "Source: it causes strange visual glitches in this engine's games, and many scenes look better without it.",
+      "impact": "medium"
+    },
+    {
+      "name": "Hair Strands",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "Renders characters' hair strand by strand instead of as one block.",
+      "why": "Source: turning it off gives a big frame rate boost, and you most likely won't notice the difference because Leon's regular hair looks good. Lowering it from High to Normal doesn't change much; the difference is in turning it off.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Volumetric Lighting",
+      "menu": "Graphics",
+      "value": "Medium",
+      "what": "Light beams passing through fog and dust.",
+      "why": "One of the settings the source changed in its optimized settings.",
+      "impact": "medium"
+    },
+    {
+      "name": "Lens Distortion / Chromatic Aberration",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "Effects that imitate a camera lens.",
+      "why": "Source: they blur the image.",
+      "impact": "light"
+    },
+    {
+      "name": "Texture Quality",
+      "menu": "Graphics",
+      "value": {
+        "low": "Lower it until the memory meter drops below your GPU's memory",
+        "mid": "High (2GB)",
+        "high": "High (8GB)"
+      },
+      "what": "How much video memory the game reserves for surfaces.",
+      "why": {
+        "low": "Source: GPUs with 6 GB or less must lower it a lot. Use the memory meter at the bottom right of the graphics menu. If you exceed your GPU's memory the game crashes.",
+        "mid": "Source: an 8 GB GPU should use High (2GB) with Ray Tracing off, or High (1GB) if it's on. You won't see a visual difference between 2GB and 8GB.",
+        "high": "Source: GPUs with 16 GB or more run the highest option without issues. This option actually uses about 15 GB, and the game crashed for them on GPUs with 12 GB or less."
+      },
+      "impact": "light"
+    },
+    {
+      "name": "FidelityFX Super Resolution 2",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "The game renders at a lower resolution and upscales it, raising the frame rate.",
+      "why": "Source: the image looks blurry with it compared with native resolution. Turn it on only if your frame rate is short.",
+      "impact": "heavy"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "_comment": "تصنيف الجهاز لثلاث فئات حسب كرت الشاشة. البرنامج يدور كل نص من rules داخل اسم الكرت بالترتيب، وأول واحد يطابق ياخذ فئته. إذا ما طابق شي يستخدم vramFallback حسب ذاكرة الكرت. تقدر تعدل نسختك في %APPDATA%\\MESH-Launcher\\tiers.json وهي تغلب على هذي.",
+  "_tiers": "high = يشغل الألعاب الحديثة على 1440p بإعدادات عالية. mid = 1080p بإعدادات عالية. low = أقل من كذا.",
+  "rules": [
+    { "contains": "rtx 5090", "tier": "high" },
+    { "contains": "rtx 5080", "tier": "high" },
+    { "contains": "rtx 5070", "tier": "high" },
+    { "contains": "rtx 4090", "tier": "high" },
+    { "contains": "rtx 4080", "tier": "high" },
+    { "contains": "rtx 4070", "tier": "high" },
+    { "contains": "rtx 3090", "tier": "high" },
+    { "contains": "rtx 3080", "tier": "high" },
+    { "contains": "rx 9070", "tier": "high" },
+    { "contains": "rx 7900", "tier": "high" },
+    { "contains": "rx 7800", "tier": "high" },
+    { "contains": "rx 6950", "tier": "high" },
+    { "contains": "rx 6900", "tier": "high" },
+    { "contains": "rx 6800", "tier": "high" },
+
+    { "contains": "rtx 5060", "tier": "mid" },
+    { "contains": "rtx 5050", "tier": "mid" },
+    { "contains": "rtx 4060", "tier": "mid" },
+    { "contains": "rtx 3070", "tier": "mid" },
+    { "contains": "rtx 3060", "tier": "mid" },
+    { "contains": "rtx 2080", "tier": "mid" },
+    { "contains": "rtx 2070", "tier": "mid" },
+    { "contains": "rtx 2060", "tier": "mid" },
+    { "contains": "gtx 1080", "tier": "mid" },
+    { "contains": "gtx 1070", "tier": "mid" },
+    { "contains": "rx 9060", "tier": "mid" },
+    { "contains": "rx 7700", "tier": "mid" },
+    { "contains": "rx 7600", "tier": "mid" },
+    { "contains": "rx 6750", "tier": "mid" },
+    { "contains": "rx 6700", "tier": "mid" },
+    { "contains": "rx 6650", "tier": "mid" },
+    { "contains": "rx 6600", "tier": "mid" },
+    { "contains": "rx 5700", "tier": "mid" },
+    { "contains": "arc a770", "tier": "mid" },
+    { "contains": "arc a750", "tier": "mid" },
+    { "contains": "arc b580", "tier": "mid" },
+    { "contains": "arc b570", "tier": "mid" }
+  ],
+  "vramFallback": [
+    { "minGb": 11, "tier": "high" },
+    { "minGb": 6, "tier": "mid" }
+  ],
+  "default": "low"
+}

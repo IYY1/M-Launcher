@@ -1,0 +1,63 @@
+{
+  "name": "Shift Happens",
+  "ids": {
+    "steam": "359840"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "balanced",
+    "engine": "Unity",
+    "summary": "A co-op platformer from 2017, light on any modern PC.",
+    "points": [
+      "A jumping game: clarity and low latency matter more than looks."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "240 (your screen's limit)",
+      "confidence": "low",
+      "basis": "Estimate without measurement: an old, light game. Setting names here are generic because we didn't open the game's menus. Look for the closest option with the same meaning.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Graphics Quality",
+          "value": "Highest option",
+          "why": "Your GPU has room to spare in this game, so there's no reason to lower anything."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "240 (your screen's limit)",
+      "confidence": "low",
+      "basis": "About the same quality.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "Adds delay between input and motion. In fast games it's best off."
+        }
+      ]
+    }
+  },
+  "anchors": []
+}

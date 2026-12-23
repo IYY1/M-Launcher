@@ -1,0 +1,23 @@
+[package]
+name = "m-launcher-installer"
+version = "0.1.0"
+description = "M Launcher Modern Installer"
+authors = ["IYY1"]
+edition = "2024"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["custom-protocol"] } # نسخة نهائية: الواجهة مدموجة وما ينحفظ مسار المشروع داخل الملف
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+winreg = "0.55"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

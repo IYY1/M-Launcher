@@ -1,0 +1,64 @@
+{
+  "name": "Frostpunk",
+  "ids": {
+    "steam": "323190"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "cpu",
+    "engine": "Liquid Engine",
+    "summary": "لعبة بناء مدينة: في أول اللعبة خفيفة، وفي آخرها لما تكبر المدينة المعالج هو اللي يقرر الفريمات.",
+    "points": [
+      "في آخر اللعبة تنزيل إعدادات الرسم يعطي زيادة بسيطة بس، لأن المشكلة في المعالج.",
+      "لعبة بطيئة الإيقاع: 60 فريم ثابتة تكفي وزيادة."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "120–200 في أول اللعبة، وتنزل في آخرها",
+      "confidence": "low",
+      "basis": "تقدير: ما لقيت قياس على جهاز حديث. اللي نعرفه من القياس إن آخر اللعبة يعتمد على المعالج، ومعالجك من أقوى معالجات الألعاب.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Ultra",
+          "why": "الكرت مو هو المشكلة في هاللعبة."
+        },
+        {
+          "name": "حد الفريمات (Frame limit)",
+          "value": "240 أو بدون حد",
+          "why": "شاشتك 240Hz. فوقها ما تشوف فرق."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "قريب من وضع الجودة",
+      "confidence": "low",
+      "basis": "حسب القياس، التنزيل في آخر اللعبة يعطي زيادة صغيرة بس. هالوضع للحالة اللي تحس فيها ببطء مع مدينة كبيرة.",
+      "settings": [
+        {
+          "name": "Shadows",
+          "value": "Medium",
+          "why": "من الأشياء القليلة اللي تخفف شوي."
+        },
+        {
+          "name": "Particles / Effects",
+          "value": "Medium",
+          "why": "العاصفة في آخر اللعبة مليانة مؤثرات."
+        },
+        {
+          "name": "حد الفريمات (Frame limit)",
+          "value": "240 أو بدون حد",
+          "why": "شاشتك 240Hz. فوقها ما تشوف فرق."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "عند بناء مدينة كبيرة في Frostpunk، المعالج يحد أداء الكرت القوي (GTX 1080 Ti) حتى على دقة 1440p (TechSpot): «To benchmark the game I've built a large city and I'm measuring performance with the game speed on normal as I zoom in and out while also moving around the city. Again we find that stock the Ryzen 5 2600 limits performance of the GTX 1080 Ti even at 1440p»",
+      "url": "https://www.techspot.com/review/1627-core-i5-8400-vs-ryzen-5-2600/page3.html"
+    }
+  ]
+}

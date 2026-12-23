@@ -1,0 +1,63 @@
+{
+  "name": "A Plague Tale: Innocence",
+  "ids": {
+    "steam": "752590"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "gpu",
+    "engine": "Zouna",
+    "summary": "لعبة قصة على محرك Zouna الخاص بـ Asobo، تعتمد على كرت الشاشة وما فيها DLSS ولا Ray Tracing، بس فوق 250 فريم تخرب بعض حركات الأعداء.",
+    "points": [
+      "الحمل كله على الكرت، وكرتك (RTX 5080) أسرع بمراحل من الكرت الموصى فيه (GTX 970 / RX 480).",
+      "مهم لشاشتك: فوق 250 فريم تطلع أخطاء في اللعبة (الأعداء ما يتحركون جهة الصوت والفوانيس تلف يسار بس حسب PCGamingWiki)، فالأحسن تقفل الفريمات على 240 أو أقل."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "160–220",
+      "confidence": "low",
+      "basis": "استنتاج: 2080 Ti يوصل 60 بدقة أكبر من 1440p بـ 70%، فعلى 1440p قريب 100. كرتك قريب ضعف 2080 Ti. سلسلة الافتراضات طويلة، فالثقة منخفضة.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "أعلى شكل، والكرت يتحمله."
+        },
+        {
+          "name": "Chromatic Aberration",
+          "value": "Off إذا موجود",
+          "why": "يغبّش أطراف الصورة."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "200–240",
+      "confidence": "low",
+      "basis": "استنتاج من نفس القياس مع إعدادات أخف شوي.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "High",
+          "why": "فرق الشكل عن Ultra بسيط في هاللعبة."
+        },
+        {
+          "name": "حد الفريمات (Frame limit)",
+          "value": "240 أو بدون حد",
+          "why": "شاشتك 240Hz. فوقها ما تشوف فرق."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "الشركة توصي بكرت GTX 970 أو RX 480 لتشغيل اللعبة (OC3D): «Asobo recommends that PC gamers play A Plague Tale: Innocence using an Nvidia GTX 970 or Radeon RX 480 graphics card, or any higher-end graphics card with at least 4GB of VRAM.»",
+      "url": "https://overclock3d.net/news/software/a-plague-tale-innocences-pc-system-requirements-have-been-announced/"
+    },
+    {
+      "text": "فوق 250 فريم تطلع أخطاء في حركة الأعداء والفوانيس، وينصح بقفل الفريمات (PCGamingWiki): «Some issues might occur at really high frame rates (250+ fps), like enemies not moving towards sounds and lamps only turning to the left. Consider capping the framerate to a lower value in these instances (for example using RTSS).»",
+      "url": "https://www.pcgamingwiki.com/wiki/A_Plague_Tale:_Innocence"
+    }
+  ]
+}

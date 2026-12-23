@@ -1,0 +1,69 @@
+{
+  "name": "Hellish Quart",
+  "ids": {
+    "steam": "1000360"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "cpu",
+    "engine": "Unity",
+    "summary": "Physics-based sword fighting: every move is simulated, so the CPU works harder than in typical fighting games.",
+    "points": [
+      "It has FSR (we found its file in the game folder), and you don't need it on your PC.",
+      "In a fighting game, a steady frame rate and latency matter more than looks."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "180–240",
+      "confidence": "low",
+      "basis": "Estimate without measurement: a small arena on Unity, with physics on the CPU. Setting names here are generic because we didn't open the game's menus. Look for the closest option with the same meaning.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Graphics Quality",
+          "value": "Highest option",
+          "why": "Your GPU has room to spare in this game, so there's no reason to lower anything."
+        },
+        {
+          "name": "FSR",
+          "value": "Off",
+          "why": "Native resolution is sharper."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "Steady 240",
+      "confidence": "low",
+      "basis": "Estimate: lowering the crowd and grass eases the load because they move too.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Crowd / Grass",
+          "value": "Low",
+          "why": "Moving background details that don't help in combat."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "Adds delay between input and motion. In fast games it's best off."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        }
+      ]
+    }
+  },
+  "anchors": []
+}

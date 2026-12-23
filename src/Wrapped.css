@@ -1,0 +1,499 @@
+/* «سنتك في الألعاب»: شاشة كاملة، شرائح تتبدّل */
+.wr {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  overflow: hidden;
+  background: #0b0d14;
+  color: #f4f5fa;
+  outline: none;
+  user-select: none;
+}
+
+.wr-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 80px 24px 60px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition:
+    opacity 0.55s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.wr-slide.past {
+  transform: translateY(-24px) scale(0.98);
+}
+
+.wr-slide.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* خلفية كل شريحة: لونين يتحركون ببطء */
+.wr-slide::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 50% at 25% 30%, var(--a, #5b3df5) 0%, transparent 70%),
+    radial-gradient(45% 55% at 75% 70%, var(--b, #e0457b) 0%, transparent 70%),
+    #0b0d14;
+  opacity: 0.55;
+  animation: wr-drift 14s ease-in-out infinite alternate;
+}
+
+.wr-s-intro { --a: #5b3df5; --b: #e0457b; }
+.wr-s-total { --a: #0f9f8f; --b: #3987e5; }
+.wr-s-top { --a: #e07a1f; --b: #c2304f; }
+.wr-s-months { --a: #3987e5; --b: #8b7cf6; }
+.wr-s-days { --a: #c2304f; --b: #5b3df5; }
+.wr-s-fps { --a: #199e70; --b: #c98500; }
+.wr-s-outro { --a: #8b7cf6; --b: #0f9f8f; }
+.wr-s-library { --a: #1b6fd6; --b: #0f9f8f; }
+
+@keyframes wr-drift {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(4%, -3%) rotate(8deg); }
+}
+
+.wr-kicker {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(244, 245, 250, 0.75);
+}
+
+.wr-huge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.15;
+}
+
+.wr-year {
+  font-size: 1.6em;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ffd36e, #ff7bac, #9d8bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wr-number {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  font-size: clamp(72px, 13vw, 160px);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.wr-number small {
+  font-size: 0.25em;
+  font-weight: 600;
+  color: rgba(244, 245, 250, 0.8);
+}
+
+.wr-number.small {
+  font-size: clamp(44px, 7vw, 80px);
+}
+
+.wr-title {
+  margin: 0;
+  font-size: clamp(30px, 4.5vw, 52px);
+  line-height: 1.2;
+}
+
+.wr-line {
+  margin: 0;
+  font-size: 22px;
+  color: rgba(244, 245, 250, 0.92);
+}
+
+.wr-small {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(244, 245, 250, 0.7);
+}
+
+/* لعبة السنة */
+
+.wr-slide .wr-top {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  text-align: start;
+}
+
+.wr-poster {
+  width: 170px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+}
+
+.on .wr-poster {
+  animation: wr-pop 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+.wr-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes wr-pop {
+  from { transform: scale(0.6) rotate(-6deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.wr-list {
+  width: min(460px, 100%);
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: wr calc(1);
+}
+
+.wr-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 17px;
+  opacity: 0;
+}
+
+.on .wr-list li {
+  animation: wr-in 0.5s ease both;
+}
+
+.wr-list li span {
+  color: rgba(244, 245, 250, 0.7);
+  white-space: nowrap;
+}
+
+@keyframes wr-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* الشهور */
+.wr-slide .wr-months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 8px;
+  width: min(720px, 100%);
+  height: 200px;
+  margin-top: 16px;
+}
+
+.wr-months span {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+
+.wr-months i {
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: rgba(255, 255, 255, 0.28);
+  transform-origin: bottom;
+}
+
+.wr-months .top i {
+  background: linear-gradient(180deg, #ffd36e, #ff7bac);
+}
+
+.on .wr-months i {
+  animation: wr-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.wr-months small {
+  font-size: 11px;
+  color: rgba(244, 245, 250, 0.7);
+}
+
+@keyframes wr-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.wr-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+/* الملخص الأخير */
+.wr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: min(560px, 100%);
+  padding: 30px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  background: rgba(12, 14, 22, 0.6);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  position: relative;
+  z-index: 3;
+}
+
+.wr-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.wr-card-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.wr-card-grid b {
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wr-card-grid small {
+  font-size: 13px;
+  color: rgba(244, 245, 250, 0.7);
+}
+
+.wr-card-top {
+  width: 100%;
+  margin: 0;
+  padding: 0 22px;
+  text-align: start;
+}
+
+.wr-card-top li {
+  padding: 4px 0;
+  font-size: 16px;
+}
+
+.wr-card-top li span {
+  margin-inline-start: 10px;
+  color: rgba(244, 245, 250, 0.65);
+}
+
+.wr-hint {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(244, 245, 250, 0.55);
+}
+
+/* الشريط فوق: شرطة لكل شريحة تتعبّى */
+.wr-bars {
+  position: absolute;
+  top: 18px;
+  inset-inline: 24px;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+}
+
+.wr-bars span {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.wr-bars i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #fff;
+}
+
+.wr-bars .done i {
+  width: 100%;
+}
+
+.wr-bars .now i {
+  animation: wr-fill linear forwards;
+}
+
+.wr-bars .now.paused i {
+  animation-play-state: paused;
+}
+
+@keyframes wr-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.wr-close {
+  position: absolute;
+  top: 32px;
+  inset-inline-end: 22px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wr-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* نصين الشاشة: ضغطة ترجع أو تكمّل */
+.wr-tap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 35%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wr-tap.prev {
+  inset-inline-start: 0;
+}
+
+.wr-tap.next {
+  inset-inline-end: 0;
+  width: 65%;
+}
+
+.wr-tap:focus-visible {
+  outline: none;
+}
+
+.wr-s-outro .btn {
+  position: relative;
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-slide,
+  .wr-slide::before,
+  .on .wr-poster,
+  .on .wr-list li,
+  .on .wr-months i {
+    animation: none !important;
+    transition: opacity 0.2s ease;
+    transform: none;
+  }
+  .wr-list li {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .wr-slide .wr-top {
+    flex-direction: column;
+    text-align: center;
+  }
+  .wr-poster {
+    width: 130px;
+  }
+}
+
+/* مكتبتك هالسنة: رف صغير لأكثر 5 ألعاب */
+.wr-shelf {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.wr-shelf-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 112px;
+  opacity: 0;
+}
+
+.on .wr-shelf-item {
+  animation: wr-in 0.5s ease both;
+}
+
+.wr-shelf-poster {
+  width: 112px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.wr-shelf-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wr-shelf-item b {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wr-shelf-item small {
+  color: rgba(244, 245, 250, 0.7);
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-shelf-item {
+    opacity: 1;
+    animation: none !important;
+  }
+}
+
+.wr-s-library .wr-small {
+  max-width: 620px;
+  line-height: 1.7;
+}

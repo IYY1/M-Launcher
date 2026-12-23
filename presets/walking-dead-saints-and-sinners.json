@@ -1,0 +1,60 @@
+{
+  "name": "The Walking Dead: Saints & Sinners",
+  "ids": {
+    "steam": "916840"
+  },
+  "configPath": "%LOCALAPPDATA%\\TWD\\Saved\\Config\\WindowsNoEditor\\",
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "gpu",
+    "engine": "Unreal Engine",
+    "summary": "لعبة واقع افتراضي (VR): الفريمات لازم تثبت على معدل النظارة، وأي نزول يسبب دوخة.",
+    "points": [
+      "الرقم المهم هو معدل نظارتك (90 أو 120 مثلاً)، مو 240.",
+      "الدقة يتحكم فيها SteamVR (Render Resolution) أكثر من قوائم اللعبة."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "معدل نظارتك (90–120)",
+      "confidence": "low",
+      "basis": "تقدير: كرتك من أقوى كروت الـ VR. ما لقيت قياس، والرقم يعتمد على النظارة.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "أعلى خيار",
+          "why": "كرتك يتحملها."
+        },
+        {
+          "name": "SteamVR Render Resolution",
+          "value": "130–150%",
+          "why": "صورة أحد داخل النظارة. نزّله إذا حسيت بتقطيع."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "معدل نظارتك ثابت",
+      "confidence": "low",
+      "basis": "تقدير: الهدف إن الفريمات ما تنزل أبداً عن معدل النظارة.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "High",
+          "why": "يترك مساحة للكرت في المشاهد الزحمة."
+        },
+        {
+          "name": "SteamVR Render Resolution",
+          "value": "100–110%",
+          "why": "أهم شي الثبات في الـ VR."
+        },
+        {
+          "name": "Shadows / Foliage",
+          "value": "Medium",
+          "why": "أثقل الأشياء في الأماكن المفتوحة."
+        }
+      ]
+    }
+  },
+  "anchors": []
+}

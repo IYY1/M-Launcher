@@ -1,0 +1,78 @@
+{
+  "name": "Lies of P",
+  "ids": {
+    "steam": "1627720"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "balanced",
+    "engine": "Unreal Engine 4",
+    "summary": "خفيفة جداً على جهاز مثل جهازك: كرت أضعف من كرتك يطلع فوق 200 فريم على 1440p بأعلى إعدادات.",
+    "points": [
+      "لعبة صعبة تعتمد على توقيت الصد (Parry)، فثبات الفريمات أهم من رقمها.",
+      "فيها DLSS (لقينا ملفه في مجلد اللعبة)، بس على جهازك ما تحتاجه."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "240 (حد شاشتك، والكرت يوصل 274)",
+      "confidence": "high",
+      "basis": "مقاس مباشرة على RTX 5080 بدقة 1440p بأعلى إعدادات في Notebookcheck والنتيجة 274 فريم بالدقة الأصلية، يعني يتعدى حد شاشتك (240Hz) بسهولة.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Best",
+          "why": "أعلى إعدادات، وكرتك يجيب عليها 274 فريم على 1440p."
+        },
+        {
+          "name": "DLSS",
+          "value": "Off",
+          "why": "الفريمات فوق حد شاشتك بالدقة الأصلية، فالصورة الأصلية أوضح."
+        },
+        {
+          "name": "حد الفريمات (Frame limit)",
+          "value": "240",
+          "why": "شاشتك 240Hz، واللعبة فيها خيار قفل على 240 رسمي."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "240 ثابتة",
+      "confidence": "high",
+      "basis": "نفس القياس المباشر على RTX 5080 (274 فريم). تشغيل DLSS Quality يضمن إن حتى أقل 1% من الفريمات ما ينزل أبداً وقت قتال الزعماء.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Best",
+          "why": "ما تحتاج تنزل الإعدادات لأن الكرت يتعدى 240 فريم."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "يترك مساحة إضافية للكرت عشان ما تطيح الفريمات في القتالات الكبيرة."
+        },
+        {
+          "name": "حد الفريمات (Frame limit)",
+          "value": "240",
+          "why": "يثبت الإحساس وتوقيت الصد (Parry) على معدل شاشتك."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "الصورة أوضح وأنت تتحرك بسرعة."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "قياس مباشر لـ RTX 5080 مع Ryzen 7 9800X3D على 1440p بإعدادات Best/Ultra: 274 فريم، وعلى 1080p: 365 فريم، وعلى 4K: 146.8 فريم (Notebookcheck): «Lies of P 365 274 146.8»",
+      "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5080-Benchmarks-and-Specs.935679.0.html"
+    },
+    {
+      "text": "RTX 4080 مع i9-13900K على 1440p بإعدادات Best جاب 230 فريم، وأقل 1% كان 164.8 فريم (Notebookcheck): «2560x1440 Best Preset NVIDIA GeForce RTX 4080, i9-13900K Desktop-PC Asus ROG Strix Z790-F 230 (128.3 min , 141.3 P0.1 , 164.8 P1 ) fps»",
+      "url": "https://www.notebookcheck.net/Lies-of-P-tech-review-Laptop-and-desktop-benchmarks.755590.0.html"
+    }
+  ]
+}

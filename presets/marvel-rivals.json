@@ -1,0 +1,110 @@
+{
+  "name": "Marvel Rivals",
+  "ids": {
+    "steam": "2767030"
+  },
+  "optimization": {
+    "rating": "bad",
+    "bottleneck": "cpu",
+    "engine": "Unreal Engine 5",
+    "summary": "تحسينها سيئ ومشهورة بهالشي: المعالج يخنقها، فكرتك القوي يقعد فاضي والفريمات ما تتعدى حد معين مهما نزّلت الإعدادات.",
+    "points": [
+      "في الماتشات الحقيقية المعالج هو الحد حتى على كل الإعدادات Low: قريب 165 فريم على جهاز مثل 7800X3D. الـ 250 تطلع في القوائم والتدريب بس.",
+      "فيه تقطيعات قصيرة في القتالات (40–55 مللي ثانية) من اللعبة نفسها، مو من الجهاز.",
+      "لأن الحد من المعالج، تنزيل إعدادات الرسم بعد نقطة معينة ما يزيد فريمات. اللي يزيد هو تخفيف شغل المعالج، وهذا محدود في اللعبة.",
+      "الفريمات تطيح في القتالات الكبيرة لما تكثر المؤثرات على الشاشة. اللي يهم في لعبة تنافسية هو أقل فريم مو المتوسط.",
+      "إضاءة Lumen (حق محرك Unreal 5) أثقل إعداد فيها، وتاخذ من الكرت والمعالج.",
+      "توليد الفريمات يرفع الرقم المعروض بس يزيد التأخير بين حركتك واللي تشوفه، فما ينفع للعب التنافسي."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "110–150 في الماتشات (تقدير)",
+      "confidence": "medium",
+      "basis": "من قياس الماتش على Low: الكرت كان شغال قريب 80% أصلاً، فرفع الإعدادات (خصوصاً Lumen) يخلي الكرت هو الحد وينزل الفريمات. الرقم استنتاج من هالقياس.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Ultra",
+          "why": "كرتك يشغلها براحة مع DLSS Quality."
+        },
+        {
+          "name": "Global Illumination",
+          "value": "Lumen GI - High",
+          "why": "أكثر إعداد يحسن الشكل، وUltra فوقه ياكل فريمات كثيرة."
+        },
+        {
+          "name": "Super Resolution",
+          "value": "DLSS، Quality",
+          "why": "يرفع الفريمات من ~95 إلى 120–150 والصورة على 1440p تبقى نظيفة."
+        },
+        {
+          "name": "Frame Generation",
+          "value": "Off",
+          "why": "لعبة تنافسية، والتأخير أهم من الرقم المعروض."
+        },
+        {
+          "name": "Low Latency Mode",
+          "value": "NVIDIA Reflex",
+          "why": "يقلل التأخير بين الماوس والشاشة."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "150–200 في الماتشات (240 مع توليد الفريمات)",
+      "confidence": "high",
+      "basis": "قياس حقيقي على هالجهاز في ماتش رانك كامل بكل الإعدادات Low. المعالج هو الحد، فتنزيل الرسوميات أكثر ما يرفعها.",
+      "settings": [
+        {
+          "name": "DLSS Frame Generation",
+          "value": "On إذا تبي 240 على الشاشة",
+          "why": "يعدي حد المعالج. Reflex يخفف التأخير الزايد، بس للتنافس الـ 165 الحقيقية أدق."
+        },
+        {
+          "name": "Global Illumination",
+          "value": "SSGI - Low",
+          "why": "إطفاء Lumen أكبر شي يرفع الفريمات في هاللعبة."
+        },
+        {
+          "name": "Shadow Detail / Effects Detail / Foliage Quality",
+          "value": "Low",
+          "why": "المؤثرات تطيّح الفريمات في القتالات، وتنزيلها يوضح الرؤية."
+        },
+        {
+          "name": "Texture Detail / Model Detail",
+          "value": "High",
+          "why": "ياخذون من ذاكرة الكرت مو من الفريمات، وكرتك فيه 16 جيجا."
+        },
+        {
+          "name": "Super Resolution",
+          "value": "DLSS، Quality",
+          "why": "يضمن إن الكرت مو هو الحد أبداً."
+        },
+        {
+          "name": "Low Latency Mode",
+          "value": "NVIDIA Reflex + Boost",
+          "why": "أقل تأخير ممكن."
+        },
+        {
+          "name": "Frame Rate Limit",
+          "value": "بدون حد",
+          "why": "في الماتش المعالج يوقفها بين 150 و 200 أصلاً، فالحد ما يفيد."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "على 1440p بإعدادات Ultra مع Lumen و Ryzen 7 9800X3D: كرت RX 9070 XT جاب 84 فريم متفوقاً على RTX 5070 بـ 24–30% (TechSpot): «In Marvel Rivals, the 9070 XT consistently outpaces the RTX 5070 across all tested settings. It holds an 11% to 20% lead using the Medium quality preset, but stretches those margins to 24% to 30% when Lumen is enabled at Ultra Quality, reaching 84 fps at 1440p.»",
+      "url": "https://www.techspot.com/review/3168-geforce-rtx-5070-vs-radeon-rx-9070-xt/"
+    },
+    {
+      "text": "اللعبة حساسة جداً للمعالج وسرعة الرام حتى بين معالجات X3D، بفرق يوصل 80% على Medium و 51% على Ultra (TechSpot): «Moving on to Marvel Rivals, we see a massive 80% performance gap between the slowest and fastest CPUs when using medium settings, dropping to 51% with the ultra preset. From previous testing, we know this game is highly memory sensitive, and that remains true even for 3D V-Cache processors.»",
+      "url": "https://www.techspot.com/review/3111-every-ryzen-x3d-cpu/"
+    },
+    {
+      "text": "قياس على هالجهاز في ماتش رانك حقيقي (2026-11-17، 15 دقيقة لعب، كل الإعدادات Low، Reflex شغال، بدون توليد فريمات): متوسط قريب 165 (150–200)، أقل 1% بين 90 و 115، المعالج شغال 96–97% من وقت كل فريم والكرت 75–82%. القوائم مقفولة على 120 من إعدادات اللعبة."
+    }
+  ]
+}

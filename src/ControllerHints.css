@@ -1,0 +1,148 @@
+/* شريط أزرار يد التحكم */
+.ch {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 18px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ch.on {
+  opacity: 1;
+  transform: none;
+}
+
+.ch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  padding: 9px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.82);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  color: #eef0f6;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ch-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.ch-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ch-key.round {
+  width: 24px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+/* Xbox: الحرف بلونه */
+.ch-key.xa { background: #2f9e44; }
+.ch-key.xb { background: #d6336c; }
+.ch-key.xx { background: #1c7ed6; }
+.ch-key.xy { background: #e0a100; color: #1b1b1b; }
+
+/* بلايستيشن: الرمز بلونه على دائرة غامقة */
+.ch-key.pa,
+.ch-key.pb,
+.ch-key.px,
+.ch-key.py {
+  background: #1d2130;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.ch-key svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ch-key.pa svg { stroke: #7aa7ff; }
+.ch-key.pb svg { stroke: #ff6b81; }
+.ch-key.px svg { stroke: #f29bd4; }
+.ch-key.py svg { stroke: #4fd1a5; }
+
+.ch-key.bumper,
+.ch-key.menu {
+  font-size: 10px;
+}
+
+.ch-hello {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+  animation: ch-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+@keyframes ch-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+/* وضع اليد: إطار واضح على اللي انت عليه (الضغط من اليد ما يشغّل focus-visible) */
+.pad-mode .nh-tile:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.pad-mode .nh-tile:focus .nh-poster {
+  transform: translateY(-3px);
+  transition-duration: 0.1s;
+}
+
+.pad-mode button:focus,
+.pad-mode input:focus,
+.pad-mode select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* مساحة تحت عشان الشريط ما يغطي آخر صف */
+.pad-mode .content {
+  padding-bottom: 70px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch,
+  .ch-hello {
+    transition: none;
+    animation: none;
+  }
+}

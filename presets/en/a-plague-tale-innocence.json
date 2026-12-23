@@ -1,0 +1,63 @@
+{
+  "name": "A Plague Tale: Innocence",
+  "ids": {
+    "steam": "752590"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "gpu",
+    "engine": "Zouna",
+    "summary": "A story game on Asobo's own Zouna engine. It relies on the GPU and has no DLSS or Ray Tracing, but above 250 fps some enemy behavior breaks.",
+    "points": [
+      "The load is all on the GPU, and yours (RTX 5080) is far faster than the recommended one (GTX 970 / RX 480).",
+      "Important for your screen: above 250 fps the game has bugs (enemies don't move toward sounds and lamps only turn left, according to PCGamingWiki), so it's best to cap the frame rate at 240 or lower."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "160–220",
+      "confidence": "low",
+      "basis": "Inference: a 2080 Ti reaches 60 at a resolution 70% larger than 1440p, so about 100 at 1440p. Your GPU is about twice a 2080 Ti. The chain of assumptions is long, so confidence is low.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "The best look, and the GPU can handle it."
+        },
+        {
+          "name": "Chromatic Aberration",
+          "value": "Off if available",
+          "why": "Blurs the edges of the image."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "200–240",
+      "confidence": "low",
+      "basis": "Inferred from the same measurement with slightly lighter settings.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "High",
+          "why": "The visual difference from Ultra is small in this game."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "The developer recommends a GTX 970 or RX 480 to run the game (OC3D): «Asobo recommends that PC gamers play A Plague Tale: Innocence using an Nvidia GTX 970 or Radeon RX 480 graphics card, or any higher-end graphics card with at least 4GB of VRAM.»",
+      "url": "https://overclock3d.net/news/software/a-plague-tale-innocences-pc-system-requirements-have-been-announced/"
+    },
+    {
+      "text": "Above 250 fps there are bugs in enemy and lamp behavior, and capping the frame rate is advised (PCGamingWiki): «Some issues might occur at really high frame rates (250+ fps), like enemies not moving towards sounds and lamps only turning to the left. Consider capping the framerate to a lower value in these instances (for example using RTSS).»",
+      "url": "https://www.pcgamingwiki.com/wiki/A_Plague_Tale:_Innocence"
+    }
+  ]
+}

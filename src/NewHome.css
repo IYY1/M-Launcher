@@ -1,0 +1,2611 @@
+/* ---------- الواجهة الجديدة (تجربة) ---------- */
+
+.nh {
+  /* بطاقات واضحة ومرتّبة بحجم متوازن بكل شاشة */
+  --nh-tile: 164px;
+  --nh-gap: 15px;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 4px 32px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+/* خلفية البرنامج من صورة اللعبة (ربع الأبعاد مع تكبير GPU: نفس النعومة بـ 1/16 من ذاكرة كرت الشاشة) */
+.nh-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.nh-ambient img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28%;
+  height: 28%;
+  object-fit: cover;
+  filter: blur(18px) saturate(1.45) brightness(0.48);
+  transform: translate(-50%, -50%) scale(4.2);
+  opacity: 0.52;
+  animation: nh-fade 0.45s ease;
+}
+
+.nh-ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 340px at 12% -6%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 72%),
+    radial-gradient(58% 320px at 88% -8%, color-mix(in srgb, var(--accent-2) 24%, transparent), transparent 72%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg) 26%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 78%, transparent) 58%,
+      var(--bg) 92%
+    );
+}
+
+@keyframes nh-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* البانر */
+.nh-hero {
+  position: relative;
+  height: clamp(280px, 46vh, 460px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0c111b;
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  animation: nh-fade 0.3s ease;
+}
+
+.nh-hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  /* الصورة تتبدّل بتلاشي ناعم مع حركة تقريب هادئة (تتوقف تلقائياً بالخلفية عبر html.mesh-idle). */
+  animation: nh-fade 0.45s ease;
+}
+
+.nh-hero-art.blurred {
+  filter: blur(28px) saturate(1.4) brightness(0.7);
+  transform: scale(1.2);
+  animation: none;
+}
+
+/* لما ما فيه صورة عريضة: الغلاف نفسه واضح على الطرف */
+.nh-hero-poster {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 6%;
+  height: 82%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transform: translateY(-50%) rotate(-2deg);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.nh-hero-fade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(8, 10, 16, 0.95) 0%, rgba(8, 10, 16, 0.55) 35%, transparent 65%),
+    linear-gradient(90deg, rgba(8, 10, 16, 0.85) 0%, rgba(8, 10, 16, 0.35) 40%, transparent 70%);
+}
+
+[dir="rtl"] .nh-hero-fade {
+  background:
+    linear-gradient(0deg, rgba(8, 10, 16, 0.95) 0%, rgba(8, 10, 16, 0.55) 35%, transparent 65%),
+    linear-gradient(270deg, rgba(8, 10, 16, 0.85) 0%, rgba(8, 10, 16, 0.35) 40%, transparent 70%);
+}
+
+.nh-hero-text {
+  position: absolute;
+  inset-inline-start: 36px;
+  bottom: 30px;
+  max-width: min(560px, 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.nh-logo {
+  max-width: min(380px, 100%);
+  max-height: 130px;
+  object-fit: contain;
+  object-position: left bottom;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.7));
+}
+
+[dir="rtl"] .nh-logo {
+  object-position: right bottom;
+}
+
+.nh-hero-text h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 44px);
+  line-height: 1.1;
+  font-weight: 800;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+}
+
+.nh-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+.nh-meta span:not(.nh-pill) + span:not(.nh-pill)::before {
+  content: "•";
+  margin-inline-end: 14px;
+  opacity: 0.5;
+}
+
+.nh-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.nh-pill.soft {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.nh-pill.last-played {
+  background: color-mix(in srgb, var(--accent) 26%, rgba(8, 10, 16, 0.55));
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  color: #f5f3ff;
+}
+
+.nh-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.nh-play,
+.nh-details {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.nh-play {
+  background: linear-gradient(135deg, #ffffff 0%, color-mix(in srgb, var(--accent) 16%, #ffffff) 100%);
+  color: #060910;
+  box-shadow:
+    0 10px 30px color-mix(in srgb, var(--accent) 32%, transparent),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.nh-play svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.nh-play:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 14px 36px color-mix(in srgb, var(--accent) 44%, transparent),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.nh-details {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  font-weight: 600;
+}
+
+.nh-details:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* الصفوف */
+.nh-row {
+  margin-top: 26px;
+}
+
+.nh-row h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.nh-row h2 small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.nh-shelf {
+  position: relative;
+}
+
+.nh-track {
+  display: flex;
+  gap: var(--nh-gap);
+  overflow-x: auto;
+  padding: 6px 2px 14px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.nh-track::-webkit-scrollbar {
+  display: none;
+}
+
+.nh-track .nh-tile {
+  flex: 0 0 var(--nh-tile);
+  scroll-snap-align: start;
+}
+
+.nh-track .nh-tile.wide {
+  flex: 0 0 280px;
+}
+
+.nh-arrow {
+  position: absolute;
+  top: 6px;
+  bottom: 14px;
+  z-index: 2;
+  width: 38px;
+  border: 0;
+  font-size: 30px;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.nh-arrow.back {
+  inset-inline-start: 0;
+  background: linear-gradient(90deg, rgba(11, 13, 19, 0.9), transparent);
+  border-radius: 12px 0 0 12px;
+}
+
+.nh-arrow.next {
+  inset-inline-end: 0;
+  background: linear-gradient(270deg, rgba(11, 13, 19, 0.9), transparent);
+  border-radius: 0 12px 12px 0;
+}
+
+[dir="rtl"] .nh-arrow.back {
+  background: linear-gradient(270deg, rgba(11, 13, 19, 0.9), transparent);
+  border-radius: 0 12px 12px 0;
+}
+
+[dir="rtl"] .nh-arrow.next {
+  background: linear-gradient(90deg, rgba(11, 13, 19, 0.9), transparent);
+  border-radius: 12px 0 0 12px;
+}
+
+.nh-shelf:hover .nh-arrow {
+  opacity: 1;
+}
+
+/* البطاقة: الغلاف كامل والاسم مكتوب عليه */
+.nh-tile {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  min-width: 0;
+  text-align: start;
+}
+
+.nh-poster {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #141b2a;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+/* لمعة ضوء مائلة خفيفة وقت المرور بالماوس فقط (GPU transform فقط — صفر استهلاك بالخلفية) */
+.nh-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: linear-gradient(118deg, transparent 28%, rgba(255, 255, 255, 0.18) 49%, rgba(255, 255, 255, 0.03) 56%, transparent 72%);
+  transform: translateX(115%);
+  transition: transform 0.62s cubic-bezier(0.2, 0.85, 0.2, 1), opacity 0.2s ease;
+}
+
+.nh-tile:hover .nh-poster::after {
+  opacity: 1;
+  transform: translateX(-115%);
+}
+
+.nh-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nh-tile:hover .nh-poster {
+  transform: translateY(-5px);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.64),
+    0 0 24px color-mix(in srgb, var(--accent) 24%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 62%, rgba(255, 255, 255, 0.24));
+}
+
+.nh-tile:hover .nh-poster img {
+  transform: scale(1.06);
+}
+
+.nh-tile.current .nh-poster {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 14px 36px color-mix(in srgb, var(--accent) 32%, rgba(0, 0, 0, 0.65));
+}
+
+/* الألعاب غير المثبتة: تخفيف ناعم بدون رمادي كئيب */
+.nh-tile.dim .nh-poster img,
+.nh-tile.dim .nh-poster-fallback {
+  filter: saturate(0.72) brightness(0.76);
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.25s ease;
+}
+
+.nh-tile.dim:hover .nh-poster img,
+.nh-tile.dim:hover .nh-poster-fallback {
+  filter: none;
+}
+
+.nh-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(5, 6, 10, 0.95) 0%, rgba(5, 6, 10, 0.35) 42%, transparent 60%);
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+.nh-caption {
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.nh-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nh-len:not(:empty),
+.nh-tag {
+  position: absolute;
+  top: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  /* بدون ضبابية خلفية: على 600 بطاقة كانت تخلي كرت الشاشة يعيد الرسم كل ما تحرك شي */
+  background: rgba(8, 10, 16, 0.82);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.nh-len {
+  inset-inline-start: 8px;
+}
+
+.nh-tag {
+  inset-inline-end: 8px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.nh-poster-fallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 12px 46px;
+  text-align: center;
+  color: var(--text);
+  font-weight: 700;
+  background:
+    radial-gradient(92% 62% at 50% 18%, color-mix(in srgb, var(--fb-tone, var(--accent)) 32%, transparent), transparent 72%),
+    linear-gradient(165deg, #1a2033 0%, #0d111c 100%);
+}
+
+.nh-fb-mono {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: color-mix(in srgb, var(--fb-tone, var(--accent)) 22%, rgba(255, 255, 255, 0.05));
+  border: 1px solid color-mix(in srgb, var(--fb-tone, var(--accent)) 48%, transparent);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+}
+
+.nh-fb-title {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* كل الألعاب */
+.nh-filters .filters {
+  margin-bottom: 14px;
+}
+
+.nh-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 18px 14px;
+}
+
+.nh-empty {
+  color: var(--text-2);
+  text-align: center;
+  margin: 40px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-hero-art,
+  .nh-ambient img,
+  .nh-hero {
+    animation: none;
+  }
+}
+
+/* المتجر تحت اسم اللعبة */
+.nh-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.nh-store i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.nh-store b {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* الشريط فوق في الشكل الجديد: تحية على الطرف، والبحث في النص */
+/* ثلاث خانات: التحية بعرضها، والأزرار بعرضها، والبحث ياخذ كل اللي بينهم
+   (يكبر مع النافذة ويصغر معها). ما يغطي شي على شي. */
+.topbar.nh-top {
+  display: grid;
+  grid-template-columns: max-content minmax(180px, 1fr) max-content;
+  gap: 14px;
+}
+
+.nh-greeting {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nh-greeting strong {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, var(--text) 0%, color-mix(in srgb, var(--accent) 34%, var(--text)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nh-greeting small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+  opacity: 0.72;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar.nh-top .search {
+  min-width: 0;
+  /* ما يمتد لنص الشاشة في الشاشات الكبيرة: حد أقصى، وفي النص */
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+  border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 76%, transparent), color-mix(in srgb, var(--surface) 84%, transparent));
+  border: 1px solid color-mix(in srgb, var(--line-strong) 82%, transparent);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.18s ease, box-shadow 0.2s ease, background 0.18s ease;
+}
+
+.topbar.nh-top .search:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line-strong));
+}
+
+.topbar.nh-top .search:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 82%, transparent);
+  background: color-mix(in srgb, var(--surface-2) 94%, transparent);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.36),
+    0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.topbar.nh-top .nh-tools {
+  justify-self: end;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar.nh-top .nh-toolgroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 72%, transparent), color-mix(in srgb, var(--surface) 82%, transparent));
+  border: 1px solid color-mix(in srgb, var(--line-strong) 78%, transparent);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.topbar.nh-top .btn {
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border-color: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.topbar.nh-top .btn.icon {
+  width: 36px;
+}
+
+.topbar.nh-top .btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.topbar.nh-top .btn.on {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: #fff;
+}
+
+.topbar.nh-top .btn.glow {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, rgba(255, 255, 255, 0.04)), color-mix(in srgb, var(--accent-2) 24%, rgba(255, 255, 255, 0.04)));
+  border-color: color-mix(in srgb, var(--accent-2) 52%, transparent);
+  box-shadow:
+    0 4px 18px color-mix(in srgb, var(--accent-2) 24%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.topbar.nh-top .btn.glow:hover {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 32%, transparent), color-mix(in srgb, var(--accent-2) 32%, transparent));
+  border-color: color-mix(in srgb, var(--accent-2) 72%, transparent);
+}
+
+@media (max-width: 1100px) {
+  .nh-greeting small {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .nh-greeting {
+    display: none;
+  }
+
+  .topbar.nh-top {
+    grid-template-columns: minmax(160px, 1fr) max-content;
+  }
+}
+
+/* لعبة تنزيلها ما اكتمل */
+.nh-tag.downloading {
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.35);
+}
+
+/* تحديث من المتجر: أزرق، ونبض خفيف لما يكون شغال */
+.nh-tag.update {
+  color: #bfdbfe;
+  border: 1px solid rgba(96, 165, 250, 0.5);
+  background: rgba(30, 58, 138, 0.6);
+}
+
+.nh-tag.running {
+  animation: nh-pulse 1.6s ease-in-out infinite;
+}
+
+.nh-pill.update {
+  background: rgba(59, 130, 246, 0.35);
+  color: #dbeafe;
+}
+
+.nh-pill.downloading {
+  background: rgba(253, 230, 138, 0.2);
+  color: #fde68a;
+}
+
+@keyframes nh-pulse {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-tag.running {
+    animation: none;
+  }
+}
+
+/* صفوف قوائمك */
+.nh-list-delete {
+  margin-inline-start: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--text-3);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.nh-row:hover .nh-list-delete,
+.nh-list-delete:focus-visible,
+.nh-list-delete.sure {
+  opacity: 1;
+}
+
+.nh-list-delete:hover,
+.nh-list-delete.sure {
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.4);
+}
+
+.nh-empty-list {
+  margin: 0;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.nh-store-logo {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+  flex: none;
+}
+
+/* البانر يتنقل بين الصور: تلاشي هادي وحركة تقريب/انزلاق ناعمة (تتوقف تلقائياً لما النافذة بالخلفية) */
+.nh-hero-art.slide {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  animation: none;
+}
+
+.nh-hero-art.slide.on {
+  opacity: 1;
+  animation: nh-drift 12s ease-out both;
+}
+
+@keyframes nh-drift {
+  from {
+    transform: scale(1.09) translateX(1.2%);
+  }
+  to {
+    transform: scale(1) translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-hero-art.slide.on {
+    animation: none;
+  }
+}
+
+/* لعبة Epic قاعدة تشتغل */
+.launching-pill {
+  position: fixed;
+  bottom: 20px; /* آخر الصفحة تحت */
+  left: 50%;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.launching-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: nh-pulse 1s ease-in-out infinite;
+}
+
+/* Steam يحدّث اللعبة قبل التشغيل: لون التحديث وخط تقدّم تحت الشريط */
+/* لو طلعت رسالة تحت وقت الشريط ظاهر: الرسالة ترتفع فوقه بدل ما تغطيه */
+.app:has(.launching-pill) .notice {
+  bottom: 66px;
+}
+
+.launching-pill.updating {
+  position: fixed;
+  overflow: hidden;
+  padding-bottom: 8px;
+  border-color: #38bdf8;
+}
+
+.launching-pill.updating .launching-dot {
+  background: #38bdf8;
+}
+
+.launching-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.launching-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, var(--accent));
+  transition: width 0.6s ease;
+}
+
+/* تحديث/تنزيل على غلاف اللعبة: علامة صغيرة بأيقونة ونسبة، وخط تقدّم تحت */
+.nh-state {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.nh-state svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nh-state.update {
+  background: rgba(37, 99, 235, 0.85);
+  color: #fff;
+}
+
+.nh-state.downloading {
+  background: rgba(217, 119, 6, 0.85);
+  color: #fff;
+}
+
+.nh-state.running svg {
+  animation: nh-spin 1.4s linear infinite;
+  /* طبقة لحالها: الدوران ما يعيد رسم البطاقة */
+  will-change: transform;
+}
+
+.nh-state.downloading.running svg {
+  animation: nh-drop 1.2s ease-in-out infinite;
+}
+
+@keyframes nh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nh-drop {
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+.nh-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 2;
+}
+
+.nh-progress > span {
+  display: block;
+  height: 100%;
+  background: #f59e0b;
+}
+
+.nh-progress.update > span {
+  background: #3b82f6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-state.running svg {
+    animation: none;
+  }
+}
+
+/* ───── الشريط فوق: الأزرار في مجموعات (مثل شريط أدوات)، كلها بنفس الطول ───── */
+.topbar.nh-top .nh-tools {
+  gap: 10px;
+  align-items: center;
+}
+
+.nh-toolgroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 46px;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+}
+
+.topbar.nh-top .nh-toolgroup .btn {
+  height: 36px;
+  min-width: 36px;
+  border-radius: 10px;
+  border-color: transparent;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.topbar.nh-top .nh-toolgroup .btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.topbar.nh-top .nh-toolgroup .btn.on {
+  background: var(--accent-soft);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* «عندي ساعتين؟» يظل بارز داخل المجموعة */
+.topbar.nh-top .nh-toolgroup .btn.glow {
+  background: color-mix(in srgb, var(--accent-2) 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-2) 45%, transparent);
+}
+
+/* فاصل خفيف بين أزرار الكلام والأيقونات */
+.nh-toolgroup .btn:not(.icon) + .btn.icon,
+.nh-toolgroup .btn.icon + .btn:not(.icon) {
+  margin-inline-start: 6px;
+}
+
+.nh-toolgroup .wish-wrap .btn {
+  height: 36px;
+}
+
+/* ───── حياة أكثر ───── */
+/* بدون تأخير متدرج (320ms) عشان الصفوف تطلع فوراً أول ما ينفتح البرنامج */
+.nh-track > .nh-tile {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 290px;
+}
+
+.nh-grid > .nh-tile {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 290px;
+}
+
+.nh-sentinel {
+  height: 1px;
+  width: 100%;
+}
+
+@keyframes nh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* لما تمرّر على كرت: يرتفع ويطلع حوله ضو بلون الثيم */
+.nh-tile:hover .nh-poster {
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent),
+    0 10px 34px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* لمعة تمشي على الغلاف مرة وحدة لما تمرّر عليه */
+.nh-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.nh-tile:hover .nh-poster::after {
+  transform: translateX(120%);
+  transition: transform 0.8s ease;
+}
+
+/* عناوين الصفوف: خط صغير بلون الثيم قبلها */
+.nh-row h2::before {
+  content: "";
+  align-self: center;
+  width: 4px;
+  height: 1em;
+  border-radius: 4px;
+  background: linear-gradient(var(--accent), var(--accent-2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-track > .nh-tile,
+  .nh-grid > .nh-tile {
+    animation: none;
+  }
+
+  .nh-tile:hover .nh-poster::after {
+    transition: none;
+  }
+}
+
+/* تحكم البانر: أسهم التنقل، زر التبديل التلقائي، ونقاط آخر الألعاب */
+.nh-hero-controls {
+  position: absolute;
+  z-index: 3;
+  bottom: 20px;
+  inset-inline-end: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nh-hero-resume {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(7, 10, 16, 0.6);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.nh-hero-resume:hover {
+  background: rgba(7, 10, 16, 0.82);
+  border-color: var(--accent);
+}
+
+.nh-hero-nav {
+  display: inline-flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+[dir="rtl"] .nh-hero-nav {
+  flex-direction: row-reverse;
+}
+
+.nh-hero:hover .nh-hero-nav,
+.nh-hero:focus-within .nh-hero-nav {
+  opacity: 1;
+}
+
+.nh-hero-nav button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(7, 10, 16, 0.58);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.nh-hero-nav button:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.nh-hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(7, 10, 16, 0.45);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nh-hero-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.nh-hero-dots button:hover {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.nh-hero-dots button.on {
+  width: 24px;
+  background: var(--accent);
+}
+
+/* ───── «عندي ساعتين؟»: اقتراحي لك ───── */
+.tb-picks-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.tb-pick {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.08));
+  border-radius: 14px;
+  background: var(--surface-2, rgba(255, 255, 255, 0.03));
+  animation: nh-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.tb-pick.first {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent), 0 8px 28px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.tb-pick .nh-tile {
+  width: 110px;
+}
+
+.tb-why {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+/* التنقل بالكيبورد: إطار واضح على اللعبة اللي انت عليها */
+.nh-tile:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.nh-tile:focus-visible .nh-poster {
+  transform: translateY(-3px);
+  /* أسرع من الماوس: لو تمشي بالأسهم بسرعة ما تتأخر الحركة ورا الإطار */
+  transition-duration: 0.1s;
+}
+
+/* النافذة مو قدامك (برنامج ثاني فوقها): الحركات اللي ما تنتهي (دوران ونبض) توقف، وترجع لما ترجع.
+   حركات الظهور تكمل عادي، عشان ما تتجمد البطاقات مخفية. */
+html.mesh-idle .nh-hero-art.slide.on,
+html.mesh-idle .nh-hero-dots.auto button.on::after,
+html.mesh-idle .nh-hero-bar::after,
+html.mesh-idle .btn.spinning svg,
+html.mesh-idle .gp-skeleton span,
+html.mesh-idle .nh-tag.running,
+html.mesh-idle .launching-dot,
+html.mesh-idle .nh-state.running svg,
+html.mesh-idle .lv-spin,
+html.mesh-idle .lv-empty span,
+html.mesh-idle .wr-slide::before {
+  animation-play-state: paused;
+}
+
+/* ═════════ التصميم الجديد: الكروت العريضة (16:9) + التحكم بالعرض والحجم + وضع القائمة ═════════ */
+
+.nh-poster.wide {
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius) + 2px);
+}
+
+.nh-track > .nh-tile.wide,
+.nh-grid.wide > .nh-tile {
+  contain-intrinsic-size: auto 175px;
+}
+
+.nh-wide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+.nh-quick-play {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.48);
+  opacity: 0;
+  transform: scale(0.86);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  cursor: pointer;
+}
+
+.nh-quick-play svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.nh-tile.wide:hover .nh-quick-play,
+.nh-tile.wide:focus-within .nh-quick-play {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.nh-quick-play:hover {
+  transform: scale(1.08);
+}
+
+/* شارة التنزيل/التحديث على الكرت العريض تكون في الجهة المقابلة لزر التشغيل السريع */
+.nh-state.wide-dl {
+  inset-inline-start: 8px;
+  inset-inline-end: auto;
+}
+
+/* شريط تقدّم القصة أسفل الكرت العريض */
+.nh-story-bar {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  z-index: 2;
+}
+
+.nh-story-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* رأس قسم «كل الألعاب» + أزرار تبديل الشكل (بوستر/عريض/قائمة) والحجم (صغير/وسط/كبير) */
+.nh-all-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.nh-all-head h2 {
+  margin: 0;
+}
+
+.nh-view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* أحجام الشبكة في وضع البوستر والعريض */
+.nh-grid.size-sm {
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+}
+
+.nh-grid.size-md {
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+}
+
+.nh-grid.size-lg {
+  grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
+}
+
+.nh-grid.wide.size-sm {
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+}
+
+.nh-grid.wide.size-md {
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+}
+
+.nh-grid.wide.size-lg {
+  grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+}
+
+/* وضع القائمة (List) */
+.nh-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nh-list-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 86px 86px auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  transition: border-color 0.15s, background 0.15s;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+}
+
+.nh-list-row:hover {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--surface-2) 86%, transparent);
+}
+
+.nh-list-row.current {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.nh-list-row.dim {
+  opacity: 0.72;
+}
+
+.nh-list-row.dim:hover {
+  opacity: 1;
+}
+
+.nh-list-art {
+  width: 44px;
+  height: 58px;
+  border-radius: 7px;
+  overflow: hidden;
+  position: relative;
+  background: var(--surface-2);
+}
+
+.nh-list-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nh-list-art .nh-poster-fallback {
+  padding: 4px;
+  font-size: 9px;
+}
+
+.nh-list-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.nh-list-main strong {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nh-list-col {
+  font-size: 12.5px;
+  color: var(--text-2);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 820px) {
+  .nh-list-row {
+    grid-template-columns: 40px 1fr auto;
+  }
+
+  .nh-list-col {
+    display: none;
+  }
+}
+
+/* ═════════ التصور الثاني المعتمد: شريط Epic المجانية بالعرض الكامل + الصف الذكي المدمج + أيقونة المكتبة النظيفة ═════════ */
+
+/* أيقونة سحابة/تنزيل صغيرة وأنيقة بدل نص «In library» الطويل على الغلاف */
+.nh-cloud {
+  position: absolute;
+  top: 8px;
+  inset-inline-end: 8px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(8, 10, 16, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.nh-cloud svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* قسم «مجاناً على Epic»: بطاقات سينمائية عريضة متوازنة 50/50 بدون أي فراغات */
+.nh-epic-strip {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.nh-epic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.nh-epic-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.nh-epic-title strong {
+  font-size: 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nh-epic-mark {
+  width: 14px;
+  height: 14px;
+  opacity: 0.9;
+}
+
+.nh-epic-title small {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.nh-epic-cadence {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nh-free-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+  display: inline-block;
+  flex: none;
+}
+
+.nh-epic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.nh-epic-card {
+  position: relative;
+  height: 168px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface);
+  padding: 0;
+  text-align: start;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.24s ease;
+}
+
+.nh-epic-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: linear-gradient(118deg, transparent 28%, rgba(255, 255, 255, 0.14) 49%, rgba(255, 255, 255, 0.02) 56%, transparent 72%);
+  transform: translateX(115%);
+  transition: transform 0.62s cubic-bezier(0.2, 0.85, 0.2, 1), opacity 0.2s ease;
+}
+
+.nh-epic-card:hover::after {
+  opacity: 1;
+  transform: translateX(-115%);
+}
+
+.nh-epic-card:hover {
+  transform: translateY(-4px);
+}
+
+.nh-epic-card.is-now:hover {
+  border-color: rgba(52, 211, 153, 0.62);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.62),
+    0 0 24px rgba(16, 185, 129, 0.22);
+}
+
+.nh-epic-card.is-soon:hover {
+  border-color: rgba(167, 139, 250, 0.6);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.62),
+    0 0 24px rgba(139, 92, 246, 0.22);
+}
+
+.nh-epic-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.nh-epic-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nh-epic-card:hover .nh-epic-art img {
+  transform: scale(1.06);
+}
+
+.nh-epic-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(7, 9, 15, 0.94) 0%, rgba(7, 9, 15, 0.68) 48%, rgba(7, 9, 15, 0.16) 100%),
+    linear-gradient(0deg, rgba(7, 9, 15, 0.82) 0%, transparent 58%);
+}
+
+[dir="rtl"] .nh-epic-fade {
+  background:
+    linear-gradient(270deg, rgba(7, 9, 15, 0.94) 0%, rgba(7, 9, 15, 0.68) 48%, rgba(7, 9, 15, 0.16) 100%),
+    linear-gradient(0deg, rgba(7, 9, 15, 0.82) 0%, transparent 58%);
+}
+
+.nh-epic-body {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nh-epic-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nh-epic-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nh-epic-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.nh-epic-store .nh-store-logo {
+  width: 12px;
+  height: 12px;
+}
+
+.nh-epic-store.steam {
+  background: rgba(29, 128, 224, 0.28);
+  border: 1px solid rgba(96, 185, 255, 0.55);
+  color: #dff2ff;
+}
+
+.nh-epic-store.epic {
+  background: rgba(15, 20, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.nh-steam-mark {
+  color: #60b9ff;
+}
+
+.nh-epic-card.is-steam.is-now:hover {
+  border-color: rgba(96, 185, 255, 0.72);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.62),
+    0 0 26px rgba(56, 162, 255, 0.28);
+}
+
+.nh-epic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: rgba(8, 12, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.nh-epic-badge.now {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(52, 211, 153, 0.58);
+  color: #a7f3d0;
+}
+
+.nh-epic-badge.soon {
+  background: rgba(139, 92, 246, 0.24);
+  border-color: rgba(167, 139, 250, 0.52);
+  color: #ddd6fe;
+}
+
+.nh-epic-badge.owned {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.52);
+  color: #bae6fd;
+}
+
+.nh-epic-bot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nh-epic-text {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nh-epic-text strong {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nh-epic-text small {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.76);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nh-epic-cta {
+  height: 33px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 19, 30, 0.72);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  transition: filter 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.nh-epic-cta.now {
+  border-color: transparent;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.36);
+}
+
+.nh-epic-card:hover .nh-epic-cta {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.nh-epic-card:hover .nh-epic-cta.now {
+  background: linear-gradient(135deg, #10b981, #059669);
+  filter: brightness(1.1);
+  transform: scale(1.03);
+}
+
+@media (max-width: 780px) {
+  .nh-epic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nh-epic-card {
+    height: 154px;
+  }
+}
+
+/* الصف الذكي المدمج («اكتشف من مكتبتك») */
+.nh-smart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.nh-smart-head h2 {
+  margin: 0;
+}
+
+.nh-smart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nh-list-delete.visible {
+  opacity: 0.75;
+}
+
+.nh-list-delete.visible:hover,
+.nh-list-delete.sure {
+  opacity: 1;
+}
+
+.nh-smart-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.nh-smart-tab {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.14s, color 0.14s;
+}
+
+.nh-smart-tab:hover {
+  color: var(--text);
+}
+
+.nh-smart-tab.on {
+  background: var(--accent);
+  color: #fff;
+}
+
+.nh-smart-shuffle {
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.nh-smart-shuffle svg {
+  width: 13px;
+  height: 13px;
+}
+
+.nh-smart-shuffle:hover {
+  background: var(--surface-3);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+/* ═════════ تحسينات القائمة الرئيسية المعتمدة (1-4) ═════════ */
+
+/* 1. مؤشّر تقدّم التبديل التلقائي داخل نقطة البانر النشطة + شارة المتبقي على كروت «كمّل لعبها» */
+.nh-hero-dots.auto button.on {
+  position: relative;
+  width: 32px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.nh-hero-dots.auto button.on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: left center;
+  animation: nh-dot-progress 9s linear both;
+}
+
+[dir="rtl"] .nh-hero-dots.auto button.on::after {
+  transform-origin: right center;
+}
+
+@keyframes nh-dot-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-hero-dots.auto button.on::after {
+    animation: none;
+  }
+}
+
+.nh-left-pill {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(8, 10, 16, 0.74);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: color-mix(in srgb, var(--accent) 26%, #ffffff);
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* 2. تلاشي ناعم لأطراف الصفوف الأفقية (يندمج بشفافية مع خلفية اللعبة) + fade هادي عند التبديل العشوائي */
+.nh-track.fade-start,
+.nh-track.fade-end {
+  --fade-s: 0px;
+  --fade-e: 0px;
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent 100%);
+}
+
+[dir="rtl"] .nh-track.fade-start,
+[dir="rtl"] .nh-track.fade-end {
+  mask-image: linear-gradient(to left, transparent 0, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent 100%);
+}
+
+.nh-track.fade-start {
+  --fade-s: 34px;
+}
+
+.nh-track.fade-end {
+  --fade-e: 48px;
+}
+
+.nh-track.nh-shuffling {
+  animation: nh-soft-shuffle 0.26s ease;
+}
+
+@keyframes nh-soft-shuffle {
+  from {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-track.nh-shuffling {
+    animation: none;
+  }
+}
+
+/* ═════════ تبديل حساب Steam السريع من الشريط العلوي (الفكرة 1 — عمود واحد لـ 23+ حساب) ═════════ */
+.nh-acc-menu {
+  position: relative;
+}
+
+.nh-acc-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.14s;
+}
+
+.nh-acc-btn:hover,
+.nh-acc-btn.open {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nh-acc-av {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.nh-acc-av img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.nh-acc-dot {
+  position: absolute;
+  bottom: -1px;
+  inset-inline-end: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #34d399;
+  border: 2px solid #121625;
+}
+
+.nh-acc-pop {
+  position: absolute;
+  top: 48px;
+  inset-inline-end: 0;
+  width: 316px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 97%, #070a12);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+  padding: 12px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: nh-fade 0.14s ease;
+}
+
+.nh-acc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.nh-acc-head strong {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nh-acc-head small {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.nh-acc-games {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.nh-acc-game {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+
+.nh-acc-game:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+.nh-acc-game.on {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  color: var(--text);
+}
+
+.nh-acc-select {
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 0 10px;
+  outline: none;
+  max-width: 220px;
+}
+
+.nh-acc-select:focus {
+  border-color: var(--accent);
+}
+
+.nh-acc-search {
+  width: 100%;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: rgba(0, 0, 0, 0.32);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 0 10px;
+  outline: none;
+}
+
+.nh-acc-search:focus {
+  border-color: var(--accent);
+}
+
+.nh-acc-list {
+  max-height: 328px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline-end: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent) 45%, transparent) transparent;
+}
+
+.nh-acc-empty {
+  margin: 12px 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.nh-acc-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.nh-acc-item:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
+.nh-acc-item.active {
+  background: rgba(52, 211, 153, 0.11);
+  border-color: rgba(52, 211, 153, 0.42);
+}
+
+.nh-acc-item:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.nh-acc-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nh-acc-rank {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+}
+
+.nh-acc-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+  flex: none;
+}
+
+.nh-acc-busy {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-2);
+  flex: none;
+}
+
+.nh-acc-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.nh-acc-foot button {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.nh-acc-foot button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+/* ═════════ قائمة الزر اليمين الذكية على ألعاب الرئيسية ═════════ */
+.nh-ctx-menu {
+  position: fixed;
+  z-index: 120;
+  width: 242px;
+  padding: 8px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 92%, #070a12);
+  backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: nhCtxIn 0.12s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes nhCtxIn {
+  from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.nh-ctx-head {
+  padding: 5px 8px 8px;
+  margin-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nh-ctx-head strong {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nh-ctx-head small {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.nh-ctx-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: start;
+  padding: 7px 9px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.nh-ctx-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.nh-ctx-item.primary {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.nh-ctx-item.primary:hover {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: #ffffff;
+}
+
+.nh-ctx-item.danger {
+  color: #fda4af;
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 9px 9px;
+  padding-top: 8px;
+}
+
+.nh-ctx-item.danger:hover {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fecdd3;
+}
+
+.nh-ctx-lists {
+  padding: 6px 8px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nh-ctx-lists small {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.nh-ctx-list-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.nh-ctx-pill {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-2);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.nh-ctx-pill.on {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* ═════════ شريط التحديث الجديد + صندوق التحديث في الإعدادات ═════════ */
+.nh-update-pill {
+  position: fixed;
+  z-index: 105;
+  inset-inline-start: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, #090d1a);
+  backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 24px color-mix(in srgb, var(--accent) 28%, transparent);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.nh-update-go {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.nh-update-go:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.nh-update-x {
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 5px;
+}
+
+.nh-upd-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nh-upd-box.avail {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.nh-upd-notes {
+  display: block;
+  margin-top: 4px;
+  white-space: pre-line;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+/* تلميع إضافي لقائمة الحسابات + قائمة الزر اليمين + زر التشغيل الرئيسي */
+.nh-acc-pop {
+  background:
+    radial-gradient(85% 130px at 18% -8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 72%),
+    color-mix(in srgb, var(--surface) 97%, #05070d);
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.76),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.nh-ctx-menu {
+  background:
+    radial-gradient(85% 120px at 20% -10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%),
+    color-mix(in srgb, var(--surface) 95%, #05070d);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.nh-store-logo {
+  width: 12px;
+  height: 12px;
+  fill: currentColor;
+  stroke: none;
+  flex: none;
+}
+
+.nh-list-art .nh-fb-mono {
+  display: none;
+}
+
+.nh-play {
+  position: relative;
+  overflow: hidden;
+}
+
+.nh-play::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  width: 40%;
+  inset-inline-start: -55%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-18deg);
+  transition: inset-inline-start 0.55s ease;
+  pointer-events: none;
+}
+
+.nh-play:hover::after {
+  inset-inline-start: 125%;
+}
+
+/* ═════════ إحياء البانر الرئيسي الحالي بدون تغيير تصميمه (0% استهلاك بالخلفية) ═════════ */
+.nh-hero {
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    0 30px 76px rgba(0, 0, 0, 0.64),
+    0 0 42px color-mix(in srgb, var(--accent) 14%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: border-color 0.28s ease, box-shadow 0.32s ease;
+}
+
+.nh-hero:hover {
+  border-color: color-mix(in srgb, var(--accent) 44%, rgba(255, 255, 255, 0.22));
+  box-shadow:
+    0 34px 84px rgba(0, 0, 0, 0.7),
+    0 0 54px color-mix(in srgb, var(--accent) 22%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* إضاءة جوّية ناعمة بلون الثيم + لمعة علوية رقيقة تخلي الصورة تحس إنها حية */
+.nh-hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(54% 72% at 10% 10%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 68%),
+    radial-gradient(44% 62% at 92% 16%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 66%),
+    linear-gradient(90deg, transparent 8%, color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.4)) 35%, color-mix(in srgb, var(--accent-2) 45%, rgba(255, 255, 255, 0.4)) 65%, transparent 92%) top / 100% 1px no-repeat;
+}
+
+/* دخول سينمائي متدرّج للشعار والمعلومات والأزرار عند تبدّل اللعبة */
+@keyframes nh-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nh-hero-text {
+  z-index: 2;
+}
+
+.nh-hero-text > .nh-logo,
+.nh-hero-text > h1 {
+  animation: nh-hero-in 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.03s both;
+}
+
+.nh-hero-text > .nh-meta {
+  animation: nh-hero-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.nh-hero-text > .nh-actions {
+  animation: nh-hero-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.17s both;
+}
+
+.nh-pill-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* الغلاف الجانبي للألعاب اللي ما لها بانر عريض: منظور 3D حي يتفاعل مع الماوس */
+.nh-hero-poster {
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    0 0 36px color-mix(in srgb, var(--accent) 22%, transparent);
+  transform: translateY(-50%) perspective(820px) rotateY(8deg) rotate(-2deg);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.nh-hero:hover .nh-hero-poster {
+  transform: translateY(-52%) perspective(820px) rotateY(3deg) rotate(-0.5deg) scale(1.03);
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.78),
+    0 0 46px color-mix(in srgb, var(--accent) 34%, transparent);
+}
+
+/* خط ضوئي رفيع جداً بأسفل البانر يوضح تقدّم التبديل التلقائي (يتوقف عند المرور أو في الخلفية) */
+.nh-hero-bar {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2.5px;
+  z-index: 4;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.nh-hero-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), #ffffff);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 80%, transparent);
+  transform-origin: left center;
+  animation: nh-dot-progress 9s linear both;
+}
+
+[dir="rtl"] .nh-hero-bar::after {
+  transform-origin: right center;
+}
+
+.nh-play:active {
+  transform: translateY(0) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-hero-text > .nh-logo,
+  .nh-hero-text > h1,
+  .nh-hero-text > .nh-meta,
+  .nh-hero-text > .nh-actions,
+  .nh-hero-bar::after {
+    animation: none;
+  }
+}

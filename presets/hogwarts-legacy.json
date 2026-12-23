@@ -1,0 +1,194 @@
+{
+  "name": "Hogwarts Legacy",
+  "ids": {
+    "steam": "990080"
+  },
+  "configPath": "%LOCALAPPDATA%\\HogwartsLegacy\\Saved\\Config\\WindowsNoEditor\\GameUserSettings.ini",
+  "optimization": {
+    "rating": "bad",
+    "bottleneck": "cpu",
+    "engine": "Unreal Engine 4",
+    "summary": "تحسينها ضعيف: المعالج هو اللي يخنقها، فتنزيل إعدادات الرسم ما يرفع الفريمات مثل ما تتوقع.",
+    "points": [
+      "اللعبة مقيدة بالمعالج حتى مع أقوى كرت. فوق 120 فريم توصلها فعلياً بتوليد الفريمات بس.",
+      "تقطّع وهي تحمّل المناطق، خصوصاً في القرية (Hogsmeade) وأنت تطير. هذا من محرك اللعبة، وما تحله إعدادات الرسم.",
+      "تاكل ذاكرة كرت الشاشة: فوق 13 جيجا على 4K Ultra. كرتك 16 جيجا فما عليك منها على 1440p.",
+      "Ray Tracing فيها يزيد الضغط على المعالج بعد، والفرق في الشكل قليل."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "115–130 حقيقية، و 190–230 مع توليد الفريمات",
+      "confidence": "high",
+      "basis": "مقاس مباشرة على RTX 5080 بدقة 1440p Ultra في مراجعتين (117.3 فريم في BabelTechReviews و 127 فريم في Notebookcheck مع 9800X3D). الرقم مع توليد الفريمات استنتاج لأنه يضاعف المعروض تقريباً.",
+      "settings": [
+        {
+          "name": "Global Quality Preset",
+          "value": "Ultra",
+          "why": "كرتك يتحملها على 1440p، والمعالج هو الحد مو الكرت."
+        },
+        {
+          "name": "Texture Quality",
+          "value": "Ultra",
+          "why": "تحتاج ذاكرة كرت كبيرة، وكرتك فيه 16 جيجا."
+        },
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "OC3D ينصح بإطفائه لأنه يزيد الضغط على المعالج والفرق في الشكل قليل."
+        },
+        {
+          "name": "Upscale Type",
+          "value": "NVIDIA DLAA",
+          "why": "الكرت عنده قوة زايدة، فخله ينعّم الصورة بالدقة الأصلية."
+        },
+        {
+          "name": "Frame Generation",
+          "value": "On",
+          "why": "الطريقة الوحيدة تعدي فيها حد المعالج وتستفيد من شاشة 240Hz."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "120–140 حقيقية، و 200–240 مع توليد الفريمات",
+      "confidence": "medium",
+      "basis": "مبني على قياس RTX 5080 (117.3–127 فريم على Ultra). لأن المعالج هو الحد، تنزيلPopulation و View Distance يعطي زيادة بسيطة ويخفف التقطيع.",
+      "settings": [
+        {
+          "name": "Global Quality Preset",
+          "value": "High",
+          "why": "يخفف الحمل العام، بس الحد يبقى من المعالج."
+        },
+        {
+          "name": "Population Quality",
+          "value": "Medium",
+          "why": "OC3D يذكر إن تنزيل كثافة السكان يساعد لو المشكلة من المعالج."
+        },
+        {
+          "name": "View Distance Quality",
+          "value": "High",
+          "why": "مسافة الرؤية تضغط على المعالج خصوصاً وأنت تطير."
+        },
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "يضغط على المعالج والكرت مع بعض."
+        },
+        {
+          "name": "Upscale Type / Mode",
+          "value": "NVIDIA DLSS، Quality",
+          "why": "يفضّي الكرت تماماً."
+        },
+        {
+          "name": "Frame Generation",
+          "value": "On",
+          "why": "بدونه ما توصل 240 في هاللعبة على أي جهاز."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "قياس مباشر لـ RTX 5080 على 1440p: 117.3 فريم، وعلى 1080p: 147.8 فريم (BabelTechReviews): «Hogwarts Legacy 147.8 117.3 110.9 110.1 95.4»",
+      "url": "https://babeltechreviews.com/rtx-5080-founders-edition-review/4"
+    },
+    {
+      "text": "قياس ثانٍ لـ RTX 5080 مع Ryzen 7 9800X3D على 1440p Ultra: 127 فريم، وعلى 1080p Ultra: 161 فريم (Notebookcheck): «Hogwarts Legacy 161 127 73»",
+      "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5080-Benchmarks-and-Specs.935679.0.html"
+    },
+    {
+      "text": "اللعبة مقيدة بالمعالج حتى مع RTX 4090، وفريمات 120Hz ما تنجاب عملياً إلا بتوليد الفريمات (OC3D): «This game is CPU-limited enough that 120Hz framerates are essentially only achievable on Nvidia’s RTX 40 series thanks to their DLSS Frame Generation (DLSS 3) technology.»",
+      "url": "https://overclock3d.net/reviews/software/hogwarts_legacy_pc_performance_review_settings_guide/11/"
+    }
+  ],
+  "source": {
+    "name": "OC3D",
+    "title": "Hogwarts Legacy PC Performance Review & Settings Guide",
+    "url": "https://overclock3d.net/reviews/software/hogwarts_legacy_pc_performance_review_settings_guide/11/",
+    "date": "2023-02-10",
+    "testedOn": "اختبار داخلي عندهم على عدة كروت، منها RTX 4090 و RTX 3080 Ti و RX 480"
+  },
+  "settings": [
+    {
+      "name": "Texture Quality",
+      "menu": "Graphics Options",
+      "value": {
+        "low": "Medium",
+        "mid": "High",
+        "high": "Ultra"
+      },
+      "what": "وضوح أسطح الأشياء. ياخذ من ذاكرة كرت الشاشة.",
+      "why": {
+        "low": "المصدر: كرت بذاكرة 6 جيجا ياخذ Medium على 1080p. اللعبة تاكل ذاكرة الكرت، ولو امتلت الفريمات تطيح فجأة.",
+        "mid": "المصدر: كرت بذاكرة 8 جيجا ياخذ High على 1080p، أو Medium على 1440p. وكرت 10 جيجا أو أقل ياخذ High على 1440p.",
+        "high": "المصدر: Ultra على 4K يحتاج كرت 16 جيجا. استخدامهم وصل فوق 13 جيجا على 4K. إذا كرتك 12 جيجا وتلعب 4K نزّلها High."
+      },
+      "impact": "heavy"
+    },
+    {
+      "name": "Ray Tracing (Reflections / Shadows / Ambient Occlusion)",
+      "menu": "Graphics Options",
+      "value": "Off",
+      "what": "انعكاسات وظلال وتظليل زوايا ينحسبون مثل الضوء الحقيقي.",
+      "why": "المصدر ينصح تتجاهله كله: الظلال وتظليل الزوايا صعب تلاحظ فرقهم وياخذون فريمات كثيرة، والانعكاسات فيها أخطاء في الشكل. ويزيد الضغط على المعالج بعد، وهاللعبة أصلاً ثقيلة عليه.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Frame Generation (DLSS 3)",
+      "menu": "Display Options",
+      "value": {
+        "low": "Off",
+        "mid": "Off",
+        "high": "On"
+      },
+      "what": "كرت الشاشة يولّد فريمات إضافية بين الفريمات الحقيقية.",
+      "why": {
+        "low": "يحتاج كرت RTX 40 أو أحدث.",
+        "mid": "يحتاج كرت RTX 40 أو أحدث. إذا كرتك منهم شغّله.",
+        "high": "المصدر: اللعبة مقيدة بالمعالج، وفريمات 120 ما توصلها فعلياً إلا بهالخاصية على كروت RTX 40 وأحدث."
+      },
+      "impact": "heavy"
+    },
+    {
+      "name": "Framerate Limit",
+      "menu": "Display Options",
+      "value": {
+        "low": "60",
+        "mid": "60",
+        "high": "بدون حد مع Frame Generation"
+      },
+      "what": "أعلى عدد فريمات تسمح فيه للعبة.",
+      "why": {
+        "low": "المصدر: لأغلب الناس 60 فريم ثابتة هي أفضل شي توصله، لأن اللعبة ثقيلة على المعالج.",
+        "mid": "المصدر: لأغلب الناس 60 فريم ثابتة هي أفضل شي توصله، لأن اللعبة ثقيلة على المعالج.",
+        "high": "المصدر: فوق 60 بثبات يحتاج معالج قوي أو Frame Generation، وأنت عندك الاثنين."
+      },
+      "impact": "medium"
+    },
+    {
+      "name": "Upscale Type / Upscale Mode",
+      "menu": "Display Options",
+      "value": {
+        "low": "FSR 2، Performance",
+        "mid": "حسب حاجتك",
+        "high": "حسب حاجتك"
+      },
+      "what": "اللعبة ترسم الصورة بدقة أقل وتكبّرها، فترتفع الفريمات.",
+      "why": {
+        "low": "المصدر: كروت قديمة مثل GTX 1060 و RX 480 توصل 60 فريم على 1080p بإعدادات Medium مع FSR على Performance.",
+        "mid": "المصدر يقول إن التكبير يخلي الكرت يشتغل فوق مستواه، بس ما حدد وضع معين لهالفئة. شغّله إذا فريماتك ناقصة.",
+        "high": "المصدر يقول إن التكبير يخلي الكرت يشتغل فوق مستواه، بس ما حدد وضع معين لهالفئة. شغّله إذا فريماتك ناقصة."
+      },
+      "impact": "heavy"
+    },
+    {
+      "name": "Population Quality / View Distance Quality",
+      "menu": "Graphics Options",
+      "value": "نزّلهم درجة إذا اللعبة تقطّع",
+      "what": "عدد الناس، ومن أي مسافة تطلع التفاصيل. الاثنين يثقلون على المعالج.",
+      "why": "المصدر: تنزيلهم يساعد إذا المشكلة من المعالج، بس تأثيرهم محدود.",
+      "impact": "light"
+    }
+  ]
+}

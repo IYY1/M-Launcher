@@ -1,0 +1,2480 @@
+{
+  "reference": "NVIDIA GeForce RTX 5080",
+  "collectedOn": "2026-11-14",
+  "problems": [
+    "صفحات قاعدة بيانات TechPowerUp (techpowerup.com/gpu-specs) محمية بصفحة تحقق ضد البوتات (Proof-of-Work) وما تفتح لسكربتات الفحص المباشرة، وصفحات Relative Performance داخل مراجعات TechPowerUp تعرض النسب كصور PNG مو نص HTML. عشان كل رابط ينفتح بسكربت الفحص وتكون الجملة المنقولة موجودة حرفياً في نص الصفحة، استخدمنا جدول Tom's Hardware GPU Benchmarks Hierarchy الموحد (صفحة 1 للكروت الحديثة مع RTX 5080 مباشرة، وصفحة 2 للكروت الأقدم مربوطة بسلسلة عبر RTX 4090 الموجود في الجدولين)، مع صفحات الخلاصة النصية في مراجعات TechPowerUp للكروت اللي مو في الجدول (GTX 950 و GTX 960 و RX 460 و RX 470 و RX 480 و RTX 2060 12GB و RTX 3050 6GB).",
+    "كرت NVIDIA GeForce RTX 3060 8GB أطلقته NVIDIA بهدوء في أكتوبر 2022 بدون إرسال عينات للمراجعين، فما له مراجعة في TechPowerUp ولا سطر مستقل في جدول Tom's Hardware (الجدول يختبر نسخة 12GB الأساسية)."
+  ],
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 5090",
+      "aliases": [
+        "RTX 5090",
+        "GeForce RTX 5090"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 50",
+      "year": 2025,
+      "vramGb": 32,
+      "perf1440": 130,
+      "perf1080": 122,
+      "estimated": false,
+      "chain": null,
+      "dlss": "4",
+      "frameGen": "multi",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 5090 1999.99 100.0% (203.8) 100.0% (167.3) 100.0% (110.8)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5080",
+      "aliases": [
+        "RTX 5080",
+        "GeForce RTX 5080"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 50",
+      "year": 2025,
+      "vramGb": 16,
+      "perf1440": 100,
+      "perf1080": 100,
+      "estimated": false,
+      "chain": null,
+      "dlss": "4",
+      "frameGen": "multi",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 5080 999.99 81.9% (166.9) 76.7% (128.3) 69.8% (77.4)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "aliases": [
+        "RTX 5070 Ti",
+        "RTX 5070Ti",
+        "GeForce RTX 5070 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 50",
+      "year": 2025,
+      "vramGb": 16,
+      "perf1440": 91,
+      "perf1080": 93,
+      "estimated": false,
+      "chain": null,
+      "dlss": "4",
+      "frameGen": "multi",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 5070 Ti 749.99 76.2% (155.4) 69.8% (116.8) 61.9% (68.6)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5070",
+      "aliases": [
+        "RTX 5070",
+        "GeForce RTX 5070"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 50",
+      "year": 2025,
+      "vramGb": 12,
+      "perf1440": 75,
+      "perf1080": 79,
+      "estimated": false,
+      "chain": null,
+      "dlss": "4",
+      "frameGen": "multi",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 5070 549.99 65.1% (132.6) 57.6% (96.4) 49.0% (54.3)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "aliases": [
+        "RTX 5060 Ti",
+        "RTX 5060 Ti 16GB",
+        "RTX 5060Ti",
+        "GeForce RTX 5060 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 50",
+      "year": 2025,
+      "vramGb": 16,
+      "perf1440": 57,
+      "perf1080": 63,
+      "estimated": false,
+      "chain": null,
+      "dlss": "4",
+      "frameGen": "multi",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 5060 Ti 16GB 429.99 51.6% (105.2) 43.9% (73.4) 36.3% (40.2)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti (8GB)",
+      "aliases": [
+        "RTX 5060 Ti 8GB",
+        "GeForce RTX 5060 Ti 8GB"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 50",
+      "year": 2025,
+      "vramGb": 8,
+      "perf1440": 53,
+      "perf1080": 60,
+      "estimated": false,
+      "chain": null,
+      "dlss": "4",
+      "frameGen": "multi",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 5060 Ti 8GB 379.99 49.3% (100.4) 41.0% (68.6) 25.4% (28.1)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060",
+      "aliases": [
+        "RTX 5060",
+        "GeForce RTX 5060"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 50",
+      "year": 2025,
+      "vramGb": 8,
+      "perf1440": 47,
+      "perf1080": 53,
+      "estimated": false,
+      "chain": null,
+      "dlss": "4",
+      "frameGen": "multi",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 5060 299.99 43.4% (88.5) 35.8% (59.8) 19.6% (21.8)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5050",
+      "aliases": [
+        "RTX 5050",
+        "GeForce RTX 5050"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 50",
+      "year": 2025,
+      "vramGb": 8,
+      "perf1440": 35,
+      "perf1080": 42,
+      "estimated": false,
+      "chain": null,
+      "dlss": "4",
+      "frameGen": "multi",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 5050 249.99 34.0% (69.3) 27.1% (45.2) 15.4% (17.0)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4090",
+      "aliases": [
+        "RTX 4090",
+        "GeForce RTX 4090"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 40",
+      "year": 2022,
+      "vramGb": 24,
+      "perf1440": 112,
+      "perf1080": 110,
+      "estimated": false,
+      "chain": null,
+      "dlss": "3",
+      "frameGen": "dlss",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 4090 1599.99 90.1% (183.6) 85.7% (143.4) 80.4% (89.1)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4080 SUPER",
+      "aliases": [
+        "RTX 4080 Super",
+        "RTX 4080 SUPER",
+        "GeForce RTX 4080 SUPER"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 40",
+      "year": 2024,
+      "vramGb": 16,
+      "perf1440": 92,
+      "perf1080": 95,
+      "estimated": false,
+      "chain": null,
+      "dlss": "3",
+      "frameGen": "dlss",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 4080 Super 999.99 78.0% (158.9) 70.9% (118.6) 62.6% (69.4)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4080",
+      "aliases": [
+        "RTX 4080",
+        "GeForce RTX 4080"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 40",
+      "year": 2022,
+      "vramGb": 16,
+      "perf1440": 92,
+      "perf1080": 94,
+      "estimated": false,
+      "chain": null,
+      "dlss": "3",
+      "frameGen": "dlss",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 4080 1199.99 77.2% (157.3) 70.3% (117.5) 60.9% (67.5)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+      "aliases": [
+        "RTX 4070 Ti Super",
+        "RTX 4070 Ti SUPER",
+        "GeForce RTX 4070 Ti SUPER"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 40",
+      "year": 2024,
+      "vramGb": 16,
+      "perf1440": 81,
+      "perf1080": 85,
+      "estimated": false,
+      "chain": null,
+      "dlss": "3",
+      "frameGen": "dlss",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 4070 Ti Super 799.99 69.3% (141.2) 62.1% (104.0) 52.8% (58.5)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070 Ti",
+      "aliases": [
+        "RTX 4070 Ti",
+        "RTX 4070Ti",
+        "GeForce RTX 4070 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 40",
+      "year": 2023,
+      "vramGb": 12,
+      "perf1440": 76,
+      "perf1080": 81,
+      "estimated": false,
+      "chain": null,
+      "dlss": "3",
+      "frameGen": "dlss",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 4070 Ti 799.99 66.3% (135.1) 58.6% (97.9) 48.6% (53.9)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070 SUPER",
+      "aliases": [
+        "RTX 4070 Super",
+        "RTX 4070 SUPER",
+        "GeForce RTX 4070 SUPER"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 40",
+      "year": 2024,
+      "vramGb": 12,
+      "perf1440": 71,
+      "perf1080": 76,
+      "estimated": false,
+      "chain": null,
+      "dlss": "3",
+      "frameGen": "dlss",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 4070 Super 599.99 62.2% (126.7) 54.5% (91.2) 44.4% (49.2)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4070",
+      "aliases": [
+        "RTX 4070",
+        "GeForce RTX 4070"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 40",
+      "year": 2023,
+      "vramGb": 12,
+      "perf1440": 61,
+      "perf1080": 67,
+      "estimated": false,
+      "chain": null,
+      "dlss": "3",
+      "frameGen": "dlss",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 4070 549.99 54.7% (111.5) 46.5% (77.8) 37.2% (41.3)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060 Ti (16GB)",
+      "aliases": [
+        "RTX 4060 Ti 16GB",
+        "GeForce RTX 4060 Ti 16GB"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 40",
+      "year": 2023,
+      "vramGb": 16,
+      "perf1440": 47,
+      "perf1080": 54,
+      "estimated": false,
+      "chain": null,
+      "dlss": "3",
+      "frameGen": "dlss",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 4060 Ti 16GB 499.99 43.8% (89.3) 36.2% (60.5) 28.2% (31.3)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060 Ti",
+      "aliases": [
+        "RTX 4060 Ti",
+        "RTX 4060Ti",
+        "RTX 4060 Ti 8GB",
+        "GeForce RTX 4060 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 40",
+      "year": 2023,
+      "vramGb": 8,
+      "perf1440": 46,
+      "perf1080": 53,
+      "estimated": false,
+      "chain": null,
+      "dlss": "3",
+      "frameGen": "dlss",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 4060 Ti 8GB 399.99 43.2% (88.0) 35.2% (58.9) 21.5% (23.9)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060",
+      "aliases": [
+        "RTX 4060",
+        "GeForce RTX 4060"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 40",
+      "year": 2023,
+      "vramGb": 8,
+      "perf1440": 37,
+      "perf1080": 43,
+      "estimated": false,
+      "chain": null,
+      "dlss": "3",
+      "frameGen": "dlss",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 4060 299.99 35.1% (71.5) 28.4% (47.6) 15.7% (17.4)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3090 Ti",
+      "aliases": [
+        "RTX 3090 Ti",
+        "RTX 3090Ti",
+        "GeForce RTX 3090 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2022,
+      "vramGb": 24,
+      "perf1440": 78,
+      "perf1080": 79,
+      "estimated": false,
+      "chain": null,
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 3090 Ti 1999.99 64.7% (131.7) 59.7% (99.9) 53.5% (59.3)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3090",
+      "aliases": [
+        "RTX 3090",
+        "GeForce RTX 3090"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2020,
+      "vramGb": 24,
+      "perf1440": 71,
+      "perf1080": 74,
+      "estimated": false,
+      "chain": null,
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 3090 1499.99 60.3% (122.9) 54.7% (91.5) 47.9% (53.1)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080 Ti",
+      "aliases": [
+        "RTX 3080 Ti",
+        "RTX 3080Ti",
+        "GeForce RTX 3080 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2021,
+      "vramGb": 12,
+      "perf1440": 69,
+      "perf1080": 72,
+      "estimated": false,
+      "chain": null,
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 3080 Ti 1199.99 58.7% (119.6) 53.3% (89.1) 46.0% (51.0)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080 (12GB)",
+      "aliases": [
+        "RTX 3080 12GB",
+        "GeForce RTX 3080 12GB"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2022,
+      "vramGb": 12,
+      "perf1440": 78,
+      "perf1080": 87,
+      "estimated": true,
+      "chain": "1440p: GeForce RTX 3080 12GB (102.3fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce RTX 3080 12GB (122.1fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce RTX 3080 12GB 79.2% (122.1fps) 86.5% (169.4fps) 70.0% (102.3fps) 58.3% (66.7fps) GA102, 8960 shaders, 1845MHz, 12GB GDDR6X@19Gbps, 912GB/s, 400W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3080",
+      "aliases": [
+        "RTX 3080",
+        "RTX 3080 10GB",
+        "GeForce RTX 3080"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2020,
+      "vramGb": 10,
+      "perf1440": 64,
+      "perf1080": 67,
+      "estimated": false,
+      "chain": null,
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 3080 699.99 54.8% (111.6) 49.0% (82.0) 39.6% (43.9)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070 Ti",
+      "aliases": [
+        "RTX 3070 Ti",
+        "RTX 3070Ti",
+        "GeForce RTX 3070 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2021,
+      "vramGb": 8,
+      "perf1440": 52,
+      "perf1080": 57,
+      "estimated": false,
+      "chain": null,
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 3070 Ti 599.99 46.4% (94.6) 40.0% (66.9) 23.5% (26.0)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070",
+      "aliases": [
+        "RTX 3070",
+        "GeForce RTX 3070"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2020,
+      "vramGb": 8,
+      "perf1440": 45,
+      "perf1080": 52,
+      "estimated": false,
+      "chain": null,
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 3070 499.99 42.8% (87.2) 34.8% (58.2) 23.6% (26.2)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "aliases": [
+        "RTX 3060 Ti",
+        "RTX 3060Ti",
+        "GeForce RTX 3060 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2020,
+      "vramGb": 8,
+      "perf1440": 40,
+      "perf1080": 44,
+      "estimated": false,
+      "chain": null,
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 3060 Ti 399.99 36.4% (74.2) 30.5% (51.0) 17.5% (19.4)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060",
+      "aliases": [
+        "RTX 3060",
+        "RTX 3060 12GB",
+        "GeForce RTX 3060"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2021,
+      "vramGb": 12,
+      "perf1440": 33,
+      "perf1080": 37,
+      "estimated": false,
+      "chain": null,
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 3060 12GB 329.99 30.2% (61.5) 25.0% (41.9) 20.0% (22.2)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050",
+      "aliases": [
+        "RTX 3050",
+        "RTX 3050 8GB",
+        "GeForce RTX 3050"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2022,
+      "vramGb": 8,
+      "perf1440": 23,
+      "perf1080": 27,
+      "estimated": false,
+      "chain": null,
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "GeForce RTX 3050 249.99 21.9% (44.6) 17.8% (29.8) 11.4% (12.6)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "aliases": [
+        "RTX 2080 Ti",
+        "RTX 2080Ti",
+        "GeForce RTX 2080 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 20",
+      "year": 2018,
+      "vramGb": 11,
+      "perf1440": 58,
+      "perf1080": 69,
+      "estimated": true,
+      "chain": "1440p: GeForce RTX 2080 Ti (75.6fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce RTX 2080 Ti (96.3fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce RTX 2080 Ti 62.5% (96.3fps) 77.2% (151.0fps) 51.8% (75.6fps) 38.0% (43.5fps) TU102, 4352 shaders, 1545MHz, 11GB GDDR6@14Gbps, 616GB/s, 250W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080 SUPER",
+      "aliases": [
+        "RTX 2080 Super",
+        "RTX 2080 SUPER",
+        "GeForce RTX 2080 SUPER"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 20",
+      "year": 2019,
+      "vramGb": 8,
+      "perf1440": 51,
+      "perf1080": 61,
+      "estimated": true,
+      "chain": "1440p: GeForce RTX 2080 Super (66.1fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce RTX 2080 Super (86.0fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce RTX 2080 Super 55.8% (86.0fps) 72.2% (141.3fps) 45.2% (66.1fps) 32.1% (36.7fps) TU104, 3072 shaders, 1815MHz, 8GB GDDR6@15.5Gbps, 496GB/s, 250W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2080",
+      "aliases": [
+        "RTX 2080",
+        "GeForce RTX 2080"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 20",
+      "year": 2018,
+      "vramGb": 8,
+      "perf1440": 48,
+      "perf1080": 59,
+      "estimated": true,
+      "chain": "1440p: GeForce RTX 2080 (63.2fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce RTX 2080 (82.5fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce RTX 2080 53.5% (82.5fps) 69.8% (136.7fps) 43.2% (63.2fps) Row 34 - Cell 4 TU104, 2944 shaders, 1710MHz, 8GB GDDR6@14Gbps, 448GB/s, 215W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070 SUPER",
+      "aliases": [
+        "RTX 2070 Super",
+        "RTX 2070 SUPER",
+        "GeForce RTX 2070 SUPER"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 20",
+      "year": 2019,
+      "vramGb": 8,
+      "perf1440": 45,
+      "perf1080": 55,
+      "estimated": true,
+      "chain": "1440p: GeForce RTX 2070 Super (58.4fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce RTX 2070 Super (77.4fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce RTX 2070 Super 50.3% (77.4fps) 66.2% (129.6fps) 40.0% (58.4fps) Row 37 - Cell 4 TU104, 2560 shaders, 1770MHz, 8GB GDDR6@14Gbps, 448GB/s, 215W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070",
+      "aliases": [
+        "RTX 2070",
+        "GeForce RTX 2070"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 20",
+      "year": 2018,
+      "vramGb": 8,
+      "perf1440": 40,
+      "perf1080": 50,
+      "estimated": true,
+      "chain": "1440p: GeForce RTX 2070 (51.8fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce RTX 2070 (69.8fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce RTX 2070 45.3% (69.8fps) 60.8% (119.1fps) 35.5% (51.8fps) Row 44 - Cell 4 TU106, 2304 shaders, 1620MHz, 8GB GDDR6@14Gbps, 448GB/s, 175W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060 SUPER",
+      "aliases": [
+        "RTX 2060 Super",
+        "RTX 2060 SUPER",
+        "GeForce RTX 2060 SUPER"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 20",
+      "year": 2019,
+      "vramGb": 8,
+      "perf1440": 37,
+      "perf1080": 47,
+      "estimated": true,
+      "chain": "1440p: GeForce RTX 2060 Super (48.3fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce RTX 2060 Super (65.5fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce RTX 2060 Super 42.5% (65.5fps) 57.2% (112.0fps) 33.1% (48.3fps) Row 47 - Cell 4 TU106, 2176 shaders, 1650MHz, 8GB GDDR6@14Gbps, 448GB/s, 175W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060",
+      "aliases": [
+        "RTX 2060",
+        "RTX 2060 6GB",
+        "GeForce RTX 2060"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 20",
+      "year": 2019,
+      "vramGb": 6,
+      "perf1440": 31,
+      "perf1080": 40,
+      "estimated": true,
+      "chain": "1440p: GeForce RTX 2060 (40.1fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce RTX 2060 (55.5fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce RTX 2060 36.0% (55.5fps) 51.4% (100.5fps) 27.5% (40.1fps) Row 53 - Cell 4 TU106, 1920 shaders, 1680MHz, 6GB GDDR6@14Gbps, 336GB/s, 160W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660 Ti",
+      "aliases": [
+        "GTX 1660 Ti",
+        "GTX 1660Ti",
+        "GeForce GTX 1660 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 16",
+      "year": 2019,
+      "vramGb": 6,
+      "perf1440": 25,
+      "perf1080": 33,
+      "estimated": true,
+      "chain": "1440p: GeForce GTX 1660 Ti (33.3fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce GTX 1660 Ti (46.6fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1660 Ti 30.3% (46.6fps) 43.3% (84.8fps) 22.8% (33.3fps) Row 59 - Cell 4 TU116, 1536 shaders, 1770MHz, 6GB GDDR6@12Gbps, 288GB/s, 120W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660 SUPER",
+      "aliases": [
+        "GTX 1660 Super",
+        "GTX 1660 SUPER",
+        "GeForce GTX 1660 SUPER"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 16",
+      "year": 2019,
+      "vramGb": 6,
+      "perf1440": 25,
+      "perf1080": 33,
+      "estimated": true,
+      "chain": "1440p: GeForce GTX 1660 Super (33.3fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce GTX 1660 Super (46.8fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1660 Super 30.3% (46.8fps) 43.7% (85.5fps) 22.8% (33.3fps) Row 58 - Cell 4 TU116, 1408 shaders, 1785MHz, 6GB GDDR6@14Gbps, 336GB/s, 125W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660",
+      "aliases": [
+        "GTX 1660",
+        "GeForce GTX 1660"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 16",
+      "year": 2019,
+      "vramGb": 6,
+      "perf1440": 23,
+      "perf1080": 30,
+      "estimated": true,
+      "chain": "1440p: GeForce GTX 1660 (30.3fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce GTX 1660 (42.6fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1660 27.7% (42.6fps) 39.7% (77.8fps) 20.8% (30.3fps) Row 61 - Cell 4 TU116, 1408 shaders, 1785MHz, 6GB GDDR5@8Gbps, 192GB/s, 120W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650 SUPER",
+      "aliases": [
+        "GTX 1650 Super",
+        "GTX 1650 SUPER",
+        "GeForce GTX 1650 SUPER"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 16",
+      "year": 2019,
+      "vramGb": 4,
+      "perf1440": 16,
+      "perf1080": 24,
+      "estimated": true,
+      "chain": "1440p: GeForce GTX 1650 Super (21.2fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce GTX 1650 Super (33.9fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1650 Super 22.0% (33.9fps) 34.6% (67.7fps) 14.5% (21.2fps) Row 67 - Cell 4 TU116, 1280 shaders, 1725MHz, 4GB GDDR6@12Gbps, 192GB/s, 100W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650 (GDDR6)",
+      "aliases": [
+        "GTX 1650 GDDR6",
+        "GeForce GTX 1650 GDDR6"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 16",
+      "year": 2020,
+      "vramGb": 4,
+      "perf1440": 21,
+      "perf1080": 21,
+      "estimated": true,
+      "chain": "GeForce GTX 1650 GDDR6 (28.8fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1650 GDDR6 18.7% (28.8fps) 28.9% (56.6fps) Row 73 - Cell 3 Row 73 - Cell 4 TU117, 896 shaders, 1590MHz, 4GB GDDR6@12Gbps, 192GB/s, 75W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650",
+      "aliases": [
+        "GTX 1650",
+        "GTX 1650 4GB",
+        "GeForce GTX 1650"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 16",
+      "year": 2019,
+      "vramGb": 4,
+      "perf1440": 19,
+      "perf1080": 19,
+      "estimated": true,
+      "chain": "GeForce GTX 1650 (27.0fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1650 17.5% (27.0fps) 26.2% (51.3fps) Row 76 - Cell 3 Row 76 - Cell 4 TU117, 896 shaders, 1665MHz, 4GB GDDR5@8Gbps, 128GB/s, 75W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1630",
+      "aliases": [
+        "GTX 1630",
+        "GeForce GTX 1630"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 16",
+      "year": 2022,
+      "vramGb": 4,
+      "perf1440": 12,
+      "perf1080": 12,
+      "estimated": true,
+      "chain": "GeForce GTX 1630 (16.9fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1630 10.9% (16.9fps) 17.3% (33.8fps) Row 81 - Cell 3 Row 81 - Cell 4 TU117, 512 shaders, 1785MHz, 4GB GDDR6@12Gbps, 96GB/s, 75W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1080 Ti",
+      "aliases": [
+        "GTX 1080 Ti",
+        "GTX 1080Ti",
+        "GeForce GTX 1080 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 10",
+      "year": 2017,
+      "vramGb": 11,
+      "perf1440": 38,
+      "perf1080": 47,
+      "estimated": true,
+      "chain": "1440p: GeForce GTX 1080 Ti (50.2fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce GTX 1080 Ti (66.4fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1080 Ti 43.1% (66.4fps) 56.3% (110.2fps) 34.4% (50.2fps) 25.8% (29.5fps) GP102, 3584 shaders, 1582MHz, 11GB GDDR5X@11Gbps, 484GB/s, 250W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1080",
+      "aliases": [
+        "GTX 1080",
+        "GTX 1080 8GB",
+        "GeForce GTX 1080"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 10",
+      "year": 2016,
+      "vramGb": 8,
+      "perf1440": 30,
+      "perf1080": 38,
+      "estimated": true,
+      "chain": "1440p: GeForce GTX 1080 (39.4fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce GTX 1080 (53.0fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1080 34.4% (53.0fps) 45.9% (89.9fps) 27.0% (39.4fps) Row 54 - Cell 4 GP104, 2560 shaders, 1733MHz, 8GB GDDR5X@10Gbps, 320GB/s, 180W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1070 Ti",
+      "aliases": [
+        "GTX 1070 Ti",
+        "GTX 1070Ti",
+        "GeForce GTX 1070 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 10",
+      "year": 2017,
+      "vramGb": 8,
+      "perf1440": 29,
+      "perf1080": 36,
+      "estimated": true,
+      "chain": "1440p: GeForce GTX 1070 Ti (37.9fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce GTX 1070 Ti (51.1fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1070 Ti 33.1% (51.1fps) 43.8% (85.7fps) 26.0% (37.9fps) Row 56 - Cell 4 GP104, 2432 shaders, 1683MHz, 8GB GDDR5@8Gbps, 256GB/s, 180W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1070",
+      "aliases": [
+        "GTX 1070",
+        "GTX 1070 8GB",
+        "GeForce GTX 1070"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 10",
+      "year": 2016,
+      "vramGb": 8,
+      "perf1440": 25,
+      "perf1080": 32,
+      "estimated": true,
+      "chain": "1440p: GeForce GTX 1070 (33.1fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce GTX 1070 (44.7fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1070 29.0% (44.7fps) 38.3% (75.0fps) 22.7% (33.1fps) Row 60 - Cell 4 GP104, 1920 shaders, 1683MHz, 8GB GDDR5@8Gbps, 256GB/s, 150W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060 6GB",
+      "aliases": [
+        "GTX 1060",
+        "GTX 1060 6GB",
+        "GeForce GTX 1060",
+        "GeForce GTX 1060 6GB"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 10",
+      "year": 2016,
+      "vramGb": 6,
+      "perf1440": 18,
+      "perf1080": 23,
+      "estimated": true,
+      "chain": "1440p: GeForce GTX 1060 6GB (23.0fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce GTX 1060 6GB (32.1fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1060 6GB 20.8% (32.1fps) 29.5% (57.7fps) 15.8% (23.0fps) Row 69 - Cell 4 GP106, 1280 shaders, 1708MHz, 6GB GDDR5@8Gbps, 192GB/s, 120W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060 3GB",
+      "aliases": [
+        "GTX 1060 3GB",
+        "GeForce GTX 1060 3GB"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 10",
+      "year": 2016,
+      "vramGb": 3,
+      "perf1440": 17,
+      "perf1080": 21,
+      "estimated": true,
+      "chain": "GeForce GTX 1060 3GB (52.5fps على 1080p Medium) -> RTX 4090 (195.7fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1060 3GB Row 80 - Cell 1 26.8% (52.5fps) Row 80 - Cell 3 Row 80 - Cell 4 GP106, 1152 shaders, 1708MHz, 3GB GDDR5@8Gbps, 192GB/s, 120W"
+      },
+      "note": "صُحح يدوياً: القيمة الأولى كانت 30/30، أعلى من نسخة 6GB، وهذا مستحيل (نفس الكرت بأنوية وذاكرة أقل). القيمة تقدير: قريب 7% أقل من 6GB."
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050 Ti",
+      "aliases": [
+        "GTX 1050 Ti",
+        "GTX 1050Ti",
+        "GeForce GTX 1050 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 10",
+      "year": 2016,
+      "vramGb": 4,
+      "perf1440": 14,
+      "perf1080": 14,
+      "estimated": true,
+      "chain": "GeForce GTX 1050 Ti (19.8fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1050 Ti 12.9% (19.8fps) 19.4% (38.0fps) Row 79 - Cell 3 Row 79 - Cell 4 GP107, 768 shaders, 1392MHz, 4GB GDDR5@7Gbps, 112GB/s, 75W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050",
+      "aliases": [
+        "GTX 1050",
+        "GTX 1050 2GB",
+        "GeForce GTX 1050"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 10",
+      "year": 2016,
+      "vramGb": 2,
+      "perf1440": 17,
+      "perf1080": 17,
+      "estimated": true,
+      "chain": "GeForce GTX 1050 (29.7fps على 1080p Medium) -> RTX 4090 (195.7fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 1050 Row 83 - Cell 1 15.2% (29.7fps) Row 83 - Cell 3 Row 83 - Cell 4 GP107, 640 shaders, 1455MHz, 2GB GDDR5@7Gbps, 112GB/s, 75W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "NVIDIA GeForce GT 1030",
+      "aliases": [
+        "GT 1030",
+        "GeForce GT 1030"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 10",
+      "year": 2017,
+      "vramGb": 2,
+      "perf1440": 8,
+      "perf1080": 8,
+      "estimated": true,
+      "chain": "GeForce GT 1030 (14.6fps على 1080p Medium) -> RTX 4090 (195.7fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GT 1030 Row 85 - Cell 1 7.5% (14.6fps) Row 85 - Cell 3 Row 85 - Cell 4 GP108, 384 shaders, 1468MHz, 2GB GDDR5@6Gbps, 48GB/s, 30W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "NVIDIA GeForce GTX 980 Ti",
+      "aliases": [
+        "GTX 980 Ti",
+        "GTX 980Ti",
+        "GeForce GTX 980 Ti"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 900",
+      "year": 2015,
+      "vramGb": 6,
+      "perf1440": 20,
+      "perf1080": 26,
+      "estimated": true,
+      "chain": "1440p: GeForce GTX 980 Ti (26.6fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: GeForce GTX 980 Ti (35.9fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 980 Ti 23.3% (35.9fps) 32.0% (62.6fps) 18.2% (26.6fps) Row 64 - Cell 4 GM200, 2816 shaders, 1075MHz, 6GB GDDR5@7Gbps, 336GB/s, 250W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce GTX 980",
+      "aliases": [
+        "GTX 980",
+        "GTX 980 4GB",
+        "GeForce GTX 980"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 900",
+      "year": 2014,
+      "vramGb": 4,
+      "perf1440": 21,
+      "perf1080": 21,
+      "estimated": true,
+      "chain": "GeForce GTX 980 (28.9fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 980 18.7% (28.9fps) 27.4% (53.6fps) Row 72 - Cell 3 Row 72 - Cell 4 GM204, 2048 shaders, 1216MHz, 4GB GDDR5@7Gbps, 256GB/s, 165W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "NVIDIA GeForce GTX 970",
+      "aliases": [
+        "GTX 970",
+        "GTX 970 4GB",
+        "GeForce GTX 970"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 900",
+      "year": 2014,
+      "vramGb": 4,
+      "perf1440": 19,
+      "perf1080": 19,
+      "estimated": true,
+      "chain": "GeForce GTX 970 (26.5fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "GeForce GTX 970 17.2% (26.5fps) 25.0% (49.0fps) Row 77 - Cell 3 Row 77 - Cell 4 GM204, 1664 shaders, 1178MHz, 4GB GDDR5@7Gbps, 256GB/s, 145W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "AMD Radeon RX 9070 XT",
+      "aliases": [
+        "RX 9070 XT",
+        "Radeon RX 9070 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 9000",
+      "year": 2025,
+      "vramGb": 16,
+      "perf1440": 91,
+      "perf1080": 94,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 9070 XT 599.99 76.9% (156.6) 69.7% (116.5) 59.4% (65.8)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 9070",
+      "aliases": [
+        "RX 9070",
+        "Radeon RX 9070"
+      ],
+      "vendor": "amd",
+      "generation": "RX 9000",
+      "year": 2025,
+      "vramGb": 16,
+      "perf1440": 81,
+      "perf1080": 84,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 9070 549.99 69.1% (140.9) 62.1% (104.0) 52.1% (57.7)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 9070 GRE",
+      "aliases": [
+        "RX 9070 GRE",
+        "Radeon RX 9070 GRE"
+      ],
+      "vendor": "amd",
+      "generation": "RX 9000",
+      "year": 2025,
+      "vramGb": 12,
+      "perf1440": 67,
+      "perf1080": 72,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 9070 GRE 549.99 59.2% (120.6) 51.8% (86.6) 41.8% (46.3)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 9060 XT",
+      "aliases": [
+        "RX 9060 XT",
+        "RX 9060 XT 16GB",
+        "Radeon RX 9060 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 9000",
+      "year": 2025,
+      "vramGb": 16,
+      "perf1440": 52,
+      "perf1080": 59,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 9060 XT 16GB 349.99 48.2% (98.3) 40.2% (67.3) 31.7% (35.2)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 9060 XT (8GB)",
+      "aliases": [
+        "RX 9060 XT 8GB",
+        "Radeon RX 9060 XT 8GB"
+      ],
+      "vendor": "amd",
+      "generation": "RX 9000",
+      "year": 2025,
+      "vramGb": 8,
+      "perf1440": 49,
+      "perf1080": 56,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 9060 XT 8GB 299.99 45.7% (93.2) 37.3% (62.5) 26.8% (29.7)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 7900 XTX",
+      "aliases": [
+        "RX 7900 XTX",
+        "Radeon RX 7900 XTX"
+      ],
+      "vendor": "amd",
+      "generation": "RX 7000",
+      "year": 2022,
+      "vramGb": 24,
+      "perf1440": 95,
+      "perf1080": 97,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 7900 XTX 999.99 79.3% (161.5) 73.1% (122.3) 63.7% (70.6)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 7900 XT",
+      "aliases": [
+        "RX 7900 XT",
+        "Radeon RX 7900 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 7000",
+      "year": 2022,
+      "vramGb": 20,
+      "perf1440": 84,
+      "perf1080": 87,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 7900 XT 899.99 71.3% (145.4) 64.6% (108.0) 54.0% (59.8)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 7900 GRE",
+      "aliases": [
+        "RX 7900 GRE",
+        "Radeon RX 7900 GRE"
+      ],
+      "vendor": "amd",
+      "generation": "RX 7000",
+      "year": 2023,
+      "vramGb": 16,
+      "perf1440": 87,
+      "perf1080": 97,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 7900 GRE (113.9fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 7900 GRE (135.8fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 7900 GRE 88.1% (135.8fps) 94.1% (184.3fps) 78.0% (113.9fps) 60.5% (69.3fps) Navi 31, 5120 shaders, 2245MHz, 16GB GDDR6@18Gbps, 576GB/s, 260W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 7800 XT",
+      "aliases": [
+        "RX 7800 XT",
+        "Radeon RX 7800 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 7000",
+      "year": 2023,
+      "vramGb": 16,
+      "perf1440": 66,
+      "perf1080": 71,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 7800 XT 499.99 58.1% (118.4) 50.7% (84.7) 40.7% (45.1)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 7700 XT",
+      "aliases": [
+        "RX 7700 XT",
+        "Radeon RX 7700 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 7000",
+      "year": 2023,
+      "vramGb": 12,
+      "perf1440": 57,
+      "perf1080": 62,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 7700 XT 449.99 50.5% (102.9) 43.4% (72.7) 34.3% (38.0)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 7600 XT",
+      "aliases": [
+        "RX 7600 XT",
+        "Radeon RX 7600 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 7000",
+      "year": 2024,
+      "vramGb": 16,
+      "perf1440": 39,
+      "perf1080": 61,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 7600 XT 329.99 50.1% (102.1) 30.0% (50.2) 23.1% (25.5)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 7600",
+      "aliases": [
+        "RX 7600",
+        "Radeon RX 7600"
+      ],
+      "vendor": "amd",
+      "generation": "RX 7000",
+      "year": 2023,
+      "vramGb": 8,
+      "perf1440": 35,
+      "perf1080": 42,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 7600 269.99 34.3% (69.9) 27.2% (45.4) 16.6% (18.4)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 6950 XT",
+      "aliases": [
+        "RX 6950 XT",
+        "Radeon RX 6950 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2022,
+      "vramGb": 16,
+      "perf1440": 70,
+      "perf1080": 74,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 6950 XT 1099.99 60.5% (123.3) 53.5% (89.5) 43.6% (48.3)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 6900 XT",
+      "aliases": [
+        "RX 6900 XT",
+        "Radeon RX 6900 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2020,
+      "vramGb": 16,
+      "perf1440": 65,
+      "perf1080": 70,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 6900 XT 999.99 57.4% (117.1) 50.2% (83.9) 40.5% (44.9)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 6800 XT",
+      "aliases": [
+        "RX 6800 XT",
+        "Radeon RX 6800 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2020,
+      "vramGb": 16,
+      "perf1440": 62,
+      "perf1080": 67,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 6800 XT 649.99 54.9% (111.8) 47.6% (79.6) 38.1% (42.2)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 6800",
+      "aliases": [
+        "RX 6800",
+        "Radeon RX 6800"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2020,
+      "vramGb": 16,
+      "perf1440": 68,
+      "perf1080": 82,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 6800 (89.2fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 6800 (114.6fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 6800 74.4% (114.6fps) 86.2% (168.7fps) 61.0% (89.2fps) 44.3% (50.7fps) Navi 21, 3840 shaders, 2105MHz, 16GB GDDR6@16Gbps, 512GB/s, 250W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 6750 XT",
+      "aliases": [
+        "RX 6750 XT",
+        "Radeon RX 6750 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2022,
+      "vramGb": 12,
+      "perf1440": 45,
+      "perf1080": 50,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 6750 XT 549.99 40.8% (83.2) 34.4% (57.6) 26.7% (29.6)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 6700 XT",
+      "aliases": [
+        "RX 6700 XT",
+        "Radeon RX 6700 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2021,
+      "vramGb": 12,
+      "perf1440": 42,
+      "perf1080": 47,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 6700 XT 479.99 38.9% (79.2) 32.5% (54.3) 25.3% (28.0)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 6700",
+      "aliases": [
+        "RX 6700",
+        "RX 6700 10GB",
+        "Radeon RX 6700"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2022,
+      "vramGb": 10,
+      "perf1440": 48,
+      "perf1080": 61,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 6700 10GB (62.8fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 6700 10GB (86.1fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 6700 10GB 55.9% (86.1fps) 74.4% (145.7fps) 43.0% (62.8fps) 28.7% (32.9fps) Navi 22, 2304 shaders, 2450MHz, 10GB GDDR6@16Gbps, 320GB/s, 175W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 6650 XT",
+      "aliases": [
+        "RX 6650 XT",
+        "Radeon RX 6650 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2022,
+      "vramGb": 8,
+      "perf1440": 30,
+      "perf1080": 39,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 6650 XT 399.99 31.5% (64.3) 22.7% (38.0) 17.1% (19.0)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 6600 XT",
+      "aliases": [
+        "RX 6600 XT",
+        "Radeon RX 6600 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2021,
+      "vramGb": 8,
+      "perf1440": 32,
+      "perf1080": 38,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 6600 XT 379.99 30.8% (62.7) 24.3% (40.7) 15.6% (17.3)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 6600",
+      "aliases": [
+        "RX 6600",
+        "Radeon RX 6600"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2021,
+      "vramGb": 8,
+      "perf1440": 19,
+      "perf1080": 31,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Radeon RX 6600 329.99 25.5% (51.9) 14.9% (24.8) 13.1% (14.5)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "AMD Radeon RX 6500 XT",
+      "aliases": [
+        "RX 6500 XT",
+        "Radeon RX 6500 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2022,
+      "vramGb": 4,
+      "perf1440": 14,
+      "perf1080": 22,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 6500 XT (18.0fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 6500 XT (30.6fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 6500 XT 19.9% (30.6fps) 33.6% (65.8fps) 12.3% (18.0fps) Row 70 - Cell 4 Navi 24, 1024 shaders, 2815MHz, 4GB GDDR6@18Gbps, 144GB/s, 107W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 6400",
+      "aliases": [
+        "RX 6400",
+        "Radeon RX 6400"
+      ],
+      "vendor": "amd",
+      "generation": "RX 6000",
+      "year": 2022,
+      "vramGb": 4,
+      "perf1440": 17,
+      "perf1080": 17,
+      "estimated": true,
+      "chain": "Radeon RX 6400 (24.1fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 6400 15.7% (24.1fps) 26.1% (51.1fps) Row 78 - Cell 3 Row 78 - Cell 4 Navi 24, 768 shaders, 2321MHz, 4GB GDDR6@16Gbps, 128GB/s, 53W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "AMD Radeon RX 5700 XT",
+      "aliases": [
+        "RX 5700 XT",
+        "Radeon RX 5700 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 5000",
+      "year": 2019,
+      "vramGb": 8,
+      "perf1440": 41,
+      "perf1080": 52,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 5700 XT (53.1fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 5700 XT (73.3fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 5700 XT 47.6% (73.3fps) 63.8% (124.9fps) 36.3% (53.1fps) 25.6% (29.3fps) Navi 10, 2560 shaders, 1905MHz, 8GB GDDR6@14Gbps, 448GB/s, 225W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 5700",
+      "aliases": [
+        "RX 5700",
+        "Radeon RX 5700"
+      ],
+      "vendor": "amd",
+      "generation": "RX 5000",
+      "year": 2019,
+      "vramGb": 8,
+      "perf1440": 36,
+      "perf1080": 46,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 5700 (46.7fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 5700 (64.5fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 5700 41.9% (64.5fps) 56.6% (110.8fps) 31.9% (46.7fps) Row 50 - Cell 4 Navi 10, 2304 shaders, 1725MHz, 8GB GDDR6@14Gbps, 448GB/s, 180W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 5600 XT",
+      "aliases": [
+        "RX 5600 XT",
+        "Radeon RX 5600 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 5000",
+      "year": 2020,
+      "vramGb": 6,
+      "perf1440": 32,
+      "perf1080": 41,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 5600 XT (42.0fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 5600 XT (57.8fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 5600 XT 37.5% (57.8fps) 51.1% (100.0fps) 28.8% (42.0fps) Row 51 - Cell 4 Navi 10, 2304 shaders, 1750MHz, 8GB GDDR6@14Gbps, 336GB/s, 160W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 5500 XT (8GB)",
+      "aliases": [
+        "RX 5500 XT 8GB",
+        "Radeon RX 5500 XT 8GB"
+      ],
+      "vendor": "amd",
+      "generation": "RX 5000",
+      "year": 2019,
+      "vramGb": 8,
+      "perf1440": 22,
+      "perf1080": 28,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 5500 XT 8GB (28.2fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 5500 XT 8GB (39.7fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 5500 XT 8GB 25.7% (39.7fps) 36.8% (72.1fps) 19.3% (28.2fps) Row 62 - Cell 4 Navi 14, 1408 shaders, 1845MHz, 8GB GDDR6@14Gbps, 224GB/s, 130W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 5500 XT",
+      "aliases": [
+        "RX 5500 XT",
+        "RX 5500 XT 4GB",
+        "Radeon RX 5500 XT"
+      ],
+      "vendor": "amd",
+      "generation": "RX 5000",
+      "year": 2019,
+      "vramGb": 4,
+      "perf1440": 24,
+      "perf1080": 24,
+      "estimated": true,
+      "chain": "Radeon RX 5500 XT 4GB (33.3fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "fsr",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 5500 XT 4GB 21.6% (33.3fps) 34.1% (66.8fps) Row 68 - Cell 3 Row 68 - Cell 4 Navi 14, 1408 shaders, 1845MHz, 4GB GDDR6@14Gbps, 224GB/s, 130W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "AMD Radeon RX Vega 64",
+      "aliases": [
+        "RX Vega 64",
+        "Radeon RX Vega 64",
+        "Vega 64"
+      ],
+      "vendor": "amd",
+      "generation": "RX Vega",
+      "year": 2017,
+      "vramGb": 8,
+      "perf1440": 32,
+      "perf1080": 40,
+      "estimated": true,
+      "chain": "1440p: Radeon RX Vega 64 (41.6fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX Vega 64 (56.7fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX Vega 64 36.8% (56.7fps) 48.2% (94.3fps) 28.5% (41.6fps) 20.5% (23.5fps) Vega 10, 4096 shaders, 1546MHz, 8GB HBM2@1.89Gbps, 484GB/s, 295W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX Vega 56",
+      "aliases": [
+        "RX Vega 56",
+        "Radeon RX Vega 56",
+        "Vega 56"
+      ],
+      "vendor": "amd",
+      "generation": "RX Vega",
+      "year": 2017,
+      "vramGb": 8,
+      "perf1440": 28,
+      "perf1080": 36,
+      "estimated": true,
+      "chain": "1440p: Radeon RX Vega 56 (37.0fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX Vega 56 (50.6fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX Vega 56 32.8% (50.6fps) 43.0% (84.2fps) 25.3% (37.0fps) Row 57 - Cell 4 Vega 10, 3584 shaders, 1471MHz, 8GB HBM2@1.6Gbps, 410GB/s, 210W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 590",
+      "aliases": [
+        "RX 590",
+        "Radeon RX 590"
+      ],
+      "vendor": "amd",
+      "generation": "RX 500",
+      "year": 2018,
+      "vramGb": 8,
+      "perf1440": 22,
+      "perf1080": 28,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 590 (29.0fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 590 (39.3fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 590 25.5% (39.3fps) 35.0% (68.5fps) 19.9% (29.0fps) Row 63 - Cell 4 Polaris 30, 2304 shaders, 1545MHz, 8GB GDDR5@8Gbps, 256GB/s, 225W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 580",
+      "aliases": [
+        "RX 580",
+        "RX 580 8GB",
+        "Radeon RX 580"
+      ],
+      "vendor": "amd",
+      "generation": "RX 500",
+      "year": 2017,
+      "vramGb": 8,
+      "perf1440": 20,
+      "perf1080": 25,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 580 8GB (26.0fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 580 8GB (35.3fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 580 8GB 22.9% (35.3fps) 31.5% (61.7fps) 17.8% (26.0fps) Row 65 - Cell 4 Polaris 20, 2304 shaders, 1340MHz, 8GB GDDR5@8Gbps, 256GB/s, 185W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 570",
+      "aliases": [
+        "RX 570",
+        "RX 570 4GB",
+        "Radeon RX 570"
+      ],
+      "vendor": "amd",
+      "generation": "RX 500",
+      "year": 2017,
+      "vramGb": 4,
+      "perf1440": 15,
+      "perf1080": 20,
+      "estimated": true,
+      "chain": "1440p: Radeon RX 570 4GB (19.9fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Radeon RX 570 4GB (28.1fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 570 4GB 18.2% (28.1fps) 27.4% (53.6fps) 13.6% (19.9fps) Row 75 - Cell 4 Polaris 20, 2048 shaders, 1244MHz, 4GB GDDR5@7Gbps, 224GB/s, 150W"
+      },
+      "note": null
+    },
+    {
+      "name": "AMD Radeon RX 560",
+      "aliases": [
+        "RX 560",
+        "RX 560 4GB",
+        "Radeon RX 560"
+      ],
+      "vendor": "amd",
+      "generation": "RX 500",
+      "year": 2017,
+      "vramGb": 4,
+      "perf1440": 10,
+      "perf1080": 10,
+      "estimated": true,
+      "chain": "Radeon RX 560 4GB (14.7fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 560 4GB 9.6% (14.7fps) 16.2% (31.7fps) Row 82 - Cell 3 Row 82 - Cell 4 Baffin, 1024 shaders, 1275MHz, 4GB GDDR5@7Gbps, 112GB/s, 60-80W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "AMD Radeon RX 550",
+      "aliases": [
+        "RX 550",
+        "RX 550 4GB",
+        "Radeon RX 550"
+      ],
+      "vendor": "amd",
+      "generation": "RX 500",
+      "year": 2017,
+      "vramGb": 4,
+      "perf1440": 11,
+      "perf1080": 11,
+      "estimated": true,
+      "chain": "Radeon RX 550 4GB (19.5fps على 1080p Medium) -> RTX 4090 (195.7fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Radeon RX 550 4GB Row 84 - Cell 1 10.0% (19.5fps) Row 84 - Cell 3 Row 84 - Cell 4 Lexa, 640 shaders, 1183MHz, 4GB GDDR5@7Gbps, 112GB/s, 50W"
+      },
+      "note": "المصدر ما قاس هالكرت القديم على 1440p Ultra بسبب ذاكرته (2–4 جيجا)، فحطينا نفس نسبة 1080p."
+    },
+    {
+      "name": "Intel Arc B580 Graphics",
+      "aliases": [
+        "Arc B580",
+        "Intel Arc B580"
+      ],
+      "vendor": "intel",
+      "generation": "Arc B",
+      "year": 2024,
+      "vramGb": 12,
+      "perf1440": 40,
+      "perf1080": 43,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Intel Arc B580 249.99 35.1% (71.5) 30.3% (50.7) 24.9% (27.6)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "Intel Arc B570 Graphics",
+      "aliases": [
+        "Arc B570",
+        "Intel Arc B570"
+      ],
+      "vendor": "intel",
+      "generation": "Arc B",
+      "year": 2025,
+      "vramGb": 10,
+      "perf1440": 35,
+      "perf1080": 38,
+      "estimated": false,
+      "chain": null,
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+        "quote": "Intel Arc B570 219.99 31.1% (63.5) 26.5% (44.3) 17.7% (19.6)"
+      },
+      "note": "مقاس مباشرة في نفس جدول RTX 5080 (اللي سجل 128.3 فريم على 1440p Ultra و 166.9 فريم على 1080p Ultra)."
+    },
+    {
+      "name": "Intel Arc A770 Graphics",
+      "aliases": [
+        "Arc A770",
+        "Arc A770 16GB",
+        "Intel Arc A770"
+      ],
+      "vendor": "intel",
+      "generation": "Arc A",
+      "year": 2022,
+      "vramGb": 16,
+      "perf1440": 46,
+      "perf1080": 55,
+      "estimated": true,
+      "chain": "1440p: Intel Arc A770 16GB (59.8fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Intel Arc A770 16GB (76.9fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Intel Arc A770 16GB 49.9% (76.9fps) 59.4% (116.4fps) 41.0% (59.8fps) 30.8% (35.3fps) ACM-G10, 4096 shaders, 2400MHz, 16GB GDDR6@17.5Gbps, 560GB/s, 225W"
+      },
+      "note": null
+    },
+    {
+      "name": "Intel Arc A770 (8GB) Graphics",
+      "aliases": [
+        "Arc A770 8GB",
+        "Intel Arc A770 8GB"
+      ],
+      "vendor": "intel",
+      "generation": "Arc A",
+      "year": 2022,
+      "vramGb": 8,
+      "perf1440": 44,
+      "perf1080": 54,
+      "estimated": true,
+      "chain": "1440p: Intel Arc A770 8GB (57.5fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Intel Arc A770 8GB (75.3fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Intel Arc A770 8GB 48.9% (75.3fps) 59.0% (115.5fps) 39.3% (57.5fps) 29.0% (33.2fps) ACM-G10, 4096 shaders, 2400MHz, 8GB GDDR6@16Gbps, 512GB/s, 225W"
+      },
+      "note": null
+    },
+    {
+      "name": "Intel Arc A750 Graphics",
+      "aliases": [
+        "Arc A750",
+        "Intel Arc A750"
+      ],
+      "vendor": "intel",
+      "generation": "Arc A",
+      "year": 2022,
+      "vramGb": 8,
+      "perf1440": 41,
+      "perf1080": 51,
+      "estimated": true,
+      "chain": "1440p: Intel Arc A750 (53.7fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Intel Arc A750 (70.8fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Intel Arc A750 45.9% (70.8fps) 56.4% (110.4fps) 36.7% (53.7fps) 27.2% (31.1fps) ACM-G10, 3584 shaders, 2350MHz, 8GB GDDR6@16Gbps, 512GB/s, 225W"
+      },
+      "note": null
+    },
+    {
+      "name": "Intel Arc A580 Graphics",
+      "aliases": [
+        "Arc A580",
+        "Intel Arc A580"
+      ],
+      "vendor": "intel",
+      "generation": "Arc A",
+      "year": 2023,
+      "vramGb": 8,
+      "perf1440": 37,
+      "perf1080": 46,
+      "estimated": true,
+      "chain": "1440p: Intel Arc A580 (48.8fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Intel Arc A580 (65.1fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Intel Arc A580 42.3% (65.1fps) 51.6% (101.1fps) 33.4% (48.8fps) 24.4% (27.9fps) ACM-G10, 3072 shaders, 2300MHz, 8GB GDDR6@16Gbps, 512GB/s, 185W"
+      },
+      "note": null
+    },
+    {
+      "name": "Intel Arc A380 Graphics",
+      "aliases": [
+        "Arc A380",
+        "Intel Arc A380"
+      ],
+      "vendor": "intel",
+      "generation": "Arc A",
+      "year": 2022,
+      "vramGb": 6,
+      "perf1440": 15,
+      "perf1080": 20,
+      "estimated": true,
+      "chain": "1440p: Intel Arc A380 (19.5fps) -> RTX 4090 (146.1fps / 143.4fps) -> RTX 5080 (128.3fps) | 1080p: Intel Arc A380 (28.4fps) -> RTX 4090 (154.1fps في جدول Legacy، و 183.6fps في الجدول الحديث) -> RTX 5080 (166.9fps)",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388-2.html",
+        "quote": "Intel Arc A380 18.4% (28.4fps) 27.7% (54.3fps) 13.3% (19.5fps) Row 74 - Cell 4 ACM-G11, 1024 shaders, 2450MHz, 6GB GDDR6@15.5Gbps, 186GB/s, 75W"
+      },
+      "note": null
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060 (12GB)",
+      "aliases": [
+        "RTX 2060 12GB",
+        "GeForce RTX 2060 12GB"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 20",
+      "year": 2021,
+      "vramGb": 12,
+      "perf1440": 33,
+      "perf1080": 43,
+      "estimated": true,
+      "chain": "RTX 2060 12GB (+7% فوق RTX 2060 6GB في مراجعة TechPowerUp) -> RTX 2060 -> RTX 4090 -> RTX 5080",
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.techpowerup.com/review/nvidia-geforce-rtx-2060-12-gb/38.html",
+        "quote": "Averaged over all our benchmarks, we find the RTX 2060 12 GB 7% ahead of the RTX 2060 6 GB and 6% behind the RTX 2060 Super, so right in the middle of the RTX 2060 and RTX 2060 Super."
+      },
+      "note": "المصدر يعطي نسبة مجمعة وحدة، فحولنا 1440p و 1080p بنفس النسبة (+7% فوق RTX 2060)."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 (6GB)",
+      "aliases": [
+        "RTX 3050 6GB",
+        "GeForce RTX 3050 6GB"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2024,
+      "vramGb": 6,
+      "perf1440": 16,
+      "perf1080": 19,
+      "estimated": true,
+      "chain": "RTX 3050 6GB (أبطأ بـ 30% من RTX 3050 8GB في مراجعة TechPowerUp) -> RTX 3050 8GB -> RTX 5080",
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": "https://www.techpowerup.com/review/nvidia-geforce-rtx-3050-6-gb/42.html",
+        "quote": "At 1080p Full HD, it's almost 30% slower than the RTX 3050 8 GB (which requires an 8-pin power cable however)."
+      },
+      "note": "محسوب بنسبة 70% من أداء RTX 3050 8GB حسب خلاصة مراجعة TechPowerUp."
+    },
+    {
+      "name": "NVIDIA GeForce GTX 960",
+      "aliases": [
+        "GTX 960",
+        "GTX 960 2GB",
+        "GTX 960 4GB",
+        "GeForce GTX 960"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 900",
+      "year": 2015,
+      "vramGb": 2,
+      "perf1440": 12,
+      "perf1080": 12,
+      "estimated": true,
+      "chain": "GTX 960 (GTX 970 أسرع منه بـ 58% في مراجعة TechPowerUp) -> GTX 970 -> RTX 4090 -> RTX 5080",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.techpowerup.com/review/gigabyte-gtx-960-g1-gaming/33.html",
+        "quote": "NVIDIA's own GTX 970 is 58% faster than the GTX 960, which suggests that we will definitely see a GTX 960 Ti variant that sits in the middle in both price and performance."
+      },
+      "note": "المصدر ما يفرق بين الدقتين في جملة الخلاصة، فحطينا نفس الرقم لـ 1440p و 1080p."
+    },
+    {
+      "name": "NVIDIA GeForce GTX 950",
+      "aliases": [
+        "GTX 950",
+        "GTX 950 2GB",
+        "GeForce GTX 950"
+      ],
+      "vendor": "nvidia",
+      "generation": "GTX 900",
+      "year": 2015,
+      "vramGb": 2,
+      "perf1440": 10,
+      "perf1080": 10,
+      "estimated": true,
+      "chain": "GTX 950 (نسخة MSI أبطأ بـ 12% من GTX 960 وأسرع بـ 5% من GTX 950 القياسي في مراجعة TechPowerUp) -> GTX 960 -> GTX 970 -> RTX 4090 -> RTX 5080",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.techpowerup.com/review/msi-gtx-950-gaming/35.html",
+        "quote": "Against its bigger brother, the GTX 960 it is based on, the MSI GTX 950 Gaming is 12% behind."
+      },
+      "note": "المصدر ما يفرق بين الدقتين في جملة الخلاصة، فحطينا نفس الرقم لـ 1440p و 1080p."
+    },
+    {
+      "name": "AMD Radeon RX 480",
+      "aliases": [
+        "RX 480",
+        "RX 480 8GB",
+        "RX 480 4GB",
+        "Radeon RX 480"
+      ],
+      "vendor": "amd",
+      "generation": "RX 400",
+      "year": 2016,
+      "vramGb": 8,
+      "perf1440": 20,
+      "perf1080": 20,
+      "estimated": true,
+      "chain": "RX 480 (+4% فوق GTX 970 في مراجعة TechPowerUp) -> GTX 970 -> RTX 4090 -> RTX 5080",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.techpowerup.com/review/amd-rx-480/29.html",
+        "quote": "AMD's Radeon RX 480 reference design follows the company's visual theme of recent times and provides performance that's great for 1080p gaming, slightly above the GTX 970 (+4%) and below the GTX 980 (-11%)."
+      },
+      "note": "المصدر ما يفرق بين الدقتين في جملة الخلاصة، فحطينا نفس الرقم لـ 1440p و 1080p."
+    },
+    {
+      "name": "AMD Radeon RX 470",
+      "aliases": [
+        "RX 470",
+        "RX 470 4GB",
+        "RX 470 8GB",
+        "Radeon RX 470"
+      ],
+      "vendor": "amd",
+      "generation": "RX 400",
+      "year": 2016,
+      "vramGb": 4,
+      "perf1440": 16,
+      "perf1080": 16,
+      "estimated": true,
+      "chain": "RX 470 (أبطأ بـ 20% من RX 480 في مراجعة TechPowerUp) -> RX 480 -> GTX 970 -> RTX 4090 -> RTX 5080",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.techpowerup.com/review/asus-rx-470-strix-oc/29.html",
+        "quote": "Compared to the RX 480, the difference is 17%, which means the RX 470 reference is about 20% slower than the RX 480."
+      },
+      "note": "المصدر ما يفرق بين الدقتين في جملة الخلاصة، فحطينا نفس الرقم لـ 1440p و 1080p."
+    },
+    {
+      "name": "AMD Radeon RX 460",
+      "aliases": [
+        "RX 460",
+        "RX 460 2GB",
+        "RX 460 4GB",
+        "Radeon RX 460"
+      ],
+      "vendor": "amd",
+      "generation": "RX 400",
+      "year": 2016,
+      "vramGb": 4,
+      "perf1440": 10,
+      "perf1080": 10,
+      "estimated": true,
+      "chain": "RX 460 (RX 480 أسرع منه بمرتين في مراجعة TechPowerUp) -> RX 480 -> GTX 970 -> RTX 4090 -> RTX 5080",
+      "dlss": "none",
+      "frameGen": "none",
+      "rayTracing": false,
+      "source": {
+        "url": "https://www.techpowerup.com/review/asus-rx-460-strix-oc/29.html",
+        "quote": "The next-fastest Polaris card is the RX 470, which is a whopping 67% faster; the RX 480 is even twice as fast."
+      },
+      "note": "المصدر ما يفرق بين الدقتين في جملة الخلاصة، فحطينا نفس الرقم لـ 1440p و 1080p."
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060 (8GB)",
+      "aliases": [
+        "RTX 3060 8GB",
+        "GeForce RTX 3060 8GB"
+      ],
+      "vendor": "nvidia",
+      "generation": "RTX 30",
+      "year": 2022,
+      "vramGb": 8,
+      "perf1440": null,
+      "perf1080": null,
+      "estimated": true,
+      "chain": null,
+      "dlss": "2",
+      "frameGen": "none",
+      "rayTracing": true,
+      "source": {
+        "url": null,
+        "quote": null
+      },
+      "note": "أطلقته NVIDIA بهدوء في أكتوبر 2022 بواجهة ذاكرة 128-bit بدون إرسال عينات للمراجعين، فما له مراجعة في TechPowerUp ولا سطر مستقل في جدول Tom's Hardware (الجدول يختبر نسخة 12GB الأساسية)."
+    }
+  ]
+}

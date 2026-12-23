@@ -1,0 +1,67 @@
+{
+  "name": "Marvel's Guardians of the Galaxy",
+  "ids": {},
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "cpu",
+    "engine": "Dawn Engine",
+    "summary": "Well optimized, and at 1440p with a strong GPU the CPU is the limit. Its Ray Tracing is for reflections and is worth turning on.",
+    "points": [
+      "Without Ray Tracing the GPU has room to spare, so turning it on doesn't cost you much.",
+      "It has DLSS (we found its file in the game folder)."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "100–140",
+      "confidence": "low",
+      "basis": "Inference: without Ray Tracing strong GPUs stop at the CPU limit (113 with a CPU much older than yours). Ray Tracing lowers the frame rate and DLSS brings some of it back. No Ray Tracing number for a similar GPU was found.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "The best look."
+        },
+        {
+          "name": "Ray Traced Reflections",
+          "value": "Ultra",
+          "why": "What improves the look most in this game."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "Offsets the cost of Ray Tracing."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "140–180",
+      "confidence": "low",
+      "basis": "Inference: without Ray Tracing the limit is the CPU. Yours is much stronger than the 9900K that got 113, so the number is higher.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "Without it the GPU isn't the limit."
+        },
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "Lowering it won't raise the frame rate, because the CPU is the limit."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "At 1440p on Ultra without Ray Tracing with an i9-9900K: the RTX 3090 got 113 fps and the RTX 3080 got 110 fps, showing strong GPUs stop at the CPU limit (Notebookcheck): «2560x1440 Ultra Preset NVIDIA GeForce RTX 3090, i9-9900K MSI GeForce RTX 3090 Suprim X 113 (71 min ) fps»",
+      "url": "https://www.notebookcheck.net/Guardians-of-the-Galaxy-Performance-Analysis.576334.0.html"
+    }
+  ]
+}

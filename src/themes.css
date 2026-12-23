@@ -1,0 +1,312 @@
+/* ثيمات بستايل كامل (مو بس لون): كل ثيم يغيّر الألوان والخطوط والحواف والخلفية.
+   مستوحاة من أجواء الألعاب، بدون شعارات ولا صور منها. الافتراضي (MESH) بدون data-theme. */
+
+/* ───────── ليلي فاخر (Midnight Nitro): بنفسجي عميق وتوهّج ناعم ───────── */
+:root[data-theme="midnight"],
+:root[data-theme="midnight"][data-accent] {
+  --bg: #0a0814;
+  --surface: #121022;
+  --surface-2: #191630;
+  --surface-3: #231e42;
+  --line: rgba(186, 156, 255, 0.11);
+  --line-strong: rgba(186, 156, 255, 0.24);
+  --text: #f5f3ff;
+  --text-2: #b9b1d8;
+  --text-3: #7d759e;
+  --accent: #9b6dff;
+  --accent-2: #ec4899;
+  --accent-soft: rgba(155, 109, 255, 0.18);
+  --radius: 13px;
+}
+
+[data-theme="midnight"] body {
+  background:
+    radial-gradient(66% 420px at 14% -8%, rgba(155, 109, 255, 0.34), transparent 72%),
+    radial-gradient(60% 380px at 86% -8%, rgba(236, 72, 153, 0.28), transparent 72%),
+    radial-gradient(46% 240px at 50% -4%, rgba(99, 102, 241, 0.18), transparent 70%),
+    linear-gradient(180deg, #140f26 0%, #0d0a1a 28%, var(--bg) 58%);
+}
+
+/* ───────── OLED أسود: أسود حقيقي لشاشات OLED وتباين حاد نظيف ───────── */
+:root[data-theme="oled"],
+:root[data-theme="oled"][data-accent] {
+  --bg: #000000;
+  --surface: #090b10;
+  --surface-2: #10141e;
+  --surface-3: #181e2d;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --text: #f8fafc;
+  --text-2: #94a3b8;
+  --text-3: #64748b;
+  --accent: #38bdf8;
+  --accent-2: #6366f1;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --radius: 13px;
+}
+
+[data-theme="oled"] body {
+  background:
+    radial-gradient(58% 310px at 14% -10%, rgba(56, 189, 248, 0.22), transparent 72%),
+    radial-gradient(54% 290px at 86% -10%, rgba(99, 102, 241, 0.2), transparent 72%),
+    linear-gradient(180deg, rgba(16, 22, 36, 0.45) 0%, #000000 34%);
+}
+
+[data-theme="oled"] .nh-ambient::after {
+  background:
+    radial-gradient(56% 280px at 14% -8%, rgba(56, 189, 248, 0.16), transparent 72%),
+    radial-gradient(52% 260px at 86% -8%, rgba(99, 102, 241, 0.14), transparent 72%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.88) 46%, #000000 76%);
+}
+
+/* ───────── سايبربانك: نيون أصفر وسماوي، حواف مقصوصة، خطوط شاشة ───────── */
+:root[data-theme="cyberpunk"],
+:root[data-theme="cyberpunk"][data-accent] {
+  --bg: #07070b;
+  --surface: #0f0f16;
+  --surface-2: #15151f;
+  --surface-3: #1d1d2b;
+  --line: rgba(252, 238, 10, 0.18);
+  --line-strong: rgba(252, 238, 10, 0.42);
+  --text: #f4f1d0;
+  --text-2: #c9c39a;
+  --text-3: #8a8566;
+  --accent: #fcee0a;
+  --accent-2: #00f0ff;
+  --accent-soft: rgba(252, 238, 10, 0.15);
+  --radius: 0px;
+  font-family: "Bahnschrift", "Segoe UI", Tahoma, sans-serif;
+}
+
+[data-theme="cyberpunk"] body {
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 240, 255, 0.03) 0 1px, transparent 1px 3px),
+    radial-gradient(62% 360px at 14% -6%, rgba(0, 240, 255, 0.2), transparent 72%),
+    radial-gradient(58% 340px at 88% -6%, rgba(255, 0, 92, 0.22), transparent 72%),
+    linear-gradient(180deg, rgba(0, 240, 255, 0.07) 0%, transparent 40%),
+    var(--bg);
+}
+
+[data-theme="cyberpunk"] :is(.btn, .chip, .nh-play, .nh-details, .gp-play, .gp-glass, .search, .seg button, .segmented button) {
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+}
+
+[data-theme="cyberpunk"] :is(.nh-play, .gp-play, .nh-quick-play, .btn.primary, .seg button.on, .nh-smart-tab.on, .lang-card.active .lang-glyph) {
+  background: var(--accent);
+  color: #07070b;
+}
+
+[data-theme="cyberpunk"] :is(.nh-play, .gp-play) {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme="cyberpunk"] .switch:checked::after {
+  background: #07070b;
+}
+
+[data-theme="cyberpunk"] :is(.nh-poster, .nh-hero, .gp-hero, .gp-card, .st-card, .st-tile, .dialog, .dialog.settings, .nh-list-row) {
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(252, 238, 10, 0.28),
+    0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="cyberpunk"] .nh-tile:hover .nh-poster {
+  box-shadow:
+    inset 0 0 0 1px var(--accent-2),
+    0 0 22px rgba(0, 240, 255, 0.35);
+}
+
+[data-theme="cyberpunk"] :is(.nh-row h2, .gp-card h3, .st-card h3, .nh-greeting strong, .settings-section h3) {
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-theme="cyberpunk"] :is(.nh-hero-text h1, .gp-hero-text h1) {
+  text-shadow:
+    2px 0 #ff005c,
+    -2px 0 #00f0ff;
+}
+
+[data-theme="cyberpunk"] :is(.nh-hero, .gp-hero)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px);
+}
+
+[data-theme="cyberpunk"] :is(.gp-card, .st-card, .st-tile) {
+  background: rgba(10, 10, 16, 0.88);
+}
+
+/* ───────── كلير أوبسكور: ضوء وظل، أسود دافي مع ذهبي وعاجي، خط كلاسيكي ───────── */
+:root[data-theme="clair"],
+:root[data-theme="clair"][data-accent] {
+  --bg: #0c0a08;
+  --surface: #15110d;
+  --surface-2: #1c1712;
+  --surface-3: #261f17;
+  --line: rgba(201, 162, 74, 0.22);
+  --line-strong: rgba(201, 162, 74, 0.42);
+  --text: #f1e7d3;
+  --text-2: #cdbd9e;
+  --text-3: #8d7c62;
+  --accent: #c9a24a;
+  --accent-2: #8a2c2c;
+  --accent-soft: rgba(201, 162, 74, 0.15);
+  --radius: 4px;
+  font-family: "Cambria", "Georgia", "Sakkal Majalla", "Segoe UI", serif;
+}
+
+[data-theme="clair"] body {
+  background:
+    radial-gradient(66% 380px at 20% -6%, rgba(201, 162, 74, 0.22), transparent 72%),
+    radial-gradient(60% 360px at 84% -8%, rgba(138, 44, 44, 0.22), transparent 72%),
+    linear-gradient(180deg, rgba(201, 162, 74, 0.09) 0%, transparent 42%),
+    var(--bg);
+}
+
+[data-theme="clair"] :is(.nh-row h2, .gp-card h3, .st-card h3, .nh-greeting strong, .nh-hero-text h1, .gp-hero-text h1, .settings-section h3) {
+  font-family: "Cambria", "Georgia", "Sakkal Majalla", serif;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+[data-theme="clair"] :is(.nh-poster, .gp-card, .st-card, .st-tile, .dialog) {
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 74, 0.35),
+    0 14px 34px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="clair"] :is(.nh-hero, .gp-hero) {
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 74, 0.4),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="clair"] :is(.nh-hero, .gp-hero)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 160px 50px rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="clair"] :is(.nh-play, .gp-play) {
+  background: linear-gradient(180deg, #ecd28a, #b8913c);
+  color: #1a130a;
+  border-radius: 4px;
+}
+
+[data-theme="clair"] :is(.gp-card, .st-card, .st-tile) {
+  background: rgba(21, 17, 13, 0.85);
+}
+
+/* ───────── رعب: أحمر غامق، ضباب، وألوان باهتة ───────── */
+:root[data-theme="horror"],
+:root[data-theme="horror"][data-accent] {
+  --bg: #070505;
+  --surface: #120c0c;
+  --surface-2: #1a1111;
+  --surface-3: #241616;
+  --line: rgba(179, 18, 27, 0.24);
+  --line-strong: rgba(226, 59, 59, 0.42);
+  --text: #e9dddd;
+  --text-2: #b9a3a3;
+  --text-3: #7d6666;
+  --accent: #d91e2a;
+  --accent-2: #6b0f14;
+  --accent-soft: rgba(217, 30, 42, 0.18);
+  font-family: "Constantia", "Segoe UI", Tahoma, serif;
+  /* أرقام مستقيمة (Constantia أرقامها تنزل تحت السطر) */
+  font-variant-numeric: lining-nums;
+}
+
+[data-theme="horror"] body {
+  background:
+    radial-gradient(64% 360px at 18% -6%, rgba(217, 30, 42, 0.22), transparent 72%),
+    radial-gradient(58% 340px at 86% -8%, rgba(120, 0, 0, 0.26), transparent 72%),
+    radial-gradient(1200px 500px at 50% 115%, rgba(200, 200, 200, 0.06), transparent 70%),
+    linear-gradient(180deg, rgba(160, 14, 24, 0.12) 0%, transparent 44%),
+    var(--bg);
+}
+
+[data-theme="horror"] :is(.nh-hero-art, .gp-hero-art, .nh-poster img) {
+  filter: saturate(0.55) contrast(1.1) brightness(0.9);
+}
+
+[data-theme="horror"] :is(.nh-hero, .gp-hero)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(120, 0, 0, 0.25), transparent 45%);
+}
+
+[data-theme="horror"] :is(.nh-play, .gp-play) {
+  background: #b3121b;
+  color: #fff;
+  box-shadow: 0 8px 26px rgba(179, 18, 27, 0.45);
+}
+
+[data-theme="horror"] :is(.nh-row h2, .gp-card h3, .st-card h3, .nh-greeting strong) {
+  color: #e23b3b;
+  letter-spacing: 0.04em;
+}
+
+/* ───────── سينثويف: ثمانينات، وردي وسماوي نيون على بنفسجي ───────── */
+:root[data-theme="synthwave"],
+:root[data-theme="synthwave"][data-accent] {
+  --bg: #0d0221;
+  --surface: #160a33;
+  --surface-2: #1e0f45;
+  --surface-3: #2a155e;
+  --line: rgba(139, 92, 246, 0.28);
+  --line-strong: rgba(255, 42, 109, 0.45);
+  --text: #f6e9ff;
+  --text-2: #c9b3e6;
+  --text-3: #8f78b3;
+  --accent: #ff2a6d;
+  --accent-2: #05d9e8;
+  --accent-soft: rgba(255, 42, 109, 0.18);
+}
+
+[data-theme="synthwave"] body {
+  background:
+    radial-gradient(64% 360px at 14% -6%, rgba(255, 42, 109, 0.26), transparent 72%),
+    radial-gradient(60% 350px at 86% -6%, rgba(5, 217, 232, 0.22), transparent 72%),
+    radial-gradient(1000px 500px at 50% 110%, rgba(255, 42, 109, 0.22), transparent 70%),
+    linear-gradient(180deg, #160536 0%, #14042e 38%, #26093a 100%);
+}
+
+[data-theme="synthwave"] :is(.nh-play, .gp-play) {
+  background: linear-gradient(90deg, #ff2a6d, #ff9e2a);
+  color: #fff;
+  box-shadow: 0 0 24px rgba(255, 42, 109, 0.55);
+}
+
+[data-theme="synthwave"] :is(.nh-row h2, .gp-card h3, .st-card h3, .nh-greeting strong) {
+  color: #05d9e8;
+  text-shadow: 0 0 12px rgba(5, 217, 232, 0.6);
+  font-style: italic;
+}
+
+[data-theme="synthwave"] :is(.nh-hero-text h1, .gp-hero-text h1) {
+  text-shadow: 0 0 18px rgba(255, 42, 109, 0.8);
+}
+
+[data-theme="synthwave"] .nh-tile:hover .nh-poster {
+  box-shadow:
+    0 0 0 2px #ff2a6d,
+    0 0 26px rgba(255, 42, 109, 0.5);
+}
+
+[data-theme="synthwave"] :is(.gp-card, .st-card, .st-tile) {
+  background: rgba(22, 10, 51, 0.82);
+}

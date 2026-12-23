@@ -1,0 +1,11 @@
+{
+  "name": "mesh-lengths",
+  "private": true,
+  "description": "MESH Launcher game lengths server (Cloudflare Worker, IGDB)",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
+  }
+}

@@ -1,0 +1,57 @@
+[package]
+name = "m-launcher"
+version = "0.1.0"
+description = "M Launcher"
+authors = ["IYY1"]
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "m_launcher_lib"
+# rlib فقط: staticlib و cdylib يخصون الجوال، و cdylib يفشل في الربط
+# مع toolchain الـ GNU على ويندوز ("export ordinal too large").
+crate-type = ["rlib"]
+
+[workspace]
+members = ["core"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+# مدة الألعاب من HowLongToBeat أول شي
+hltb = ["mesh-launcher-core/hltb"]
+# الكؤوس من ملفات الإنجازات اللي على الجهاز (أي لعبة، من وين ما جت)
+local-ach = ["mesh-launcher-core/local-ach"]
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "tray-icon", "image-png"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+mesh-launcher-core = { path = "core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-single-instance = "2"
+tauri-plugin-global-shortcut = "2"
+discord-rich-presence = "1.1.0"
+
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+# نفس نسخ Tauri: عشان نقول للمتصفح الداخلي «انت مخفي، خفف ذاكرتك» لما النافذة تتصغّر
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows-core = "0.62"
+# الإشعارات نفسها (نفس اللي تحت إضافة الإشعارات)، عشان نعرف لما تنضغط
+tauri-winrt-notification = "0.8"

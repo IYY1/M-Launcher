@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# PresentMon (Intel). The exe is downloaded, not committed. See tools/presentmon/meta.txt for its URL and sha256.
+tools/presentmon/*.exe
+tools/presentmon/*.csv
+
+# MESH Ranks bundle: copied by tools/sync-mesh-ranks.ps1 at build time
+tools/mesh-ranks/
+
+# fresh-PC test data
+.fresh-test/
+tools/usage-log.csv
+
+# built modern installer binary & generated schemas
+M-Launcher-Setup.exe
+installer/target/
+installer/gen/

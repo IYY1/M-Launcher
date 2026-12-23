@@ -1,0 +1,26 @@
+[package]
+name = "mesh-launcher-core"
+version = "0.1.0"
+description = "منطق MESH Launcher بدون Tauri: اكتشاف الألعاب وتشغيلها. مفصول عشان ينختبر لحاله."
+edition = "2024"
+
+[features]
+# مدة الألعاب من HowLongToBeat (اختيارية وقت البناء)
+hltb = []
+# إنجازات الألعاب من ملفاتها على الجهاز (اختيارية وقت البناء)
+local-ach = []
+
+[dependencies]
+base64 = "0.23.1"
+include_dir = "0.7.4"
+keyring = { version = "3", features = ["windows-native"] }
+notify = "8"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sysinfo = { version = "0.40.3", default-features = false, features = ["system", "disk"] }
+ureq = "2"
+winreg = "0.56.0"
+
+[[example]]
+name = "local_ach"
+required-features = ["local-ach"]

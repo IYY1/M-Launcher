@@ -1,0 +1,78 @@
+{
+  "name": "Lies of P",
+  "ids": {
+    "steam": "1627720"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "balanced",
+    "engine": "Unreal Engine 4",
+    "summary": "Very light on a PC like yours: a weaker GPU than yours gets over 200 fps at 1440p on the highest settings.",
+    "points": [
+      "A hard game that relies on parry timing, so a steady frame rate matters more than its number.",
+      "It has DLSS (we found its file in the game folder), but you don't need it on your PC."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "240 (your screen's limit; the GPU reaches 274)",
+      "confidence": "high",
+      "basis": "Measured directly on an RTX 5080 at 1440p on the highest settings by Notebookcheck: 274 fps at native resolution, well past your screen's 240Hz limit.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Best",
+          "why": "The highest settings, where your GPU gets 274 fps at 1440p."
+        },
+        {
+          "name": "DLSS",
+          "value": "Off",
+          "why": "The frame rate is above your screen's limit at native resolution, so the native image is sharper."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240",
+          "why": "Your screen is 240Hz, and the game has an official 240 cap option."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "Steady 240",
+      "confidence": "high",
+      "basis": "The same direct measurement on an RTX 5080 (274 fps). Turning on DLSS Quality makes sure even the 1% low never drops during boss fights.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Best",
+          "why": "No need to lower settings because the GPU exceeds 240 fps."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "Leaves extra GPU headroom so the frame rate doesn't drop in big fights."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240",
+          "why": "Keeps the feel and parry timing steady at your screen's refresh rate."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "Direct measurement of the RTX 5080 with a Ryzen 7 9800X3D on Best/Ultra: 274 fps at 1440p, 365 fps at 1080p and 146.8 fps at 4K (Notebookcheck): «Lies of P 365 274 146.8»",
+      "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5080-Benchmarks-and-Specs.935679.0.html"
+    },
+    {
+      "text": "An RTX 4080 with an i9-13900K at 1440p on Best got 230 fps, with a 1% low of 164.8 fps (Notebookcheck): «2560x1440 Best Preset NVIDIA GeForce RTX 4080, i9-13900K Desktop-PC Asus ROG Strix Z790-F 230 (128.3 min , 141.3 P0.1 , 164.8 P1 ) fps»",
+      "url": "https://www.notebookcheck.net/Lies-of-P-tech-review-Laptop-and-desktop-benchmarks.755590.0.html"
+    }
+  ]
+}

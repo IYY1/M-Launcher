@@ -1,0 +1,73 @@
+{
+  "name": "Haste",
+  "ids": {
+    "steam": "1796470"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "gpu",
+    "engine": "Unity",
+    "summary": "A fast 3D running game. It has DLSS, FSR and XeSS (we found their files in the game folder).",
+    "points": [
+      "A speed game: clear visibility and a steady frame rate matter most."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "180–240",
+      "confidence": "low",
+      "basis": "Estimate without measurement: a Unity game with a simple open world. Setting names here are generic because we didn't open the game's menus. Look for the closest option with the same meaning.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Graphics Quality",
+          "value": "Highest option",
+          "why": "Your GPU has room to spare in this game, so there's no reason to lower anything."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality or Off",
+          "why": "Turn it on only if the frame rate drops below 180."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "Steady 240",
+      "confidence": "low",
+      "basis": "Estimate from the same baseline.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Shadows / Particles",
+          "value": "Medium",
+          "why": "Lighter while you run fast."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "Keeps the frame rate steady."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "Adds delay between input and motion. In fast games it's best off."
+        }
+      ]
+    }
+  },
+  "anchors": []
+}

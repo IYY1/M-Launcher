@@ -1,0 +1,105 @@
+/* «السياسة» */
+.pol {
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.pol-lead {
+  margin: 0 0 16px;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 70ch;
+}
+
+.pol-card {
+  margin-bottom: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+.pol-card h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.pol-card p {
+  margin: 0 0 8px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 75ch;
+}
+
+.pol-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* «ما ندعم القرصنة» بارزة */
+.pol-piracy {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
+    var(--surface-2);
+}
+
+.pol-points {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.pol .sources-list {
+  margin-top: 6px;
+}
+
+/* اسم الرخصة جنب كل مشروع */
+.pol-lic {
+  margin-inline-start: 6px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-3);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.pol-notices {
+  margin-top: 10px;
+}
+
+/* رابط صغير تحت الرئيسية */
+.home-footer {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 26px 0 8px;
+  font-size: 12.5px;
+}
+
+.home-footer button {
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font: inherit;
+  cursor: pointer;
+}
+
+.home-footer button:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .sources-list li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

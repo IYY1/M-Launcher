@@ -1,0 +1,82 @@
+{
+  "name": "DEATHLOOP",
+  "ids": {},
+  "configPath": "%USERPROFILE%\\Saved Games\\Arkane Studios\\Deathloop\\base\\",
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "cpu",
+    "engine": "Void Engine",
+    "summary": "Without Ray Tracing it's light on your GPU. With Ray Tracing it becomes CPU-limited even with the strongest GPU.",
+    "points": [
+      "Its Ray Tracing is only for shadows and sunlight, and it makes the CPU the limit.",
+      "It has DLSS (we found its file in the game folder)."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "65–85",
+      "confidence": "medium",
+      "basis": "The measurement with Ray Tracing: 4080 Super = 60 and 4090 = 81, on an X3D CPU close to yours. Your GPU sits between them, and the upper limit comes from the CPU.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "The best look."
+        },
+        {
+          "name": "Ray Tracing (Sun Shadows / Ambient Occlusion)",
+          "value": "On",
+          "why": "Sharper sun shadows. This is what limits the frame rate."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "The measurement was with upscaling on."
+        },
+        {
+          "name": "NVIDIA Reflex",
+          "value": "On",
+          "why": "Reduces latency, important in a shooter."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "140–200",
+      "confidence": "low",
+      "basis": "Inference: without Ray Tracing the CPU load drops a lot. There's an aggregate figure of 162 for the RTX 4080 but it doesn't state the settings, so it wasn't used.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "This is what makes the frame rate CPU-limited."
+        },
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "Without Ray Tracing the GPU can handle the highest."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "Leaves headroom for the GPU."
+        },
+        {
+          "name": "NVIDIA Reflex",
+          "value": "On + Boost",
+          "why": "Lowest latency."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "At 1440p with RTX Direct Lighting: the RTX 4090 got 81 fps and the RTX 4080 Super got 60 fps (TechSpot): «At 1440p with RTX Direct Lighting enabled, the RTX 4090 is only averaging 81 fps, while the 4080 Super averaged just 60 fps.»",
+      "url": "https://www.techspot.com/review/2890-amd-ryzen-5-7600x3d/"
+    },
+    {
+      "text": "Without Ray Tracing the game is very light (an RX 6700 XT and RTX 2070 get 60 fps at 1440p), and ray tracing costs about 20% with no clear difference in play (TechPowerUp): «Ray tracing roughly adds a 20% performance hit on top of that, definitely not worth it for no visible difference (during gameplay). 1440p at 60 FPS is in reach for the Radeon RX 6700 XT and GeForce RTX 2070, and fluid 4K gaming is available with the RX 6800 XT and Radeon RTX 3080.»",
+      "url": "https://www.techpowerup.com/review/deathloop-benchmark-test-performance-analysis/6.html"
+    }
+  ]
+}

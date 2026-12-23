@@ -1,0 +1,195 @@
+{
+  "name": "Cyberpunk 2077",
+  "ids": {
+    "steam": "1091500",
+    "gog": "1423049311"
+  },
+  "configPath": "%LOCALAPPDATA%\\CD Projekt Red\\Cyberpunk 2077",
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "gpu",
+    "engine": "REDengine 4",
+    "summary": "تحسينها زين وتتدرج بشكل واسع: من 150 فريم بدون Ray Tracing إلى لعبة تركّع أقوى كرت مع Path Tracing.",
+    "points": [
+      "الفرق كله في تتبع الأشعة. بدون Ray Tracing كرتك يمشيها براحة، ومع Path Tracing تنزل الفريمات الحقيقية للنص أو أقل.",
+      "بدون Ray Tracing المعالج هو اللي يحد الفريمات مو الكرت: القياس على 1440p طلع نفس الرقم تقريباً مع DLSS وبدونه (148 و 147).",
+      "توليد الفريمات (Frame Generation) يرفع الرقم اللي تشوفه، بس الإحساس بالتحكم يبقى على الفريمات الحقيقية. استخدمه إذا الحقيقية فوق 60.",
+      "أربع إعدادات هي اللي تاكل الفريمات بدون فرق واضح في الشكل: الضباب، الغيوم، الانعكاسات، والمرايا."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "120–150 مع توليد الفريمات (الحقيقية 65–80)",
+      "confidence": "medium",
+      "basis": "محسوب من قياس RTX 4090 على 4K مع Path Tracing و DLSS و Frame Generation (81.6 فريم). كرتك أضعف منه شوي، بس 1440p فيها أقل من نص بكسلات 4K. ما لقيت قياس مباشر لكرتك بهالإعدادات.",
+      "settings": [
+        {
+          "name": "Quick Preset",
+          "value": "Ray Tracing: Overdrive",
+          "why": "يشغل Path Tracing: كل الإضاءة تنحسب مثل الضوء الحقيقي. هذا أحلى شكل للعبة."
+        },
+        {
+          "name": "DLSS Super Resolution",
+          "value": "Quality",
+          "why": "بدونه Path Tracing ما ينلعب. على 1440p الصورة تبقى نظيفة."
+        },
+        {
+          "name": "DLSS Ray Reconstruction",
+          "value": "On",
+          "why": "ينظف تشويش الإضاءة اللي يطلع مع Path Tracing."
+        },
+        {
+          "name": "DLSS Frame Generation",
+          "value": "On (2x)",
+          "why": "يضاعف الفريمات المعروضة. الحقيقية تبقى 65–80، وهذي تكفي للعبة قصة."
+        },
+        {
+          "name": "Texture Quality",
+          "value": "High",
+          "why": "كرتك فيه 16 جيجا، وهذا أعلى خيار."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "160–190 حقيقية، و 240 مع توليد الفريمات",
+      "confidence": "medium",
+      "basis": "القياس على كرتك بإعدادات Ultra هو 148.6 فريم، والمعالج هو الحد هناك. تنزيل الأربع إعدادات يخفف عن الكرت، فالزيادة تعتمد على معالجك. الرقم فوق 150 استنتاج مو قياس.",
+      "settings": [
+        {
+          "name": "Quick Preset",
+          "value": "Ultra",
+          "why": "الأساس اللي انقاس عليه كرتك."
+        },
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "أثقل شي في اللعبة، وهو أول شي ينطفي للفريمات."
+        },
+        {
+          "name": "Volumetric Fog / Volumetric Clouds",
+          "value": "Medium",
+          "why": "من الأربع إعدادات اللي تاكل الفريمات بدون فرق واضح."
+        },
+        {
+          "name": "Screen Space Reflections / Mirrors",
+          "value": "Medium",
+          "why": "الاثنين الباقيين من الأربع."
+        },
+        {
+          "name": "Crowd Density",
+          "value": "Medium",
+          "why": "يخفف عن المعالج في وسط المدينة، وهو اللي يحد فريماتك في هالوضع."
+        },
+        {
+          "name": "DLSS Frame Generation",
+          "value": "On إذا تبي 240",
+          "why": "معالجك ما يوصل 240 فريم حقيقية في هاللعبة. هذي الطريقة الوحيدة تملأ فيها شاشتك."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "قياس مباشر لـ RTX 5080 على 1440p بإعدادات Ultra بدون Ray Tracing: 148.61 فريم، ومع DLSS Quality: 147.3 فريم (BabelTechReviews): «Cyberpunk 2077 Ultra 186.38 148.61 125.8 124.6 118 48.2 63 52.5 67.8 79.2 90.4 66.7 80.5 89.5 Cyberpunk 2077 + DLSS 2 Quality 205.6 147.3»",
+      "url": "https://babeltechreviews.com/rtx-5080-founders-edition-review/4"
+    },
+    {
+      "text": "قياس ثانٍ لـ RTX 5080 مع Ryzen 7 9800X3D على 1440p Ultra: 152 فريم، وعلى 1080p Ultra: 196 فريم (Notebookcheck): «Cyberpunk 2077 196 152 72»",
+      "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5080-Benchmarks-and-Specs.935679.0.html"
+    },
+    {
+      "text": "تنزيل الضباب والغيوم والانعكاسات والمرايا إلى Medium رفع الفريمات 36% على RX 7900 XT بدون فرق يذكر في الشكل (OC3D): «By setting Volumetric Fog to Medium, Volumetric Clouds to Medium, Screen Space Reflections (SSR) to Medium, and Mirrors to Medium, gamers can achieve significant performance gains in all areas of Cyberpunk 2077. Below, with an AMD RX 7900 XT, we achieved 36% performance gains with these settings changes»",
+      "url": "https://overclock3d.net/reviews/software/cyberpunk-2077-phantom-liberty-pc-performance-review-and-optimisation-guide/6/"
+    },
+    {
+      "text": "Path Tracing (RT Overdrive) على 4K ارتفع من 22.6 فريم إلى 81.6 فريم مع DLSS Quality و Frame Generation (OC3D): «Framerates are boosted from an average of 22.6 FPS in RT overdrive mode at 4K to 81.6. That’s a crazy 3.6x performance gain.»",
+      "url": "https://overclock3d.net/reviews/software/cyberpunk-2077-phantom-liberty-pc-performance-review-and-optimisation-guide/7/"
+    }
+  ],
+  "source": {
+    "name": "OC3D",
+    "title": "Cyberpunk 2077 Phantom Liberty PC Performance Review and Optimisation Guide",
+    "url": "https://overclock3d.net/reviews/software/cyberpunk-2077-phantom-liberty-pc-performance-review-and-optimisation-guide/6/",
+    "date": "2023-09-30",
+    "testedOn": "اختبار داخلي عندهم على AMD RX 7900 XT، واختبار Ray Tracing و DLSS على RTX 4090"
+  },
+  "settings": [
+    {
+      "name": "Quick Preset",
+      "menu": "Graphics",
+      "value": "Ultra",
+      "what": "يضبط كل إعدادات الرسم مرة وحدة.",
+      "why": "المصدر بدأ من Ultra (بدون Ray Tracing) كأساس، ثم نزّل الأربع إعدادات اللي تحت.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Ray Tracing",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "إضاءة وانعكاسات تنحسب مثل الضوء الحقيقي. أثقل شي في اللعبة.",
+      "why": "المصدر يقول: إذا تحتاج فريمات أكثر فهذا أول إعداد تطفيه، واللعبة شكلها حلو بدونه.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Volumetric Fog",
+      "menu": "Graphics",
+      "value": "Medium",
+      "what": "دقة الضباب والدخان وأشعة الضوء اللي تمر فيهم.",
+      "why": "واحد من أربع إعدادات نزّلها المصدر. الأربعة مع بعض رفعوا الفريمات 36% على RX 7900 XT، والفرق في الشكل بسيط.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Volumetric Clouds",
+      "menu": "Graphics",
+      "value": "Medium",
+      "what": "تفاصيل الغيوم في السماء.",
+      "why": "واحد من الأربع إعدادات اللي رفعوا الفريمات 36% مع بعض.",
+      "impact": "medium"
+    },
+    {
+      "name": "Screen Space Reflections (SSR)",
+      "menu": "Graphics",
+      "value": "Medium",
+      "what": "انعكاسات الأرض المبلولة والزجاج. تنشاف كثير في المدينة بالليل.",
+      "why": "واحد من الأربع إعدادات اللي رفعوا الفريمات 36% مع بعض.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Mirrors",
+      "menu": "Graphics",
+      "value": "Medium",
+      "what": "دقة الصورة اللي تطلع في المرايا.",
+      "why": "واحد من الأربع إعدادات اللي رفعوا الفريمات 36% مع بعض.",
+      "impact": "medium"
+    },
+    {
+      "name": "Path Tracing (RT Overdrive)",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "يحسب كل الإضاءة بالكامل مثل الضوء الحقيقي. أحلى شكل ممكن.",
+      "why": {
+        "low": "المصدر يقول إنه أثقل من إن أغلب الناس يستخدمونه.",
+        "mid": "المصدر يقول إنه أثقل من إن أغلب الناس يستخدمونه.",
+        "high": "المصدر يقول إنه يحتاج كرت RTX 40 أو أحدث مع DLSS و Frame Generation عشان يمشي زين. على RTX 4090 بدقة 4K طلع 22.6 فريم بدونهم و 81.6 معهم. كرتك من هالفئة، فإذا تبي تجربه شغّل الإعداد اللي تحت معه."
+      },
+      "impact": "heavy"
+    },
+    {
+      "name": "DLSS Super Resolution + Frame Generation",
+      "menu": "Graphics",
+      "value": {
+        "low": "Off",
+        "mid": "Off",
+        "high": "Quality + On (مع Ray Tracing بس)"
+      },
+      "what": "الأول يرسم بدقة أقل ويكبّر الصورة، والثاني يولّد فريمات إضافية. الاثنين يرفعون الفريمات.",
+      "why": {
+        "low": "Frame Generation يحتاج كرت RTX 40 أو أحدث. للفريمات الزيادة المصدر ذكر FSR 2.1 كبديل يشتغل على أي كرت.",
+        "mid": "Frame Generation يحتاج كرت RTX 40 أو أحدث. للفريمات الزيادة المصدر ذكر FSR 2.1 كبديل يشتغل على أي كرت.",
+        "high": "المصدر قاسهم مع Path Tracing على RTX 4090 بدقة 4K: الفريمات تضاعفت 3.6 مرات (من 22.6 إلى 81.6)."
+      },
+      "impact": "heavy"
+    }
+  ]
+}

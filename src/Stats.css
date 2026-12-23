@@ -1,0 +1,916 @@
+/* ---------- صفحة الإحصائيات ---------- */
+
+.st {
+  overflow-y: auto;
+  padding: 2px 4px 32px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  animation: gp-in 0.25s ease;
+}
+
+.st-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0 18px;
+}
+
+.st-head h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.st-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.st-back:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.st-back svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[dir="rtl"] .st-back svg {
+  transform: scaleX(-1);
+}
+
+.st-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.st-tile {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(19, 23, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.st-tile span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+.st-tile strong {
+  display: block;
+  margin: 6px 0 2px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.st-tile small {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.st-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+  align-items: start;
+}
+
+.st-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(19, 23, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  min-width: 0;
+}
+
+.st-wide {
+  grid-column: 1 / -1;
+}
+
+.st-card h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.st-card h3 small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.st-note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+/* الأشرطة الأفقية */
+.st-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.st-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.st-bar-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.st-bar-row.plain {
+  cursor: default;
+}
+
+.st-bar-row.plain .st-bar-name {
+  flex: 0 0 64px;
+  font-weight: 600;
+}
+
+.st-bar-row.plain .st-bar-track {
+  flex: 1;
+}
+
+.st-thumb {
+  flex: 0 0 28px;
+  height: 42px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #1a1f2d;
+}
+
+.st-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.st-thumb .nh-poster-fallback {
+  font-size: 0;
+  padding: 0;
+}
+
+.st-bar-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.st-bar-name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.st-bar-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.st-bar-value {
+  flex: 0 0 auto;
+  min-width: 52px;
+  text-align: end;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* أعمدة الأيام */
+.st-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.st-tip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-height: 22px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.st-tip strong {
+  color: var(--text);
+}
+
+.st-tip span {
+  color: var(--text-2);
+}
+
+.st-tip .st-tip-hint {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.st-plot {
+  position: relative;
+  height: 180px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding-inline-start: 34px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.st-gridline {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+
+.st-gridline i {
+  position: absolute;
+  inset-inline-start: 0;
+  top: -8px;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.st-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+}
+
+.st-col:hover,
+.st-col.active {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.st-col-bar {
+  width: min(28px, 70%);
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+  transition: filter 0.15s;
+}
+
+.st-col.active .st-col-bar {
+  filter: brightness(1.25);
+}
+
+.st-axis {
+  display: flex;
+  gap: 8px;
+  padding-inline-start: 34px;
+}
+
+.st-axis span {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .st-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .st-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* الأكثر لعباً في Steam داخل صفحة الإحصائيات */
+.st-top {
+  margin-top: 22px;
+}
+
+/* الأكثر لعباً في Steam: قائمة بعمودين داخل البطاقة */
+.st-top-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.st-rank {
+  flex: 0 0 22px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.st-thumb.wide {
+  flex: 0 0 74px;
+  height: 34px;
+}
+
+.st-thumb.wide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.st-mine {
+  margin-inline-start: 8px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.st-bar-value small {
+  margin-inline-start: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.st-up {
+  color: #4ade80;
+}
+
+.st-down {
+  color: #f87171;
+}
+
+@media (max-width: 900px) {
+  .st-top-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* زر «سنتك في الألعاب» */
+.st-wrapped {
+  margin-inline-start: auto;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b3df5, #e0457b);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(224, 69, 123, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.st-wrapped:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(224, 69, 123, 0.42);
+}
+
+
+/* ═════════ مستوى ونقاط الكؤوس (بأسلوب بلايستيشن 1–999) ═════════ */
+.st-trophy-card {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background:
+    radial-gradient(500px 220px at 85% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%),
+    var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+}
+
+.st-trophy-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.st-level-crest {
+  width: 78px;
+  height: 78px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.st-level-crest small {
+  font-size: 10.5px;
+  font-weight: 800;
+  opacity: 0.85;
+  letter-spacing: 0.05em;
+}
+
+.st-level-crest strong {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-level-crest.rank-bronze {
+  background: linear-gradient(145deg, #9a5825, #572d10);
+  color: #fde8cc;
+  border: 1px solid rgba(208, 138, 78, 0.35);
+}
+
+.st-level-crest.rank-silver {
+  background: linear-gradient(145deg, #b8c7dc, #4c5c74);
+  color: #ffffff;
+  border: 1px solid rgba(226, 234, 246, 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 18px rgba(211, 223, 240, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.st-level-crest.rank-gold {
+  background: linear-gradient(145deg, #ffd44d, #b4690e 58%, #5e3104);
+  color: #fffdf0;
+  border: 1.5px solid rgba(255, 232, 130, 0.72);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), 0 0 26px rgba(255, 204, 64, 0.38), inset 0 1px 0 rgba(255, 252, 220, 0.55);
+}
+
+.st-level-crest.rank-platinum {
+  background:
+    radial-gradient(100% 100% at 25% 20%, rgba(169, 220, 255, 0.55), transparent 60%),
+    linear-gradient(145deg, #2563eb, #6d28d9 55%, #0f172a);
+  color: #ffffff;
+  border: 1.5px solid rgba(186, 230, 253, 0.85);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.55),
+    0 0 32px rgba(158, 220, 255, 0.48),
+    0 0 54px rgba(192, 132, 252, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.st-trophy-info {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.st-trophy-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.st-trophy-title h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.st-rank-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.st-rank-pill.rank-bronze { background: rgba(180, 83, 9, 0.25); color: #fcd34d; }
+.st-rank-pill.rank-silver { background: rgba(148, 163, 184, 0.25); color: #e2e8f0; }
+.st-rank-pill.rank-gold { background: rgba(245, 158, 11, 0.25); color: #fde047; }
+.st-rank-pill.rank-platinum { background: rgba(56, 189, 248, 0.25); color: #bae6fd; }
+
+.st-trophy-pts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.st-trophy-pts strong {
+  color: var(--text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-trophy-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.st-trophy-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.st-trophy-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.4s ease;
+}
+
+.st-trophy-bar-wrap small {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.st-trophy-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.st-tc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.st-tc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 2px;
+}
+
+.st-tc-icon .to-cup {
+  width: 100%;
+  height: 100%;
+}
+
+.st-tc b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.st-tc span { font-size: 11.5px; color: var(--text-3); font-weight: 600; }
+
+/* برونز: بسيط وهادئ */
+.st-tc.bronze {
+  border-color: rgba(199, 131, 73, 0.22);
+  background: rgba(199, 131, 73, 0.035);
+}
+.st-tc.bronze .st-tc-icon { width: 26px; height: 26px; opacity: 0.92; }
+
+/* فضة: مصقول بلمعة كروم ناعمة */
+.st-tc.silver {
+  border-color: rgba(214, 226, 242, 0.32);
+  background: linear-gradient(160deg, rgba(214, 226, 242, 0.1), rgba(255, 255, 255, 0.025));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.st-tc.silver .st-tc-icon { width: 31px; height: 31px; filter: drop-shadow(0 0 8px rgba(214, 226, 242, 0.35)); }
+.st-tc.silver b { color: #edf3fb; }
+
+/* ذهب: فخم بوهج دافئ وإطار ذهبي */
+.st-tc.gold {
+  border-color: rgba(255, 212, 77, 0.46);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 212, 77, 0.18), transparent 65%),
+    rgba(255, 204, 51, 0.05);
+  box-shadow: 0 6px 20px rgba(255, 196, 42, 0.14), inset 0 1px 0 rgba(255, 244, 190, 0.28);
+}
+.st-tc.gold .st-tc-icon { width: 35px; height: 35px; filter: drop-shadow(0 0 11px rgba(255, 212, 77, 0.55)); }
+.st-tc.gold b { color: #ffe380; }
+.st-tc.gold span { color: #e8cd7a; }
+
+/* بلاتينيوم: هيبة استثنائية وبريق منشوري */
+.st-tc.plat {
+  border-color: rgba(158, 220, 255, 0.62);
+  background:
+    radial-gradient(110% 90% at 50% 0%, rgba(158, 220, 255, 0.26), transparent 62%),
+    radial-gradient(90% 80% at 85% 100%, rgba(224, 179, 255, 0.2), transparent 65%),
+    rgba(16, 22, 46, 0.72);
+  box-shadow:
+    0 8px 26px rgba(130, 196, 255, 0.24),
+    0 0 28px rgba(196, 148, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.st-tc.plat .st-tc-icon { width: 40px; height: 40px; filter: drop-shadow(0 0 14px rgba(158, 220, 255, 0.75)); }
+.st-tc.plat b {
+  font-size: 22px;
+  background: linear-gradient(90deg, #ffffff, #a9dcff 48%, #e3b8ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.st-tc.plat span { color: #cdeaff; }
+
+.st-plat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #bae6fd;
+  margin-inline-end: 4px;
+}
+
+.st-plat-mini {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+
+.st-plat-mini .to-cup {
+  width: 100%;
+  height: 100%;
+}
+
+/* ═════════ خزانة البلاتينيوم + قريب تجيب البلاتينيوم ═════════ */
+.st-cabinet,
+.st-closest {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.st-cabinet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.st-cabinet-head small {
+  font-size: 11.5px;
+  color: var(--text-3);
+}
+
+.st-closest-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.st-cabinet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 10px;
+}
+
+.st-cab-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  border: 1px solid rgba(186, 224, 255, 0.28);
+  background:
+    radial-gradient(120% 140% at 0% 50%, rgba(168, 212, 255, 0.14), transparent 60%),
+    rgba(14, 19, 34, 0.72);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.st-cab-card:hover:not(.static) {
+  transform: translateY(-2px);
+  border-color: rgba(206, 234, 255, 0.65);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 22px rgba(168, 212, 255, 0.22);
+}
+
+.st-cab-card.static {
+  cursor: default;
+}
+
+.st-cab-art {
+  position: relative;
+  width: 44px;
+  height: 58px;
+  border-radius: 8px;
+  overflow: visible;
+  flex: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 0 1.5px rgba(206, 234, 255, 0.45);
+}
+
+.st-cab-art img,
+.st-cab-blank {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 800;
+}
+
+.st-cab-seal {
+  position: absolute;
+  inset-inline-end: -7px;
+  bottom: -6px;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+}
+
+.st-cab-seal .to-cup {
+  width: 100%;
+  height: 100%;
+}
+
+.st-cab-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-cab-title {
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: linear-gradient(90deg, #ffffff, #cce6ff 70%, #e4d4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.st-cab-game {
+  font-size: 11.5px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-cab-meta small {
+  font-size: 11px;
+  color: #a9d2fa;
+  font-weight: 600;
+}
+
+.st-closest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.st-cl-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid rgba(253, 224, 71, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.st-cl-card:hover:not(.static) {
+  transform: translateY(-1px);
+  border-color: rgba(253, 224, 71, 0.52);
+  background: rgba(253, 224, 71, 0.06);
+}
+
+.st-cl-card.static {
+  cursor: default;
+}
+
+.st-cl-art {
+  width: 36px;
+  height: 48px;
+  border-radius: 7px;
+  overflow: hidden;
+  flex: none;
+}
+
+.st-cl-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.st-cl-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.st-cl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.st-cl-top strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-cl-left {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(250, 204, 21, 0.16);
+  color: #fde68a;
+}
+
+.st-cl-bar {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.st-cl-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f59e0b, #fde047);
+}
+
+.st-cl-body small {
+  font-size: 11px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 680px) {
+  .st-trophy-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

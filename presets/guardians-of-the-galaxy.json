@@ -1,0 +1,67 @@
+{
+  "name": "Marvel's Guardians of the Galaxy",
+  "ids": {},
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "cpu",
+    "engine": "Dawn Engine",
+    "summary": "تحسينها زين، وعلى 1440p مع كرت قوي المعالج هو الحد. Ray Tracing فيها للانعكاسات ويستاهل يتشغل.",
+    "points": [
+      "بدون Ray Tracing الكرت فاضي، فتشغيله ما ياخذ منك كثير.",
+      "فيها DLSS (لقينا ملفه في مجلد اللعبة)."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "100–140",
+      "confidence": "low",
+      "basis": "استنتاج: بدون Ray Tracing الكروت القوية توقف عند حد المعالج (113 مع معالج أقدم من معالجك بكثير). Ray Tracing ينقص الفريمات، و DLSS يرجع جزء منها. ما لقيت رقم مع Ray Tracing لكرت قريب.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "أعلى شكل."
+        },
+        {
+          "name": "Ray Traced Reflections",
+          "value": "Ultra",
+          "why": "أكثر شي يحسن الشكل في هاللعبة."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "يعوض ثقل Ray Tracing."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "140–180",
+      "confidence": "low",
+      "basis": "استنتاج: بدون Ray Tracing الحد هو المعالج. معالجك أقوى بكثير من 9900K اللي انقاس عليه 113، فالرقم أعلى.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "بدونه الكرت ما يكون الحد."
+        },
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "تنزيله ما يرفع الفريمات، لأن المعالج هو الحد."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "الصورة أوضح وأنت تتحرك بسرعة."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "على 1440p بإعدادات Ultra بدون Ray Tracing مع i9-9900K: كرت RTX 3090 جاب 113 فريم وكرت RTX 3080 جاب 110 فريم، مما يثبت إن الكروت القوية توقف عند حد المعالج (Notebookcheck): «2560x1440 Ultra Preset NVIDIA GeForce RTX 3090, i9-9900K MSI GeForce RTX 3090 Suprim X 113 (71 min ) fps»",
+      "url": "https://www.notebookcheck.net/Guardians-of-the-Galaxy-Performance-Analysis.576334.0.html"
+    }
+  ]
+}

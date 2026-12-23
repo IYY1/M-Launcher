@@ -1,0 +1,73 @@
+{
+  "name": "Dead by Daylight",
+  "ids": {
+    "steam": "381210"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "balanced",
+    "engine": "Unreal Engine",
+    "summary": "The game itself is capped at 120 fps, so your 240Hz screen doesn't benefit here, whatever your PC.",
+    "points": [
+      "The 120 cap is from the game. Players who unlocked it through Engine.ini said the physics broke, so don't unlock it.",
+      "A player with an RTX 4080 at 1440p said turning off FSR removed most of the stutter."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "120 (game's cap)",
+      "confidence": "high",
+      "basis": "The cap comes from the game itself, not your PC. Your GPU easily reaches 120 on the highest settings.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Ultra",
+          "why": "Your GPU handles it, and the frame rate is capped anyway."
+        },
+        {
+          "name": "Resolution Scale",
+          "value": "100%",
+          "why": "Native resolution."
+        },
+        {
+          "name": "FSR",
+          "value": "Off",
+          "why": "Players found it causes stutter, and you don't need it."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "Steady 120",
+      "confidence": "high",
+      "basis": "Same cap. The difference here is lower latency, not a higher frame rate.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Ultra",
+          "why": "Lowering them won't raise the frame rate above 120."
+        },
+        {
+          "name": "FSR",
+          "value": "Off",
+          "why": "Removes the stutter according to players' experience."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "Lowest latency."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "The game is capped at 120 fps even on 240Hz screens (official game forum): «I've been using a 240hz monitor since I game and never had problems in any game. But in dbd, I only have 120fps max.»",
+      "url": "https://forums.bhvr.com/dead-by-daylight/discussion/352125/can-i-somehow-go-above-120fps"
+    },
+    {
+      "text": "The highest frame limit option in the game's menus is 120 fps (PCGamingWiki): «120 FPS options added in patch 7.2.0.»",
+      "url": "https://www.pcgamingwiki.com/wiki/Dead_by_Daylight"
+    }
+  ]
+}

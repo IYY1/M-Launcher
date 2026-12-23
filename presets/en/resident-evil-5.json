@@ -1,0 +1,79 @@
+{
+  "name": "Resident Evil 5",
+  "ids": {
+    "steam": "21690"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "balanced",
+    "engine": "MT Framework",
+    "summary": "A 2009 game that's very light on your PC, but officially capped at 120 fps, and above 30/60 fps some bosses and QTEs break without a fix mod.",
+    "points": [
+      "The game is capped at 120 fps in its official settings (it only goes higher with the RE5Fix mod).",
+      "Important: PCGamingWiki documents that playing above 30/60 fps without RE5Fix breaks the chapter 5-2 flamethrower boss fight and some QTE prompts."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "120 (official game cap)",
+      "confidence": "high",
+      "basis": "The cap comes from the game itself (120 fps according to PCGamingWiki). Your RTX 5080 runs a 2009 game with the highest anti-aliasing (MSAA 8x) almost idle.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution."
+        },
+        {
+          "name": "Anti-Aliasing",
+          "value": "8x (MSAA)",
+          "why": "The highest anti-aliasing, and the GPU handles it easily."
+        },
+        {
+          "name": "Frame Rate",
+          "value": "Variable (reaches 120)",
+          "why": "The game's highest official cap; if the 5-2 boss gets stuck for you, lower it temporarily to 30 or install RE5Fix."
+        },
+        {
+          "name": "Overall Quality",
+          "value": "High",
+          "why": "The highest option in the game."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "Steady 120 (official game cap)",
+      "confidence": "high",
+      "basis": "Same game cap (120 fps).",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution."
+        },
+        {
+          "name": "Anti-Aliasing",
+          "value": "8x (MSAA)",
+          "why": "Doesn't cost a single frame on your GPU."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "Lowest mouse latency."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer view while turning."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "The game is officially capped at 120 fps, and above 30 fps some boss fights and physics may break without RE5Fix (PCGamingWiki): «Capped at 120 FPS (use RE5Fix to uncap). Frame rates above 30 FPS may break certain boss fights, collision detection, enemy pathfinding, and more.»",
+      "url": "https://www.pcgamingwiki.com/wiki/Resident_Evil_5"
+    }
+  ]
+}

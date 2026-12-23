@@ -1,0 +1,90 @@
+{
+  "name": "CONTROL Resonant",
+  "ids": {
+    "steam": "3669870"
+  },
+  "configPath": "%LOCALAPPDATA%\\Remedy\\CONTROLResonant\\renderer.ini",
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "gpu",
+    "engine": "Northlight",
+    "summary": "One of the heaviest games on the GPU: even yours doesn't reach 60 at native 1440p with Ray Tracing. DLSS and frame generation are a must.",
+    "points": [
+      "Without Ray Tracing it still looks good, so turning it off doesn't ruin the game.",
+      "It has DLSS 4.5 and Multi Frame Generation for RTX 50 cards, and yours is one of them.",
+      "With Multi Frame Generation, Tom's Hardware found latency stays acceptable on cards weaker than yours."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "150–200 with frame generation (real 50–65 with DLSS Quality)",
+      "confidence": "medium",
+      "basis": "Tom's Hardware's test of the RTX 5080 at 1440p with native Ray Tracing showed the card just under 60 fps; with DLSS Quality the real frame rate rises to around 50–65, and Multi Frame Generation 4X raises the displayed rate to 150–200.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Path Tracing / High",
+          "why": "The best lighting and reflections, as the game was designed."
+        },
+        {
+          "name": "DLSS Super Resolution",
+          "value": "Quality",
+          "why": "A must, because the RTX 5080 doesn't reach 60 fps at native resolution with Ray Tracing."
+        },
+        {
+          "name": "DLSS Ray Reconstruction",
+          "value": "On",
+          "why": "Cleans up noise in lighting and reflections."
+        },
+        {
+          "name": "DLSS Multi Frame Generation",
+          "value": "4X",
+          "why": "Raises displayed frames close to your screen's limit with acceptable latency."
+        },
+        {
+          "name": "NVIDIA Reflex",
+          "value": "On",
+          "why": "Reduces the extra latency frame generation adds."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "110–140 real, and 180–230 with 2X frame generation",
+      "confidence": "medium",
+      "basis": "Calculated from Tom's Hardware's test without Ray Tracing (where the RTX 5060 Ti gets about 60 fps and your RTX 5080 is about twice as fast at 1440p in the GPU table), with DLSS Quality.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "The biggest frame rate gain, and Tom's Hardware confirms the game still looks excellent without Ray Tracing."
+        },
+        {
+          "name": "DLSS Super Resolution",
+          "value": "Quality",
+          "why": "Comfortably raises the real frame rate above 110."
+        },
+        {
+          "name": "DLSS Frame Generation",
+          "value": "2X",
+          "why": "Raises the frame rate close to 240 with less latency than multi-frame generation."
+        },
+        {
+          "name": "NVIDIA Reflex",
+          "value": "On + Boost",
+          "why": "Lowest possible latency."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "At 1440p with native Ray Tracing, even the RTX 5080 doesn't average 60 fps, so DLSS and frame generation are a must (Tom's Hardware, with a Ryzen 7 9800X3D): «At 1440p, even the RTX 5080 isn’t quite enough to manage a 60 FPS average, and at 4K, not even the RTX 5090 can conquer Control Resonant with these settings. Oof. These results mean that upscaling and frame generation will be mandatory»",
+      "url": "https://www.tomshardware.com/video-games/pc-gaming/control-resonant-pc-performance-tested-28-gpus-take-us-back-to-the-oldest-house-and-a-warped-manhattan-cityscape"
+    },
+    {
+      "text": "Even without Ray Tracing the game is heavy and needs an RTX 5060 Ti or RX 9060 XT for 60 fps, and it supports DLSS 4.5 and Multi Frame Generation (Tom's Hardware): «for the full suite of DLSS 4.5 features: Super Resolution (aka upscaling), Ray Reconstruction, and Multi Frame Generation.»",
+      "url": "https://www.tomshardware.com/video-games/pc-gaming/control-resonant-pc-performance-tested-28-gpus-take-us-back-to-the-oldest-house-and-a-warped-manhattan-cityscape"
+    }
+  ]
+}

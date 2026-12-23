@@ -1,0 +1,90 @@
+{
+  "name": "Deadlock",
+  "ids": {
+    "steam": "1422450"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "cpu",
+    "engine": "Source 2",
+    "summary": "خفيفة على كرت الشاشة وتعتمد على المعالج، واللعبة لسا تحت التطوير فأداؤها يتغير مع كل تحديث.",
+    "points": [
+      "في أول المباراة الفريمات عالية جداً، وتنزل مع الوقت لما تكثر الوحدات والمؤثرات. القتالات الجماعية في آخر المباراة أثقل لحظة.",
+      "لأن الحد من المعالج، كرتك فاضي أغلب الوقت. تنزيل إعدادات الرسم يساعد شوي بس، وأغلب فايدته وضوح الرؤية.",
+      "اللعبة تتحدث كثير وما لها نسخة نهائية، فأي رقم هنا ممكن يتغير بعد تحديث."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "200–240، وفي القتالات الجماعية 160–200",
+      "confidence": "low",
+      "basis": "تقدير بدون قياس: اللعبة خفيفة على الكرت ومعالجك من أقوى معالجات الألعاب، والهبوط في القتالات الجماعية معروف عنها. ما لقيت قياس منشور على جهاز مثل جهازك. أسماء الإعدادات من المعرفة العامة باللعبة.",
+      "settings": [
+        {
+          "name": "Render Quality",
+          "value": "100%",
+          "why": "الدقة الأصلية. كرتك فاضي، فما فيه سبب تنزلها."
+        },
+        {
+          "name": "Texture Quality / Shadow Quality",
+          "value": "High",
+          "why": "كرتك يتحملهم بدون ما يأثرون على الفريمات."
+        },
+        {
+          "name": "Ambient Occlusion / Distance Field Shadows",
+          "value": "On",
+          "why": "يعطون عمق للمشهد."
+        },
+        {
+          "name": "Anti-Aliasing",
+          "value": "TAA",
+          "why": "صورة أنعم بالدقة الأصلية."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "230–240، وفي القتالات الجماعية 190–220",
+      "confidence": "low",
+      "basis": "تقدير بدون قياس. الزيادة عن وضع الجودة بسيطة لأن المعالج هو الحد.",
+      "settings": [
+        {
+          "name": "Shadow Quality",
+          "value": "Low",
+          "why": "الظلال من الأشياء القليلة اللي تخفف عن المعالج في هالمحرك."
+        },
+        {
+          "name": "Ambient Occlusion / Motion Blur / Depth of Field",
+          "value": "Off",
+          "why": "رؤية أوضح للأعداء، وحمل أقل."
+        },
+        {
+          "name": "Texture Quality",
+          "value": "High",
+          "why": "ما تأثر على الفريمات على كرتك."
+        },
+        {
+          "name": "Render Quality",
+          "value": "100%",
+          "why": "تنزيل الدقة ما يفيد، لأن الكرت مو هو الحد."
+        },
+        {
+          "name": "NVIDIA Reflex",
+          "value": "On",
+          "why": "أقل تأخير."
+        },
+        {
+          "name": "Max FPS",
+          "value": "237",
+          "why": "تحت معدل شاشتك بشوي، عشان G-Sync يبقى شغال وما يطلع تمزق في الصورة."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "اللعبة على Source 2 وفيها قفل فريمات منفصل للعب والقوائم (الافتراضي 400 فريم للعب و 120 للقوائم) مع دعم DLSS 4 (PCGamingWiki): «Separate framerate limiters for gameplay and menus are available (both default to 400 & 120 FPS respectively).»",
+      "url": "https://www.pcgamingwiki.com/wiki/Deadlock"
+    }
+  ]
+}

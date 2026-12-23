@@ -1,0 +1,78 @@
+{
+  "name": "Devil May Cry 5",
+  "ids": {
+    "steam": "601150"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "gpu",
+    "engine": "RE Engine",
+    "summary": "One of the lightest RE Engine games: a mid-range GPU from 2016 almost reaches 60 at 1440p, so your GPU produces several times your screen's limit.",
+    "points": [
+      "It has no DLSS or FSR. The only way to use your GPU's power is raising the internal resolution above 100%.",
+      "A fast action game: steady frame rate and latency matter more than looks."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "200–240",
+      "confidence": "medium",
+      "basis": "Calculated from TechPowerUp and OC3D measurements: an RTX 2070 runs 4K Ultra at 60+ fps, and your RTX 5080 is more than 3.7 times stronger than an RTX 2070 at 1440p, so even with a higher internal resolution (Resolution Scaling 150%) the frame rate stays between 200 and 240.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Ultra / High",
+          "why": "Your GPU easily handles the highest settings."
+        },
+        {
+          "name": "Resolution Scaling / Image Quality",
+          "value": "150%",
+          "why": "The game has no DLAA, so raising the internal resolution to 150% uses your GPU's power and gives a very sharp image."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "Steady 240",
+      "confidence": "medium",
+      "basis": "Calculated from the same measurement: at native 1440p (100% scaling) your GPU is 6–7 times stronger than the cards that get 60 fps (RX 580 / GTX 1060), so it holds at your screen's 240Hz limit.",
+      "settings": [
+        {
+          "name": "Resolution Scaling / Image Quality",
+          "value": "100%",
+          "why": "Native resolution, so the frame rate holds at 240."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "Reduces latency in a fast, combo-based action game."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        },
+        {
+          "name": "Depth of Field",
+          "value": "Off",
+          "why": "A clearer screen in combat."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "At 1440p the RX 580 and GTX 1060 sometimes dip below 60 and go above it with small tweaks (OC3D): «Cranking things up to 1440p we found that both our ASUS Strix RX 580 and GTX 1060 GPUs could dip below 60FPS, though both graphics cards go above 60FPS with a few minor settings adjustments.»",
+      "url": "https://overclock3d.net/reviews/software/devil-may-cry-5-pc-performance-review/9/"
+    },
+    {
+      "text": "TechPowerUp confirms 1440p only needs an RX 580 or GTX 1660 Ti/1070, and 4K Ultra runs on an RTX 2070 or GTX 1080 Ti: «If you're looking for 1440p gaming, you only need a RX 580 or GTX 1660 Ti/GTX 1070. Our most demanding resolution, 4K Ultra HD, is achievable with the RTX 2070, GTX 1080 Ti, and Radeon VII.»",
+      "url": "https://www.techpowerup.com/review/devil-may-cry-5-benchmark-performance-test/5.html"
+    }
+  ]
+}

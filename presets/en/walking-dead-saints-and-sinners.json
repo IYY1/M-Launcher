@@ -1,0 +1,60 @@
+{
+  "name": "The Walking Dead: Saints & Sinners",
+  "ids": {
+    "steam": "916840"
+  },
+  "configPath": "%LOCALAPPDATA%\\TWD\\Saved\\Config\\WindowsNoEditor\\",
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "gpu",
+    "engine": "Unreal Engine",
+    "summary": "A virtual reality (VR) game: the frame rate must hold at the headset's refresh rate, and any drop causes dizziness.",
+    "points": [
+      "The number that matters is your headset's refresh rate (90 or 120, for example), not 240.",
+      "Resolution is controlled more by SteamVR (Render Resolution) than by the game's menus."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "Your headset's refresh rate (90–120)",
+      "confidence": "low",
+      "basis": "Estimate: your GPU is one of the strongest for VR. No measurement found, and the number depends on the headset.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Highest option",
+          "why": "Your GPU handles it."
+        },
+        {
+          "name": "SteamVR Render Resolution",
+          "value": "130–150%",
+          "why": "A sharper image inside the headset. Lower it if you notice stutter."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "Steady at your headset's refresh rate",
+      "confidence": "low",
+      "basis": "Estimate: the goal is that the frame rate never drops below the headset's refresh rate.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "High",
+          "why": "Leaves GPU headroom in crowded scenes."
+        },
+        {
+          "name": "SteamVR Render Resolution",
+          "value": "100–110%",
+          "why": "Stability matters most in VR."
+        },
+        {
+          "name": "Shadows / Foliage",
+          "value": "Medium",
+          "why": "The heaviest things in open areas."
+        }
+      ]
+    }
+  },
+  "anchors": []
+}

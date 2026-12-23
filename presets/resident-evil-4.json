@@ -1,0 +1,181 @@
+{
+  "name": "Resident Evil 4",
+  "ids": {
+    "steam": "2050650"
+  },
+  "configPath": "<install>\\local_config.ini",
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "gpu",
+    "engine": "RE Engine",
+    "summary": "تحسينها ممتاز وخفيفة على المعالج. مشكلتها الوحيدة ذاكرة كرت الشاشة، وكرتك ما يتأثر فيها.",
+    "points": [
+      "إعداد Texture Quality يحجز ذاكرة أكثر من المكتوب عليه: خيار 8GB يستخدم قريب 15 جيجا. على كروت 12 جيجا وأقل اللعبة تطلع. كرتك 16 فما عليك.",
+      "Hair Strands أثقل إعداد بعد Ray Tracing، والفرق ينشاف بس في المشاهد القريبة.",
+      "FSR 2 فيها يغبّش الصورة، وما فيها DLSS رسمي. الأحسن تلعب بالدقة الأصلية."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "125–145",
+      "confidence": "high",
+      "basis": "القياس على كرتك بإعدادات Ultra مع Ray Tracing هو 142.6 فريم. نزّلت الحد الأدنى شوي لأن Hair Strands ممكن ما كان شغال في القياس.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "High",
+          "why": "في هاللعبة خفيف مقارنة بغيرها: ياخذ قريب 12% بس من فريمات كرتك."
+        },
+        {
+          "name": "Texture Quality",
+          "value": "High (8GB)",
+          "why": "أعلى خيار. يحتاج 16 جيجا ذاكرة كرت، وهذا اللي عندك."
+        },
+        {
+          "name": "Hair Strands",
+          "value": "High",
+          "why": "شعر الشخصيات يطلع طبيعي في المشاهد. ثقيل، بس عندك فريمات تكفي."
+        },
+        {
+          "name": "Mesh Quality / Shadow Quality",
+          "value": "Max",
+          "why": "كرتك يتحملهم على 1440p."
+        },
+        {
+          "name": "FidelityFX Super Resolution 2",
+          "value": "Off",
+          "why": "يغبّش الصورة، وما تحتاجه."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "190–220",
+      "confidence": "medium",
+      "basis": "القياس على كرتك بدون Ray Tracing هو 162.3 فريم. أضفت عليه الزيادة اللي قاسها OC3D من إطفاء الثلاث إعدادات (28.5%)، وهي مقاسة على كرت ثاني ودقة ثانية، فالنسبة عندك ممكن تختلف.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "أول شي ينطفي للفريمات."
+        },
+        {
+          "name": "Hair Strands",
+          "value": "Off",
+          "why": "أكبر رفعة فريمات بعد Ray Tracing، والفرق صعب تلاحظه وأنت تلعب."
+        },
+        {
+          "name": "Screen Space Reflections",
+          "value": "Off",
+          "why": "تطلّع أخطاء في الشكل في ألعاب هالمحرك، فإطفاؤها مكسب من الجهتين."
+        },
+        {
+          "name": "Volumetric Lighting",
+          "value": "Mid",
+          "why": "من الإعدادات اللي نزّلها الاختبار."
+        },
+        {
+          "name": "Texture Quality",
+          "value": "High (8GB)",
+          "why": "ما تأثر على الفريمات، بس على الذاكرة. خلها أعلى شي."
+        },
+        {
+          "name": "Motion Blur / Lens Distortion",
+          "value": "Off",
+          "why": "التصويب أوضح بدونهم."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "قياس مباشر لـ RTX 5080 على 1440p بإعدادات Ultra: 162.3 فريم، ومع Ray Tracing: 142.6 فريم (BabelTechReviews): «Resident Evil 4 Ultra 295.4 162.3 150.6 147.3 139.7 76.8 97 74.2 60.44 139.8 164.8 101 105.3 131 Resident Evil 4 Ultra + RT 244 142.6»",
+      "url": "https://babeltechreviews.com/rtx-5080-founders-edition-review/4"
+    },
+    {
+      "text": "قياس ثانٍ لـ RTX 5080 مع Ryzen 7 9800X3D على 1440p Ultra: 173.3 فريم، وعلى 1080p: 213 فريم، وعلى 4K: 104.2 فريم (Notebookcheck): «Resident Evil 4 Remake 213 173.3 104.2»",
+      "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5080-Benchmarks-and-Specs.935679.0.html"
+    },
+    {
+      "text": "إطفاء Ray Tracing و Hair Strands و Screen Space Reflections مع Volumetric Lighting على Medium رفع المتوسط 28.5% على RX 6800 XT بدقة 4K (OC3D): «With these settings, our average framerate at 4K with an RX 6800 XT rises from 77.6 (with RT off), to 99.7. That’s a 28.5% increase in performance with a minimal visual impact.»",
+      "url": "https://overclock3d.net/reviews/software/resident_evil_4_remake_pc_performance_review_and_optimisation_guide/8/"
+    }
+  ],
+  "source": {
+    "name": "OC3D",
+    "title": "Resident Evil 4 Remake PC Performance Review and Optimisation Guide",
+    "url": "https://overclock3d.net/reviews/software/resident_evil_4_remake_pc_performance_review_and_optimisation_guide/8/",
+    "date": "2023-03-27",
+    "testedOn": "اختبار داخلي عندهم على AMD RX 6800 XT بدقة 4K: المتوسط ارتفع من 77.6 إلى 99.7 فريم (28.5%)، وأقل الفريمات ارتفعت 40%"
+  },
+  "settings": [
+    {
+      "name": "Ray Tracing",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "انعكاسات تنحسب مثل الضوء الحقيقي.",
+      "why": {
+        "low": "المصدر: أول إعداد تطفيه. أخف من ألعاب ثانية بس لسا ياخذ كثير من كرت الشاشة والمعالج.",
+        "mid": "المصدر: أول إعداد تطفيه. وعلى كروت 8 جيجا تشغيله يجبرك تنزّل Texture Quality أكثر.",
+        "high": "المصدر: أول إعداد تطفيه للفريمات. وقال بعد إن كروت 16 جيجا وأكثر تشغل اللعبة على أعلى إعدادات بدون مشاكل ذاكرة، فتقدر تشغله لو تبي."
+      },
+      "impact": "heavy"
+    },
+    {
+      "name": "Screen Space Reflections",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "انعكاسات تقريبية. تشتغل بس لما Ray Tracing مطفي.",
+      "why": "المصدر: تطلّع أخطاء غريبة في الشكل في ألعاب هالمحرك، ومشاهد كثيرة شكلها أحلى بدونها.",
+      "impact": "medium"
+    },
+    {
+      "name": "Hair Strands",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "يرسم شعر الشخصيات شعرة شعرة بدل كتلة وحدة.",
+      "why": "المصدر: إطفاؤه يعطي رفعة فريمات كبيرة، والفرق على الأغلب ما تلاحظه لأن شعر Leon العادي شكله زين. تنزيله من High إلى Normal ما يفرق كثير، الفرق في إطفائه.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Volumetric Lighting",
+      "menu": "Graphics",
+      "value": "Medium",
+      "what": "أشعة الضوء اللي تمر في الضباب والغبار.",
+      "why": "من الإعدادات اللي غيّرها المصدر في إعداداته المحسّنة.",
+      "impact": "medium"
+    },
+    {
+      "name": "Lens Distortion / Chromatic Aberration",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "تأثيرات تقلد عدسة الكاميرا.",
+      "why": "المصدر: يغبّشون الصورة.",
+      "impact": "light"
+    },
+    {
+      "name": "Texture Quality",
+      "menu": "Graphics",
+      "value": {
+        "low": "نزّلها لين مؤشر الذاكرة ينزل تحت ذاكرة كرتك",
+        "mid": "High (2GB)",
+        "high": "High (8GB)"
+      },
+      "what": "حجم الذاكرة اللي اللعبة تحجزها للأسطح من كرت الشاشة.",
+      "why": {
+        "low": "المصدر: كروت 6 جيجا وأقل لازم تنزّلها كثير. استخدم مؤشر الذاكرة تحت يمين قائمة الرسم. لو تعديت ذاكرة كرتك اللعبة تطلع.",
+        "mid": "المصدر: كرت 8 جيجا ياخذ High (2GB) مع Ray Tracing مطفي، أو High (1GB) لو شغلته. وما تشوف فرق في الشكل بين 2GB و 8GB.",
+        "high": "المصدر: كروت 16 جيجا وأكثر تشغل أعلى خيار بدون مشاكل. هالخيار يستخدم قريب 15 جيجا فعلياً، واللعبة طلعت عندهم على كروت 12 جيجا وأقل."
+      },
+      "impact": "light"
+    },
+    {
+      "name": "FidelityFX Super Resolution 2",
+      "menu": "Graphics",
+      "value": "Off",
+      "what": "اللعبة ترسم الصورة بدقة أقل وتكبّرها، فترتفع الفريمات.",
+      "why": "المصدر: الصورة معه تطلع مغبشة مقارنة بالدقة الأصلية. شغّله بس إذا فريماتك ناقصة.",
+      "impact": "heavy"
+    }
+  ]
+}

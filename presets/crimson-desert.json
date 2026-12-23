@@ -1,0 +1,83 @@
+{
+  "name": "Crimson Desert",
+  "ids": {
+    "steam": "3321460"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "gpu",
+    "engine": "BlackSpace Engine",
+    "summary": "عالم مفتوح ثقيل على الكرت. فيها DLSS وتوليد الفريمات، وهم اللي يخلونها تنلعب براحة.",
+    "points": [
+      "Ray Reconstruction فيها يرفع الإضاءة لأعلى مستوى، فينزل الفريمات كثير.",
+      "فيها DLSS وتوليد الفريمات و XeSS (لقينا ملفاتهم في مجلد اللعبة)."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "100–115 حقيقية، و 180–210 مع توليد الفريمات",
+      "confidence": "high",
+      "basis": "مقاس مباشرة على RTX 5080 بدقة 1440p بإعدادات Ultra في مراجعة Notebookcheck والنتيجة 109.6 فريم حقيقية. مع تشغيل DLSS Frame Generation تتضاعف الفريمات المعروضة تقريباً.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "الإعدادات اللي انقاس عليها كرتك وجاب 109.6 فريم."
+        },
+        {
+          "name": "Ray Tracing",
+          "value": "On",
+          "why": "إضاءة أحلى في العالم المفتوح، وكرتك يتحملها مع DLSS."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "يعوض ثقل الإضاءة ويحافظ على نظافة الصورة على 1440p."
+        },
+        {
+          "name": "DLSS Frame Generation",
+          "value": "On",
+          "why": "يرفع الفريمات المعروضة لقريب 200، والفريمات الحقيقية فوق 100 فالإحساس ممتاز."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "125–145 حقيقية، و 210–240 مع توليد الفريمات",
+      "confidence": "medium",
+      "basis": "القياس المباشر على RTX 5080 بإعدادات Ultra هو 109.6 فريم على 1440p، وعلى High/Ultra مع تخفيف الظلال والضباب و DLSS Quality ترتفع الفريمات الحقيقية لقريب 125–145.",
+      "settings": [
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "أكبر رفعة فريمات حقيقية."
+        },
+        {
+          "name": "Shadows / Volumetric Fog",
+          "value": "Medium",
+          "why": "تخفف الحمل على الكرت في المناطق المفتوحة."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "يرفع الفريمات والصورة تبقى نظيفة."
+        },
+        {
+          "name": "DLSS Frame Generation",
+          "value": "On",
+          "why": "يوصل الفريمات المعروضة لحد شاشتك (240Hz)."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "قياس مباشر لـ RTX 5080 مع Ryzen 7 9800X3D في Crimson Desert: 143.8 فريم على 1080p Ultra، و 109.6 فريم على 1440p Ultra، و 68.1 فريم على 4K Ultra (Notebookcheck): «NVIDIA GeForce RTX 5080 221 166.6 162.1 143.8 109.6 68.1»",
+      "url": "https://www.notebookcheck.net/Open-world-hit-with-compromises-Crimson-Desert-in-review.1259707.0.html"
+    },
+    {
+      "text": "على 1440p بإعدادات Cinematic مع Ryzen 7 9800X3D: كرت RX 9070 XT سجل 86 فريم وكرت RTX 5070 سجل 75 فريم (TechSpot): «In Crimson Desert , the 9070 XT consistently leads the RTX 5070 by 13% to 22%. It delivers a comfortable 86 fps at 1440p using the Cinematic preset versus 75 fps for the RTX 5070»",
+      "url": "https://www.techspot.com/review/3168-geforce-rtx-5070-vs-radeon-rx-9070-xt/"
+    }
+  ]
+}

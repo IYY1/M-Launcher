@@ -1,0 +1,63 @@
+{
+  "name": "MIMESIS",
+  "ids": {
+    "steam": "2827200"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "gpu",
+    "engine": "Unity",
+    "summary": "A 3D co-op horror game on Unity, with fog and lighting that take from the GPU.",
+    "points": [
+      "Stutter in online games may come from the connection, not your PC."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "150–220",
+      "confidence": "low",
+      "basis": "Estimate without measurement: a Unity game with relatively heavy lighting. Setting names here are generic because we didn't open the game's menus. Look for the closest option with the same meaning.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Graphics Quality",
+          "value": "Highest option",
+          "why": "Your GPU has room to spare in this game, so there's no reason to lower anything."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "220–240",
+      "confidence": "low",
+      "basis": "Estimate from the same baseline.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Volumetric Fog / Shadows",
+          "value": "Medium",
+          "why": "The heaviest things in horror games."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        }
+      ]
+    }
+  },
+  "anchors": []
+}

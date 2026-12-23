@@ -1,0 +1,90 @@
+{
+  "name": "Deadlock",
+  "ids": {
+    "steam": "1422450"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "cpu",
+    "engine": "Source 2",
+    "summary": "Light on the GPU and dependent on the CPU, and the game is still in development, so its performance changes with every update.",
+    "points": [
+      "At the start of a match the frame rate is very high, and it drops over time as units and effects pile up. Big team fights late in the match are the heaviest moment.",
+      "Because the CPU is the limit, your GPU is idle most of the time. Lowering graphics settings helps only a little; their main benefit is visibility.",
+      "The game updates often and has no final version, so any number here may change after an update."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "200–240, and 160–200 in team fights",
+      "confidence": "low",
+      "basis": "Estimate without measurement: the game is light on the GPU, your CPU is one of the strongest gaming CPUs, and the drop in team fights is well known. No published measurement on a PC like yours was found. Setting names come from general knowledge of the game.",
+      "settings": [
+        {
+          "name": "Render Quality",
+          "value": "100%",
+          "why": "Native resolution. Your GPU has room to spare, so there's no reason to lower it."
+        },
+        {
+          "name": "Texture Quality / Shadow Quality",
+          "value": "High",
+          "why": "Your GPU handles them without affecting the frame rate."
+        },
+        {
+          "name": "Ambient Occlusion / Distance Field Shadows",
+          "value": "On",
+          "why": "They add depth to the scene."
+        },
+        {
+          "name": "Anti-Aliasing",
+          "value": "TAA",
+          "why": "A smoother image at native resolution."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "230–240, and 190–220 in team fights",
+      "confidence": "low",
+      "basis": "Estimate without measurement. The gain over Quality mode is small because the CPU is the limit.",
+      "settings": [
+        {
+          "name": "Shadow Quality",
+          "value": "Low",
+          "why": "Shadows are one of the few things that ease the CPU in this engine."
+        },
+        {
+          "name": "Ambient Occlusion / Motion Blur / Depth of Field",
+          "value": "Off",
+          "why": "Clearer view of enemies and less load."
+        },
+        {
+          "name": "Texture Quality",
+          "value": "High",
+          "why": "Doesn't affect the frame rate on your GPU."
+        },
+        {
+          "name": "Render Quality",
+          "value": "100%",
+          "why": "Lowering resolution doesn't help, because the GPU isn't the limit."
+        },
+        {
+          "name": "NVIDIA Reflex",
+          "value": "On",
+          "why": "Lowest latency."
+        },
+        {
+          "name": "Max FPS",
+          "value": "237",
+          "why": "Just under your screen's refresh rate, so G-Sync stays active and there's no tearing."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "The game is on Source 2 and has separate frame limiters for gameplay and menus (defaults 400 fps for gameplay and 120 for menus), with DLSS 4 support (PCGamingWiki): «Separate framerate limiters for gameplay and menus are available (both default to 400 & 120 FPS respectively).»",
+      "url": "https://www.pcgamingwiki.com/wiki/Deadlock"
+    }
+  ]
+}

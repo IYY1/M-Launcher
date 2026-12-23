@@ -1,0 +1,68 @@
+{
+  "name": "Slay the Spire 2",
+  "ids": {
+    "steam": "2868840"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "balanced",
+    "engine": "Godot",
+    "summary": "A light card game on Godot. Frame rate doesn't matter much; speed does.",
+    "points": [
+      "What changes the feel most is animation speed, not frame rate."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "240 (your screen's limit)",
+      "confidence": "low",
+      "basis": "Estimate without measurement: a light game on the Godot engine (detected from its files on your PC). Your GPU is far stronger than it needs. Setting names here are generic because we didn't open the game's menus. Look for the closest option with the same meaning.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Graphics Quality",
+          "value": "Highest option",
+          "why": "Your GPU has room to spare in this game, so there's no reason to lower anything."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "240 (your screen's limit)",
+      "confidence": "low",
+      "basis": "Estimate without measurement: a light game on the Godot engine (detected from its files on your PC). Your GPU is far stronger than it needs. Setting names here are generic because we didn't open the game's menus. Look for the closest option with the same meaning.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        },
+        {
+          "name": "Screen Shake / Camera Shake",
+          "value": "Off or lowest",
+          "why": "Clears up the screen when it's crowded with effects."
+        },
+        {
+          "name": "Fast Mode / Animation Speed",
+          "value": "Fast",
+          "why": "Rounds finish faster."
+        }
+      ]
+    }
+  },
+  "anchors": []
+}

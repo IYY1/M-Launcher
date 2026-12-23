@@ -1,0 +1,73 @@
+{
+  "name": "Dead by Daylight",
+  "ids": {
+    "steam": "381210"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "balanced",
+    "engine": "Unreal Engine",
+    "summary": "اللعبة نفسها مقفولة على 120 فريم، فشاشتك 240 ما تستفيد منها هنا مهما كان جهازك.",
+    "points": [
+      "حد 120 من اللعبة. لاعبين فتحوه من ملف Engine.ini وقالوا إن الفيزياء خربت، فلا تفتحه.",
+      "لاعب عنده RTX 4080 على 1440p قال إن إطفاء FSR شال أغلب التقطيع."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "120 (حد اللعبة)",
+      "confidence": "high",
+      "basis": "الحد من اللعبة نفسها مو من الجهاز. كرتك يوصل 120 على أعلى إعدادات بسهولة.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Ultra",
+          "why": "كرتك يتحملها، والفريمات أصلاً مقفولة."
+        },
+        {
+          "name": "Resolution Scale",
+          "value": "100%",
+          "why": "الدقة الأصلية."
+        },
+        {
+          "name": "FSR",
+          "value": "Off",
+          "why": "لاعبين لقوا إنه يسبب تقطيع، وما تحتاجه."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "120 ثابتة",
+      "confidence": "high",
+      "basis": "نفس الحد. الفرق هنا تقليل التأخير، مو رفع الفريمات.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Ultra",
+          "why": "تنزيلها ما يرفع الفريمات فوق 120."
+        },
+        {
+          "name": "FSR",
+          "value": "Off",
+          "why": "يشيل التقطيع حسب تجربة لاعبين."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "أقل تأخير."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "اللعبة مقفولة على 120 فريم كحد أقصى حتى على شاشات 240Hz (منتدى اللعبة الرسمي): «I've been using a 240hz monitor since I game and never had problems in any game. But in dbd, I only have 120fps max.»",
+      "url": "https://forums.bhvr.com/dead-by-daylight/discussion/352125/can-i-somehow-go-above-120fps"
+    },
+    {
+      "text": "أعلى خيار لحد الفريمات داخل قوائم اللعبة هو 120 فريم (PCGamingWiki): «120 FPS options added in patch 7.2.0.»",
+      "url": "https://www.pcgamingwiki.com/wiki/Dead_by_Daylight"
+    }
+  ]
+}

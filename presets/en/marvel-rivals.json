@@ -1,0 +1,110 @@
+{
+  "name": "Marvel Rivals",
+  "ids": {
+    "steam": "2767030"
+  },
+  "optimization": {
+    "rating": "bad",
+    "bottleneck": "cpu",
+    "engine": "Unreal Engine 5",
+    "summary": "Poorly optimized and known for it: the CPU chokes it, so your strong GPU sits idle and the frame rate won't go past a certain point however low you set the graphics.",
+    "points": [
+      "In real matches the CPU is the limit even on all-Low settings: about 165 fps on a PC like a 7800X3D. The 250 only shows up in menus and practice.",
+      "There are short stutters in fights (40–55 milliseconds) from the game itself, not your PC.",
+      "Because the limit is the CPU, lowering graphics settings past a certain point doesn't add frames. What helps is easing the CPU's work, and that's limited in this game.",
+      "Frame rate drops in big fights when effects pile up on screen. In a competitive game the lowest frame rate matters, not the average.",
+      "Lumen lighting (Unreal Engine 5's) is its heaviest setting, and it takes from both GPU and CPU.",
+      "Frame generation raises the displayed number but adds delay between your input and what you see, so it doesn't suit competitive play."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "110–150 in matches (estimate)",
+      "confidence": "medium",
+      "basis": "From the match measurement on Low: the GPU was already about 80% busy, so raising settings (especially Lumen) makes the GPU the limit and lowers the frame rate. The number is inferred from that measurement.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Ultra",
+          "why": "Your GPU runs it comfortably with DLSS Quality."
+        },
+        {
+          "name": "Global Illumination",
+          "value": "Lumen GI - High",
+          "why": "The setting that improves the look most; Ultra above it costs a lot of fps."
+        },
+        {
+          "name": "Super Resolution",
+          "value": "DLSS, Quality",
+          "why": "Raises the frame rate from ~95 to 120–150, and the image stays clean at 1440p."
+        },
+        {
+          "name": "Frame Generation",
+          "value": "Off",
+          "why": "A competitive game, and latency matters more than the displayed number."
+        },
+        {
+          "name": "Low Latency Mode",
+          "value": "NVIDIA Reflex",
+          "why": "Reduces delay between the mouse and the screen."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "150–200 in matches (240 with frame generation)",
+      "confidence": "high",
+      "basis": "A real measurement on this PC over a full ranked match with all settings on Low. The CPU is the limit, so lowering graphics further won't raise it.",
+      "settings": [
+        {
+          "name": "DLSS Frame Generation",
+          "value": "On if you want 240 on screen",
+          "why": "Gets past the CPU limit. Reflex reduces the added latency, but for competitive play the real 165 is more accurate."
+        },
+        {
+          "name": "Global Illumination",
+          "value": "SSGI - Low",
+          "why": "Turning off Lumen is the biggest frame rate boost in this game."
+        },
+        {
+          "name": "Shadow Detail / Effects Detail / Foliage Quality",
+          "value": "Low",
+          "why": "Effects drop the frame rate in fights, and lowering them clears up visibility."
+        },
+        {
+          "name": "Texture Detail / Model Detail",
+          "value": "High",
+          "why": "They use video memory, not frame rate, and your GPU has 16 GB."
+        },
+        {
+          "name": "Super Resolution",
+          "value": "DLSS, Quality",
+          "why": "Makes sure the GPU is never the limit."
+        },
+        {
+          "name": "Low Latency Mode",
+          "value": "NVIDIA Reflex + Boost",
+          "why": "Lowest possible latency."
+        },
+        {
+          "name": "Frame Rate Limit",
+          "value": "Unlimited",
+          "why": "In matches the CPU already holds it between 150 and 200, so a cap doesn't help."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "At 1440p on Ultra with Lumen and a Ryzen 7 9800X3D: the RX 9070 XT got 84 fps, 24–30% ahead of the RTX 5070 (TechSpot): «In Marvel Rivals, the 9070 XT consistently outpaces the RTX 5070 across all tested settings. It holds an 11% to 20% lead using the Medium quality preset, but stretches those margins to 24% to 30% when Lumen is enabled at Ultra Quality, reaching 84 fps at 1440p.»",
+      "url": "https://www.techspot.com/review/3168-geforce-rtx-5070-vs-radeon-rx-9070-xt/"
+    },
+    {
+      "text": "The game is very sensitive to the CPU and RAM speed, even among X3D CPUs, with a gap of up to 80% on Medium and 51% on Ultra (TechSpot): «Moving on to Marvel Rivals, we see a massive 80% performance gap between the slowest and fastest CPUs when using medium settings, dropping to 51% with the ultra preset. From previous testing, we know this game is highly memory sensitive, and that remains true even for 3D V-Cache processors.»",
+      "url": "https://www.techspot.com/review/3111-every-ryzen-x3d-cpu/"
+    },
+    {
+      "text": "Measured on this PC in a real ranked match (2026-11-17, 15 minutes of play, all settings Low, Reflex on, no frame generation): average about 165 (150–200), 1% low between 90 and 115, CPU busy 96–97% of each frame and GPU 75–82%. Menus are capped at 120 by the game's settings."
+    }
+  ]
+}

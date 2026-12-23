@@ -1,0 +1,69 @@
+{
+  "name": "R.E.P.O.",
+  "ids": {
+    "steam": "3241660"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "cpu",
+    "engine": "Unity",
+    "summary": "An online co-op game with a lot of physics (objects picked up and dropped), so the CPU and connection matter more than the GPU.",
+    "points": [
+      "Stutter in this game usually comes from the connection or physics, not graphics settings.",
+      "It has a pixel filter that's part of its look; it's a matter of taste."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "180–240",
+      "confidence": "low",
+      "basis": "Estimate without measurement: a Unity game that's light on the GPU. Setting names here are generic because we didn't open the game's menus. Look for the closest option with the same meaning.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Graphics Quality",
+          "value": "Highest option",
+          "why": "Your GPU has room to spare in this game, so there's no reason to lower anything."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "240 most of the time",
+      "confidence": "low",
+      "basis": "Estimate: the effects that make you dizzy when turning are what get turned off here.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "Your screen's native resolution. Anything lower blurs the image for no benefit."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "A clearer image when you move fast."
+        },
+        {
+          "name": "Chromatic Aberration",
+          "value": "Off if available",
+          "why": "Blurs the edges of the image."
+        }
+      ]
+    }
+  },
+  "anchors": []
+}

@@ -1,0 +1,58 @@
+{
+  "name": "ReStory: Chill Electronics Repairs",
+  "ids": {
+    "steam": "3812600"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "balanced",
+    "engine": "Unity",
+    "summary": "لعبة تصليح أجهزة هادية وخفيفة على Unity.",
+    "points": [
+      "أهم شي فيها وضوح القطع الصغيرة، يعني الدقة أهم من الفريمات."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "240 (حد شاشتك)",
+      "confidence": "low",
+      "basis": "تقدير بدون قياس: لعبة Unity خفيفة. أسماء الإعدادات هنا عامة، لأننا ما فتحنا قوائم اللعبة. ابحث عن أقرب خيار بنفس المعنى.",
+      "settings": [
+        {
+          "name": "الدقة (Resolution)",
+          "value": "2560×1440",
+          "why": "الدقة الأصلية لشاشتك. أي شي أقل يغبّش الصورة بدون فايدة."
+        },
+        {
+          "name": "Graphics Quality",
+          "value": "أعلى خيار",
+          "why": "كرتك فاضي في هاللعبة، فما فيه سبب تنزّل شي."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "240 (حد شاشتك)",
+      "confidence": "low",
+      "basis": "نفس الجودة تقريباً.",
+      "settings": [
+        {
+          "name": "الدقة (Resolution)",
+          "value": "2560×1440",
+          "why": "الدقة الأصلية لشاشتك. أي شي أقل يغبّش الصورة بدون فايدة."
+        },
+        {
+          "name": "حد الفريمات (Frame limit)",
+          "value": "240 أو بدون حد",
+          "why": "شاشتك 240Hz. فوقها ما تشوف فرق."
+        },
+        {
+          "name": "Depth of Field",
+          "value": "Off",
+          "why": "يغبّش اللي حول القطعة."
+        }
+      ]
+    }
+  },
+  "anchors": []
+}

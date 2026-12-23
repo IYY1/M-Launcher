@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>M Launcher Setup</title>
+  <style>
+    :root {
+      --bg: #0c0f1a;
+      --surface: rgba(255, 255, 255, 0.04);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --text: #f4f6ff;
+      --text-2: #b8c2dc;
+      --text-3: #7e8aa8;
+      --accent: #8b5cf6;
+      --accent-2: #38bdf8;
+      --green: #34d399;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; user-select: none; }
+    button:focus, input:focus { outline: none; }
+    button:focus-visible {
+      outline: 2px solid rgba(139, 92, 246, 0.75);
+      outline-offset: 2px;
+    }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(500px 280px at 85% 0%, rgba(139, 92, 246, 0.28), transparent 65%),
+        radial-gradient(420px 240px at 10% 100%, rgba(56, 189, 248, 0.16), transparent 65%),
+        var(--bg);
+      color: var(--text);
+    }
+    .win {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(139, 92, 246, 0.22);
+    }
+    .titlebar {
+      height: 44px;
+      flex: none;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-2);
+      flex: 1;
+      height: 100%;
+    }
+    .brand img { width: 20px; height: 20px; display: block; pointer-events: none; }
+    .win-btns { display: flex; align-items: center; gap: 6px; }
+    .lang-btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-2);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn:hover { color: #fff; border-color: var(--line-strong); }
+    .wbtn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 0;
+      background: transparent;
+      color: var(--text-3);
+      font-size: 14px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .wbtn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .wbtn.close:hover { background: #e11d48; color: #fff; }
+
+    .body {
+      flex: 1;
+      padding: 24px 32px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 13px;
+      margin: auto 0;
+    }
+    .screen.on { display: flex; animation: fadeIn 0.24s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-ic {
+      width: 96px;
+      height: 96px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.25), transparent 70%);
+      border-radius: 26px;
+    }
+    .hero-ic img {
+      width: 82px;
+      height: 82px;
+      display: block;
+      filter: drop-shadow(0 10px 24px rgba(139, 92, 246, 0.45));
+    }
+    h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -0.01em; }
+    .sub { margin: -4px 0 0; color: var(--text-2); font-size: 13.5px; max-width: 440px; line-height: 1.55; }
+    .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-2);
+    }
+    .actions {
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .main-btn {
+      height: 46px;
+      border-radius: 13px;
+      border: 0;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent) 0%, #6d28d9 60%, #4f46e5 100%);
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.14s;
+    }
+    .main-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 34px rgba(139, 92, 246, 0.56); }
+    .main-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+    .link-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      color: var(--text-3);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 7px 12px;
+      transition: color 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .link-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .opt { display: flex; gap: 10px; align-items: flex-start; width: 100%; max-width: 440px; text-align: start; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.03); cursor: pointer; }
+    .opt input { accent-color: var(--accent); width: 15px; height: 15px; margin-top: 2px; flex: none; cursor: pointer; }
+    .opt b { display: block; color: #fff; font-size: 12.5px; }
+    .opt small { display: block; color: var(--text-2); font-size: 11.5px; line-height: 1.5; margin-top: 2px; }
+    .drawer {
+      width: 100%;
+      max-width: 450px;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      text-align: start;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .drawer.open { display: flex; }
+    .screen:has(.drawer.open) .pills, .screen:has(.drawer.open) .sub { display: none; }
+    .path-row { display: flex; gap: 8px; align-items: center; }
+    .path-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--text-2);
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-family: Consolas, monospace;
+      direction: ltr;
+      text-align: left;
+      user-select: text;
+    }
+    .browse-btn {
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .browse-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .chk-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    .chk-row input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+    .err-box {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .err-box.show { display: block; }
+
+    .prog-wrap {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 6px;
+    }
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-2);
+      font-weight: 600;
+    }
+    .prog-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.7);
+      transition: width 0.25s ease;
+    }
+    .tip-card {
+      margin-top: 10px;
+      width: 100%;
+      max-width: 440px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+    .tip-card strong { color: #fff; display: block; margin-bottom: 2px; }
+
+    .done-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      border: 2px solid var(--green);
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      font-size: 36px;
+      box-shadow: 0 0 34px rgba(52, 211, 153, 0.35);
+    }
+    .done-btns {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 390px;
+      margin-top: 8px;
+    }
+    .done-btns .main-btn { flex: 1; }
+    .sec-btn {
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 13px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-2);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sec-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+
+    .foot {
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-3);
+    }
+  </style>
+</head>
+<body>
+  <div class="win">
+    <div class="titlebar">
+      <div class="brand" data-tauri-drag-region>
+        <img src="icon.png" alt="" />
+        <span id="tBarTitle" data-tauri-drag-region>M Launcher Setup</span>
+      </div>
+      <div class="win-btns">
+        <button class="lang-btn" id="langBtn" type="button">العربية</button>
+        <button class="wbtn" id="minBtn" type="button" title="Minimize">—</button>
+        <button class="wbtn close" id="closeBtn" type="button" title="Close">✕</button>
+      </div>
+    </div>
+
+    <div class="body">
+      <!-- شاشة 1: الترحيب والتثبيت -->
+      <div class="screen on" id="step1">
+        <div class="hero-ic"><img src="icon.png" alt="M Launcher" /></div>
+        <h1 id="tWelcome">Welcome to M Launcher</h1>
+        <p class="sub" id="tSub">All your Steam, Epic, and PC games in one fast, lightweight, modern launcher.</p>
+        <div class="pills">
+          <span class="pill" id="tP1">⚡ Ultra-light (~30 MB in tray)</span>
+          <span class="pill" id="tP2">🏆 Trophies, stats &amp; Time to Beat</span>
+          <span class="pill" id="tP3">🔒 100% local, zero tracking</span>
+        </div>
+
+        <label class="opt" id="ranksOpt">
+          <input type="checkbox" id="chkRanks" />
+          <span>
+            <b id="tRanks">Also install MESH Ranks (optional)</b>
+            <small id="tRanksSub"></small>
+          </span>
+        </label>
+
+        <div class="actions">
+          <button class="main-btn" id="btnInstall" type="button">Install M Launcher</button>
+          <button class="link-btn" id="btnCustom" type="button">⚙ Install options (folder &amp; shortcuts)</button>
+        </div>
+
+        <div class="drawer" id="drawer">
+          <div>
+            <div style="margin-bottom:5px;color:#fff;font-weight:700" id="tPathLbl">Install location</div>
+            <div class="path-row">
+              <input class="path-input" id="pathInput" value="" />
+              <button class="browse-btn" id="btnBrowse" type="button">Browse</button>
+            </div>
+          </div>
+          <label class="chk-row">
+            <span id="tDeskChk">Create Desktop shortcut</span>
+            <input type="checkbox" id="chkDesktop" checked />
+          </label>
+          <label class="chk-row">
+            <span id="tStartChk">Start hidden in tray with Windows</span>
+            <input type="checkbox" id="chkAutostart" checked />
+          </label>
+        </div>
+
+        <div class="err-box" id="errBox"></div>
+      </div>
+
+      <!-- شاشة 2: جاري التثبيت -->
+      <div class="screen" id="step2">
+        <div class="hero-ic"><img src="icon.png" alt="M Launcher" /></div>
+        <h1 id="tInstalling">Installing M Launcher...</h1>
+        <div class="prog-wrap">
+          <div class="prog-head">
+            <span id="progStatus">Preparing install...</span>
+            <span id="progPct" style="direction:ltr">0%</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+        </div>
+        <div class="tip-card">
+          <strong id="tipTitle">Zero overhead while gaming</strong>
+          <span id="tipBody">The launcher closes its window while you play and stays under 0.1% CPU in the tray.</span>
+        </div>
+      </div>
+
+      <!-- شاشة 3: تم التثبيت -->
+      <div class="screen" id="step3">
+        <div class="done-ring">✓</div>
+        <h1 id="tDone">You're all set!</h1>
+        <p class="sub" id="tDoneSub">M Launcher is installed and ready with its new icon.</p>
+        <div class="done-btns">
+          <button class="main-btn" id="btnLaunch" type="button">▶ Launch M Launcher</button>
+          <button class="sec-btn" id="btnFinishClose" type="button">Close</button>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>M Launcher v0.1.0 · x64</span>
+        <span id="tFoot">100% free · No admin rights required</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const T = window.__TAURI__;
+    const invoke = T.core.invoke;
+    const listen = T.event.listen;
+    const win = T.window.getCurrentWindow();
+
+    let lang = "en";
+    let installedExe = "";
+    let busy = false;
+
+    const STR = {
+      ar: {
+        dir: "rtl", langBtn: "English", bar: "مثبّت M Launcher",
+        welcome: "أهلاً بك في M Launcher",
+        sub: "كل ألعابك من Steam و Epic وباقي المتاجر في مكان واحد سريع، خفيف، وبواجهة تفتح النفس.",
+        p1: "⚡ خفيف جداً (~30 MB بالخلفية)", p2: "🏆 كؤوس وإحصائيات ومدة التختيم", p3: "🔒 100% على جهازك بدون تتبع",
+        install: "ثبّت M Launcher الآن", custom: "⚙ خيارات التثبيت (المسار والاختصارات)",
+        path: "مجلد التثبيت", browse: "تغيير", desk: "إنشاء اختصار على سطح المكتب", start: "تشغيل مخفي جنب الساعة مع ويندوز",
+        ranks: "ثبّت معه MESH Ranks (اختياري)",
+        ranksSub: "يسجّل رانك حساباتك في Marvel Rivals. مجرّب على مارفل بس، وباقي الألعاب تجريبية. يطلب صلاحية مدير لما تفتحه، ويشتغل مع ويندوز (تقدر تطفّيه من إعداداته).",
+        installing: "جاري تثبيت M Launcher...", done: "تم التثبيت بنجاح!",
+        doneSub: "M Launcher جاهز الحين على جهازك بشعاره الجديد.",
+        launch: "▶ افتح M Launcher الآن", close: "إغلاق", foot: "مجاني بالكامل · بدون صلاحيات مدير",
+        stages: {
+          preparing: ["تحضير التثبيت وإغلاق النسخة السابقة...", "بدون أي حمل وقت اللعب", "أول ما تشغّل لعبة، تتسكر نافذة اللانشر لحالها ويبقى خفيف بالخلفية بأقل من 0.1% معالج."],
+          extracting: ["تجهيز ملفات البرنامج...", "مدة إنهاء كل لعبة قدامك", "تعرف كم ساعة تحتاج القصة أو الـ 100% لكل لعبة في مكتبتك، وحتى ألعاب Epic المجانية."],
+          installing: ["تثبيت M Launcher وأداة القياس...", "نظام كؤوس فخم لكل ألعابك", "كؤوس ذهبية وفضية وبرونزية وبلاتينيوم تطلع بصوت وحركة ناعمة من Steam و Epic وألعاب جهازك."],
+          shortcuts: ["تجهيز الاختصارات والتشغيل التلقائي...", "واجهة سريعة ومرتّبة", "كل متاجرك وفلاترك السريعة وصفحة ألعاب Epic المجانية جاهزة لك."],
+          refreshing: ["تحديث الأيقونة الجديدة في ويندوز...", "لحظات ويجهز كل شي!", "جارٍ تحديث شعار M Launcher على سطح المكتب وشريط المهام."],
+          done: ["اكتمل التثبيت!", "جاهز للّعب!", "تم تثبيت كل شي بنجاح."],
+        },
+      },
+      en: {
+        dir: "ltr", langBtn: "العربية", bar: "M Launcher Setup",
+        welcome: "Welcome to M Launcher",
+        sub: "All your Steam, Epic, and PC games in one fast, lightweight, modern launcher.",
+        p1: "⚡ Ultra-light (~30 MB in tray)", p2: "🏆 Trophies, stats & Time to Beat", p3: "🔒 100% local, zero tracking",
+        install: "Install M Launcher", custom: "⚙ Install options (folder & shortcuts)",
+        path: "Install location", browse: "Browse", desk: "Create Desktop shortcut", start: "Start hidden in tray with Windows",
+        ranks: "Also install MESH Ranks (optional)",
+        ranksSub: "Records your accounts' ranks in Marvel Rivals. Tested on Marvel Rivals only; other games are experimental. It asks for admin rights when opened and starts with Windows (you can turn that off in its settings).",
+        installing: "Installing M Launcher...", done: "You're all set!",
+        doneSub: "M Launcher is installed and ready with its new icon.",
+        launch: "▶ Launch M Launcher", close: "Close", foot: "100% free · No admin rights required",
+        stages: {
+          preparing: ["Preparing install...", "Zero overhead while gaming", "The launcher closes its window while you play and stays under 0.1% CPU in the tray."],
+          extracting: ["Extracting files...", "Time to Beat built in", "See main story and 100% hours across your library and weekly Epic Free games."],
+          installing: ["Installing M Launcher & PresentMon...", "Trophies for all your games", "Bronze, Silver, Gold, and Platinum popups across Steam, Epic, and local PC games."],
+          shortcuts: ["Setting up shortcuts & startup...", "Clean, fast Home screen", "All stores, quick filters, and in-app Epic Free pages ready out of the box."],
+          refreshing: ["Refreshing Windows icon cache...", "Almost ready!", "Updating the new M Launcher icon on Desktop and Taskbar."],
+          done: ["Installation complete!", "Ready to play!", "Everything installed cleanly."],
+        },
+      },
+    };
+
+    function applyLang() {
+      const t = STR[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("tBarTitle").textContent = t.bar;
+      document.getElementById("tWelcome").textContent = t.welcome;
+      document.getElementById("tSub").textContent = t.sub;
+      document.getElementById("tP1").textContent = t.p1;
+      document.getElementById("tP2").textContent = t.p2;
+      document.getElementById("tP3").textContent = t.p3;
+      document.getElementById("btnInstall").textContent = t.install;
+      document.getElementById("btnCustom").textContent = t.custom;
+      document.getElementById("tPathLbl").textContent = t.path;
+      document.getElementById("btnBrowse").textContent = t.browse;
+      document.getElementById("tDeskChk").textContent = t.desk;
+      document.getElementById("tStartChk").textContent = t.start;
+      document.getElementById("tRanks").textContent = t.ranks;
+      document.getElementById("tRanksSub").textContent = t.ranksSub;
+      document.getElementById("tInstalling").textContent = t.installing;
+      document.getElementById("tDone").textContent = t.done;
+      document.getElementById("tDoneSub").textContent = t.doneSub;
+      document.getElementById("btnLaunch").textContent = t.launch;
+      document.getElementById("btnFinishClose").textContent = t.close;
+      document.getElementById("tFoot").textContent = t.foot;
+    }
+
+    function showStep(n) {
+      document.querySelectorAll(".screen").forEach((s, i) => s.classList.toggle("on", i + 1 === n));
+    }
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      applyLang();
+    });
+    document.getElementById("minBtn").addEventListener("click", () => win.minimize());
+    document.getElementById("closeBtn").addEventListener("click", () => { if (!busy) win.close(); });
+    document.getElementById("btnFinishClose").addEventListener("click", () => win.close());
+    document.getElementById("btnCustom").addEventListener("click", () => {
+      document.getElementById("drawer").classList.toggle("open");
+    });
+
+    document.getElementById("btnBrowse").addEventListener("click", async () => {
+      try {
+        const picked = await T.dialog.open({
+          directory: true,
+          multiple: false,
+          defaultPath: document.getElementById("pathInput").value || undefined,
+        });
+        if (typeof picked === "string" && picked) {
+          document.getElementById("pathInput").value = picked;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    });
+
+    listen("install-progress", (ev) => {
+      const { percent, stage } = ev.payload;
+      document.getElementById("progFill").style.width = percent + "%";
+      document.getElementById("progPct").textContent = percent + "%";
+      const info = STR[lang].stages[stage] || STR[lang].stages.installing;
+      document.getElementById("progStatus").textContent = info[0];
+      document.getElementById("tipTitle").textContent = info[1];
+      document.getElementById("tipBody").textContent = info[2];
+    });
+
+    document.getElementById("btnInstall").addEventListener("click", async () => {
+      const errBox = document.getElementById("errBox");
+      errBox.classList.remove("show");
+      busy = true;
+      showStep(2);
+      document.getElementById("progFill").style.width = "8%";
+      document.getElementById("progPct").textContent = "8%";
+      try {
+        installedExe = await invoke("run_install", {
+          dir: document.getElementById("pathInput").value,
+          desktopShortcut: document.getElementById("chkDesktop").checked,
+          autostart: document.getElementById("chkAutostart").checked,
+          meshRanks: document.getElementById("chkRanks").checked,
+        });
+        busy = false;
+        showStep(3);
+      } catch (e) {
+        busy = false;
+        showStep(1);
+        errBox.textContent = String(e);
+        errBox.classList.add("show");
+      }
+    });
+
+    document.getElementById("btnLaunch").addEventListener("click", async () => {
+      try {
+        await invoke("launch_installed", { exePath: installedExe });
+      } catch (e) {
+        alert(String(e));
+      }
+    });
+
+    (async () => {
+      applyLang();
+      try {
+        document.getElementById("pathInput").value = await invoke("default_install_dir");
+        // updating: keep the choice made last time
+        document.getElementById("chkRanks").checked = await invoke("has_mesh_ranks");
+      } catch {}
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+  "name": "Dead Space",
+  "ids": {
+    "steam": "1693980"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "gpu",
+    "engine": "Frostbite",
+    "summary": "شكلها حلو وتشتغل زين على كرت قوي، بس فيها وقفات قصيرة وأنت تنتقل بين المناطق، وهذي من اللعبة نفسها.",
+    "points": [
+      "الوقفات وأنت تنتقل بين أجزاء السفينة (traversal stutter) تطلع حتى على أقوى جهاز. تنزيل الإعدادات ما يحلها.",
+      "فيها DLSS و Ray Tracing للتظليل (RTAO)."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "140–160",
+      "confidence": "high",
+      "basis": "مقاس مباشرة على RTX 5080 بدقة 1440p بإعدادات Ultra في Notebookcheck والنتيجة 152.8 فريم بالدقة الأصلية.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "Ultra",
+          "why": "الإعدادات اللي انقاس عليها كرتك وجاب 152.8 فريم على 1440p."
+        },
+        {
+          "name": "Ray Traced Ambient Occlusion",
+          "value": "On",
+          "why": "تظليل أدق للزوايا في جو السفينة المظلم، وفريماتك فوق 140."
+        },
+        {
+          "name": "DLSS",
+          "value": "Off",
+          "why": "الفريمات عالية بالدقة الأصلية، فالصورة الأصلية أنظف."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "180–220",
+      "confidence": "medium",
+      "basis": "القياس المباشر على RTX 5080 بإعدادات Ultra هو 152.8 فريم. إطفاء RTAO وتشغيل DLSS Quality يرفع الفريمات لمنطقة 180–220، بس الوقفات القصيرة بين غرف السفينة (Traversal stutter) من المحرك وتبقى.",
+      "settings": [
+        {
+          "name": "Preset",
+          "value": "High",
+          "why": "فرق الشكل عن Ultra بسيط جداً."
+        },
+        {
+          "name": "Ray Traced Ambient Occlusion",
+          "value": "Off",
+          "why": "TechPowerUp وضّح إن الفرق البصري عن SSAO صعب ينشاف في اللعب."
+        },
+        {
+          "name": "DLSS",
+          "value": "Quality",
+          "why": "يرفع الفريمات لقريب حد شاشتك."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "الصورة أوضح وأنت تلتفت بسرعة."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "قياس مباشر لـ RTX 5080 مع Ryzen 7 9800X3D على 1440p بإعدادات Ultra: 152.8 فريم، وعلى 1080p: 219 فريم، وعلى 4K: 83.9 فريم (Notebookcheck): «Dead Space Remake 219 152.8 83.9»",
+      "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5080-Benchmarks-and-Specs.935679.0.html"
+    },
+    {
+      "text": "RTX 3080 مع i9-12900K على 1440p بإعدادات Ultra جاب 72.1 فريم و RX 7900 XTX جاب 96.4 فريم (Notebookcheck): «NVIDIA GeForce RTX 3080, i9-12900K Desktop-PC 72.1 (34 min , 44 P0.1 , 50.4 P1 ) fps»",
+      "url": "https://www.notebookcheck.net/Dead-Space-Remake-review-Laptop-and-desktop-benchmarks.688701.0.html"
+    },
+    {
+      "text": "خيار تتبع الأشعة الوحيد في اللعبة هو RTAO وما يفرق بالشكل عن إطفائه، وللوصول لـ 60 فريم على 1440p تحتاج RTX 3070 Ti أو RX 6800 XT (TechPowerUp): «The options menu has a ray tracing option for ray traced ambient occlusion, which really looks no different than RT off.»",
+      "url": "https://www.techpowerup.com/review/dead-space-benchmark-test-performance-analysis/6.html"
+    }
+  ]
+}

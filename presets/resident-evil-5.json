@@ -1,0 +1,79 @@
+{
+  "name": "Resident Evil 5",
+  "ids": {
+    "steam": "21690"
+  },
+  "optimization": {
+    "rating": "good",
+    "bottleneck": "balanced",
+    "engine": "MT Framework",
+    "summary": "لعبة من 2009 خفيفة جداً على جهازك، بس مقفولة رسمياً على 120 فريم، وفوق 30/60 فريم تخرب بعض الزعماء والـ QTE بدون مود إصلاح.",
+    "points": [
+      "اللعبة مقفولة على 120 فريم كحد أقصى في الإعدادات الرسمية (وما تفتح فوقها إلا بمود RE5Fix).",
+      "مهم: PCGamingWiki يوثق إن اللعب فوق 30/60 فريم بدون RE5Fix يخرب قتال زعيم فصل 5-2 بقاذف اللهب وبعض ضغطات الـ QTE."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "120 (حد اللعبة الرسمي)",
+      "confidence": "high",
+      "basis": "الحد من اللعبة نفسها (120 فريم حسب PCGamingWiki). كرتك RTX 5080 يشغل لعبة من 2009 بأعلى مضاد تعرج (MSAA 8x) وهو شبه فاضي.",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "الدقة الأصلية لشاشتك."
+        },
+        {
+          "name": "Anti-Aliasing",
+          "value": "8x (MSAA)",
+          "why": "أعلى تنعيم حواف، والكرت يتحمله بسهولة."
+        },
+        {
+          "name": "Frame Rate",
+          "value": "Variable (يوصل 120)",
+          "why": "أعلى حد رسمي في اللعبة؛ لو علق معك زعيم 5-2 نزلها مؤقتاً لـ 30 أو ركب RE5Fix."
+        },
+        {
+          "name": "Overall Quality",
+          "value": "High",
+          "why": "أعلى خيار في اللعبة."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "120 ثابتة (حد اللعبة الرسمي)",
+      "confidence": "high",
+      "basis": "نفس حد اللعبة (120 فريم).",
+      "settings": [
+        {
+          "name": "Resolution",
+          "value": "2560×1440",
+          "why": "الدقة الأصلية لشاشتك."
+        },
+        {
+          "name": "Anti-Aliasing",
+          "value": "8x (MSAA)",
+          "why": "ما ينقص ولا فريم على كرتك."
+        },
+        {
+          "name": "V-Sync",
+          "value": "Off",
+          "why": "أقل تأخير للماوس."
+        },
+        {
+          "name": "Motion Blur",
+          "value": "Off",
+          "why": "رؤية أوضح وأنت تلتفت."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "اللعبة مقفولة على 120 فريم رسمياً، وفوق 30 فريم ممكن تخرب بعض قتالات الزعماء والفيزياء بدون RE5Fix (PCGamingWiki): «Capped at 120 FPS (use RE5Fix to uncap). Frame rates above 30 FPS may break certain boss fights, collision detection, enemy pathfinding, and more.»",
+      "url": "https://www.pcgamingwiki.com/wiki/Resident_Evil_5"
+    }
+  ]
+}

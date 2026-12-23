@@ -1,0 +1,64 @@
+{
+  "name": "Frostpunk",
+  "ids": {
+    "steam": "323190"
+  },
+  "optimization": {
+    "rating": "average",
+    "bottleneck": "cpu",
+    "engine": "Liquid Engine",
+    "summary": "A city-building game: light early on, and late in the game, when the city grows, the CPU decides the frame rate.",
+    "points": [
+      "Late in the game, lowering graphics settings gives only a small gain, because the problem is the CPU.",
+      "A slow-paced game: a steady 60 fps is more than enough."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "120–200 early in the game, dropping later",
+      "confidence": "low",
+      "basis": "Estimate: no measurement on a modern PC was found. What the measurement tells us is that the late game depends on the CPU, and yours is one of the strongest gaming CPUs.",
+      "settings": [
+        {
+          "name": "Graphics Quality",
+          "value": "Ultra",
+          "why": "The GPU isn't the problem in this game."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "Close to Quality mode",
+      "confidence": "low",
+      "basis": "According to the measurement, lowering settings late in the game gives only a small gain. This mode is for when it feels slow with a big city.",
+      "settings": [
+        {
+          "name": "Shadows",
+          "value": "Medium",
+          "why": "One of the few things that helps a little."
+        },
+        {
+          "name": "Particles / Effects",
+          "value": "Medium",
+          "why": "The storm late in the game is full of effects."
+        },
+        {
+          "name": "Frame limit",
+          "value": "240 or unlimited",
+          "why": "Your screen is 240Hz. Above that you won't see a difference."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "When building a large city in Frostpunk, the CPU limits a strong GPU (GTX 1080 Ti) even at 1440p (TechSpot): «To benchmark the game I've built a large city and I'm measuring performance with the game speed on normal as I zoom in and out while also moving around the city. Again we find that stock the Ryzen 5 2600 limits performance of the GTX 1080 Ti even at 1440p»",
+      "url": "https://www.techspot.com/review/1627-core-i5-8400-vs-ryzen-5-2600/page3.html"
+    }
+  ]
+}

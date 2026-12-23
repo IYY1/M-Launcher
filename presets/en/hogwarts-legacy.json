@@ -1,0 +1,194 @@
+{
+  "name": "Hogwarts Legacy",
+  "ids": {
+    "steam": "990080"
+  },
+  "configPath": "%LOCALAPPDATA%\\HogwartsLegacy\\Saved\\Config\\WindowsNoEditor\\GameUserSettings.ini",
+  "optimization": {
+    "rating": "bad",
+    "bottleneck": "cpu",
+    "engine": "Unreal Engine 4",
+    "summary": "Poorly optimized: the CPU chokes it, so lowering graphics settings doesn't raise the frame rate as you'd expect.",
+    "points": [
+      "The game is CPU-limited even with the strongest GPU. Above 120 fps is only really reachable with frame generation.",
+      "It stutters while loading areas, especially in the village (Hogsmeade) and while flying. This comes from the game's engine, and graphics settings don't fix it.",
+      "It uses a lot of video memory: over 13 GB at 4K Ultra. Your GPU has 16 GB, so it's fine at 1440p.",
+      "Its Ray Tracing adds even more CPU load, and the visual difference is small."
+    ]
+  },
+  "modes": {
+    "builtFor": "RTX 5080 · Ryzen 7 7800X3D · 2560×1440",
+    "quality": {
+      "fps": "115–130 real, and 190–230 with frame generation",
+      "confidence": "high",
+      "basis": "Measured directly on an RTX 5080 at 1440p Ultra in two reviews (117.3 fps at BabelTechReviews and 127 fps at Notebookcheck with a 9800X3D). The frame generation number is an inference because it roughly doubles displayed frames.",
+      "settings": [
+        {
+          "name": "Global Quality Preset",
+          "value": "Ultra",
+          "why": "Your GPU handles it at 1440p, and the CPU is the limit, not the GPU."
+        },
+        {
+          "name": "Texture Quality",
+          "value": "Ultra",
+          "why": "Needs a lot of video memory, and your GPU has 16 GB."
+        },
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "OC3D advises turning it off because it adds CPU load and the visual difference is small."
+        },
+        {
+          "name": "Upscale Type",
+          "value": "NVIDIA DLAA",
+          "why": "The GPU has power to spare, so let it smooth the image at native resolution."
+        },
+        {
+          "name": "Frame Generation",
+          "value": "On",
+          "why": "The only way to get past the CPU limit and use a 240Hz screen."
+        }
+      ]
+    },
+    "performance": {
+      "fps": "120–140 real, and 200–240 with frame generation",
+      "confidence": "medium",
+      "basis": "Based on the RTX 5080 measurement (117.3–127 fps on Ultra). Because the CPU is the limit, lowering Population and View Distance gives a small gain and reduces stutter.",
+      "settings": [
+        {
+          "name": "Global Quality Preset",
+          "value": "High",
+          "why": "Eases the overall load, but the limit stays with the CPU."
+        },
+        {
+          "name": "Population Quality",
+          "value": "Medium",
+          "why": "OC3D notes that lowering population density helps if the problem is the CPU."
+        },
+        {
+          "name": "View Distance Quality",
+          "value": "High",
+          "why": "View distance loads the CPU, especially while flying."
+        },
+        {
+          "name": "Ray Tracing",
+          "value": "Off",
+          "why": "Loads the CPU and GPU together."
+        },
+        {
+          "name": "Upscale Type / Mode",
+          "value": "NVIDIA DLSS, Quality",
+          "why": "Frees up the GPU completely."
+        },
+        {
+          "name": "Frame Generation",
+          "value": "On",
+          "why": "Without it you won't reach 240 in this game on any PC."
+        }
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "text": "Direct measurement of the RTX 5080: 117.3 fps at 1440p and 147.8 fps at 1080p (BabelTechReviews): «Hogwarts Legacy 147.8 117.3 110.9 110.1 95.4»",
+      "url": "https://babeltechreviews.com/rtx-5080-founders-edition-review/4"
+    },
+    {
+      "text": "A second measurement of the RTX 5080 with a Ryzen 7 9800X3D: 127 fps at 1440p Ultra and 161 fps at 1080p Ultra (Notebookcheck): «Hogwarts Legacy 161 127 73»",
+      "url": "https://www.notebookcheck.net/Nvidia-GeForce-RTX-5080-Benchmarks-and-Specs.935679.0.html"
+    },
+    {
+      "text": "The game is CPU-limited even with an RTX 4090, and 120Hz frame rates are practically only reachable with frame generation (OC3D): «This game is CPU-limited enough that 120Hz framerates are essentially only achievable on Nvidia’s RTX 40 series thanks to their DLSS Frame Generation (DLSS 3) technology.»",
+      "url": "https://overclock3d.net/reviews/software/hogwarts_legacy_pc_performance_review_settings_guide/11/"
+    }
+  ],
+  "source": {
+    "name": "OC3D",
+    "title": "Hogwarts Legacy PC Performance Review & Settings Guide",
+    "url": "https://overclock3d.net/reviews/software/hogwarts_legacy_pc_performance_review_settings_guide/11/",
+    "date": "2023-02-10",
+    "testedOn": "Their in-house test on several GPUs, including the RTX 4090, RTX 3080 Ti and RX 480"
+  },
+  "settings": [
+    {
+      "name": "Texture Quality",
+      "menu": "Graphics Options",
+      "value": {
+        "low": "Medium",
+        "mid": "High",
+        "high": "Ultra"
+      },
+      "what": "Sharpness of object surfaces. Uses video memory.",
+      "why": {
+        "low": "Source: a 6 GB GPU should use Medium at 1080p. The game uses a lot of video memory, and if it fills up the frame rate drops suddenly.",
+        "mid": "Source: an 8 GB GPU should use High at 1080p or Medium at 1440p. A GPU with 10 GB or less should use High at 1440p.",
+        "high": "Source: Ultra at 4K needs a 16 GB GPU. Their usage went above 13 GB at 4K. If your GPU has 12 GB and you play at 4K, use High."
+      },
+      "impact": "heavy"
+    },
+    {
+      "name": "Ray Tracing (Reflections / Shadows / Ambient Occlusion)",
+      "menu": "Graphics Options",
+      "value": "Off",
+      "what": "Reflections, shadows and ambient occlusion calculated like real light.",
+      "why": "The source advises skipping all of it: the shadows and ambient occlusion are hard to notice and cost a lot of fps, and the reflections have visual glitches. It also adds CPU load, and this game is already heavy on the CPU.",
+      "impact": "heavy"
+    },
+    {
+      "name": "Frame Generation (DLSS 3)",
+      "menu": "Display Options",
+      "value": {
+        "low": "Off",
+        "mid": "Off",
+        "high": "On"
+      },
+      "what": "The GPU generates extra frames between the real ones.",
+      "why": {
+        "low": "Needs an RTX 40 or newer.",
+        "mid": "Needs an RTX 40 or newer. If your GPU is one of them, turn it on.",
+        "high": "Source: the game is CPU-limited, and 120 fps is only really reachable with this feature on RTX 40 and newer."
+      },
+      "impact": "heavy"
+    },
+    {
+      "name": "Framerate Limit",
+      "menu": "Display Options",
+      "value": {
+        "low": "60",
+        "mid": "60",
+        "high": "Unlimited with Frame Generation"
+      },
+      "what": "The highest frame rate the game is allowed.",
+      "why": {
+        "low": "Source: for most people a steady 60 fps is the best they'll get, because the game is heavy on the CPU.",
+        "mid": "Source: for most people a steady 60 fps is the best they'll get, because the game is heavy on the CPU.",
+        "high": "Source: a steady frame rate above 60 needs a strong CPU or Frame Generation, and you have both."
+      },
+      "impact": "medium"
+    },
+    {
+      "name": "Upscale Type / Upscale Mode",
+      "menu": "Display Options",
+      "value": {
+        "low": "FSR 2, Performance",
+        "mid": "As needed",
+        "high": "As needed"
+      },
+      "what": "The game renders at a lower resolution and upscales it, raising the frame rate.",
+      "why": {
+        "low": "Source: older GPUs like the GTX 1060 and RX 480 reach 60 fps at 1080p on Medium with FSR on Performance.",
+        "mid": "The source says upscaling lets a GPU punch above its level, but didn't give a mode for this class. Turn it on if your frame rate is short.",
+        "high": "The source says upscaling lets a GPU punch above its level, but didn't give a mode for this class. Turn it on if your frame rate is short."
+      },
+      "impact": "heavy"
+    },
+    {
+      "name": "Population Quality / View Distance Quality",
+      "menu": "Graphics Options",
+      "value": "Lower them one step if the game stutters",
+      "what": "Number of people, and from how far details appear. Both load the CPU.",
+      "why": "Source: lowering them helps if the problem is the CPU, but the effect is limited.",
+      "impact": "light"
+    }
+  ]
+}
