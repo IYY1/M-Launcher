@@ -635,7 +635,7 @@ export const addSteamAccount = () => (inApp ? invoke<void>("add_steam_account") 
 /** البرنامج مبني مع HowLongToBeat؟ */
 export const openNotices = () => (inApp ? invoke<void>("open_notices") : Promise.resolve());
 /** MESH Ranks موجود على الجهاز؟ (برنامج منفصل، ينلقى لحاله) */
-export const hasMeshRanks = () => (inApp ? invoke<boolean>("has_mesh_ranks") : Promise.resolve(true));
+export const hasMeshRanks = () => (inApp ? invoke<boolean>("has_mesh_ranks") : Promise.resolve(false));
 
 /** يفتح MESH Ranks (يسأل ويندوز «نعم/لا» لأنه يشتغل كمسؤول). */
 export const openMeshRanks = () => (inApp ? invoke<boolean>("open_mesh_ranks") : Promise.resolve(false));
